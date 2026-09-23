@@ -159,45 +159,31 @@ const ChantDesperance: React.FC = () => {
 
   useEffect(() => {
     navigation.setOptions({
-      headerTitle: () => (
-        <View
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Text style={{ 
-            color: "#0A1E42", 
-            fontSize: responsiveModerateScale(16), 
-            textAlign: "center",
-            paddingHorizontal: 20,
-          }}>
-            Chant d&apos;Espérance
-          </Text>
-        </View>
-      ),
-      headerStyle: {
-        height: verticalScale(100),
-        backgroundColor: "#dfdedcf7",
-        
-      },
-      headerTitleAlign: "center",
-      headerLeft: () => (
-        <View
-          style={{
-            width: scale(40),
-            height: verticalScale(40),
-            marginLeft: scale(20),
-            justifyContent: "center",
-          }}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Ionicons name="arrow-back" size={responsiveModerateScale(28)} color="#0A1E42" />
-          </TouchableOpacity>
-        </View>
-      ),
-    });
-    
+  headerTitle: "Chant d'Espérance",
+  headerTitleStyle: {
+    color: "#0A1E42",
+    fontSize: moderateScale(16),
+  },
+  headerStyle: {
+    height: verticalScale(100),
+    backgroundColor: "#dfdedcf7",
+  },
+  headerTitleAlign: "center",
+  headerLeft: () => (
+    <View
+      style={{
+        width: scale(40),
+        height: verticalScale(40),
+        marginLeft: scale(20),
+        justifyContent: "center",
+      }}
+    >
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <Ionicons name="arrow-back" size={responsiveModerateScale(28)} color="#0A1E42" />
+      </TouchableOpacity>
+    </View>
+  ),
+}); 
     loadSearchHistory();
   }, [navigation]);
 
@@ -1029,7 +1015,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#dfdedcf7",
     padding: responsiveVerticalScale(10),
     borderRadius: responsiveModerateScale(12),
-    width: "45%",
+    width: "46%",
     height: responsiveVerticalScale(110),
     marginBottom: responsiveVerticalScale(15),
     shadowColor: "#000",
@@ -1051,12 +1037,12 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   chantTitle: {
-    fontSize: responsiveModerateScale(11),
+    fontSize: responsiveModerateScale(12),
+    fontWeight: "bold",
     color: "#0A1E42",
     textAlign: "center",
     lineHeight: responsiveModerateScale(15),
     paddingHorizontal: responsiveScale(2),
-    fontWeight: "600",
     flexShrink: 1,
   },
 });

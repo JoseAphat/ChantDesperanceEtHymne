@@ -15,15 +15,15 @@ import {
   View,
 } from "react-native";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
-
-// ⬇️ adapte cet import si besoin: "@/utils/services" ou "../../utils/services"
 import { addChantToService, SectionKey } from "@/utils/services";
+import { getHistoire } from "./data/HistoireChants";
 
 export interface Chant {
   id: string | number;
   title: string;
   lyrics: string;
   author?: string; // ← Rend author optionnel pour correspondre à ChantDetails
+  writer?: string;
 }
 
 type NormalizeMode = "default" | "creole";
@@ -56,20 +56,31 @@ const SongListScreen: React.FC<Props> = ({
   const serviceId = (params?.serviceId as string) || undefined;
 
   const isNumericInput = /^\d+$/.test(searchInput.trim());
-  const DASHES_RE = /[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE58\uFE63\uFF0D]/g; // -, ‐, -, ‒, –, —, ―, −, ﹘, ﹣, －
+  const DASHES_RE = /[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE58\uFE63\uFF0D]/g;
   const DIACRITICS_RE = /[\u0300-\u036f]/g;
-  const PUNCT_RE = /[.,/#!$%^&*;:{}=_`~()'"?«»]/g; // on laisse le tiret géré à part
+  const PUNCT_RE = /[.,/#!$%^&*;:{}=_`~()'"?«»]/g;
   const MULTISPACE_RE = /\s{2,}/g;
 
   useLayoutEffect(() => {
     navigation.setOptions({
       headerTitle: () => (
-        <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 60, paddingBottom: 40 }}>
-          <Text style={{ color: "white", fontSize: 17, fontWeight: "bold" }}>{headerTitle}</Text>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            paddingTop: 60,
+            paddingBottom: 40,
+          }}
+        >
+          <Text style={{ color: "white", fontSize: 17, fontWeight: "bold" }}>
+            {headerTitle}
+          </Text>
         </View>
       ),
       headerStyle: {
-        height: 200 + (Platform.OS === "android" ? (StatusBar.currentHeight ?? 0) : 0),
+        height:
+          200 +
+          (Platform.OS === "android" ? StatusBar.currentHeight ?? 0 : 0),
         backgroundColor: "#0A1E42",
       },
       headerTitleAlign: "center",
@@ -80,20 +91,36 @@ const SongListScreen: React.FC<Props> = ({
           </TouchableOpacity>
         </View>
       ),
+      headerRight: () => (
+        <View style={{ marginRight: 10, marginTop: 20 }}>
+          <TouchableOpacity
+            onPress={() =>
+              router.push({
+                pathname: "/HistoireCantiques",
+                params: { category, title: headerTitle },
+              })
+            }
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Histoire des cantiques"
+          >
+            <Ionicons name="book-outline" size={24} color="white" />
+          </TouchableOpacity>
+        </View>
+      ),
     });
-  }, [navigation, headerTitle]);
+  }, [navigation, headerTitle, category]);
 
   const normalize = (text: string): string => {
     let t = (text || "")
       .toLowerCase()
-    .replace(/œ/g, "oe")
-    .replace(/æ/g, "ae")
-    .normalize("NFD")
-    .replace(DIACRITICS_RE, "")       // ô -> o, naïf -> naif, etc.
-    .replace(DASHES_RE, " ")           // tous les tirets -> espace
-    .replace(PUNCT_RE, "")             // ponctuation (sans tirets)
-    .replace(/\s+/g, " ")              // compresse
-    .trim();
+      .replace(/œ/g, "oe")
+      .replace(/æ/g, "ae")
+      .normalize("NFD")
+      .replace(DIACRITICS_RE, "")
+      .replace(DASHES_RE, " ")
+      .replace(PUNCT_RE, "")
+      .replace(/\s+/g, " ")
+      .trim();
 
     if (normalizeMode === "creole") {
       t = t
@@ -134,8 +161,8 @@ const SongListScreen: React.FC<Props> = ({
         id: chant.id,
         title: chant.title,
         lyrics: chant.lyrics,
-       // author: chant.author || "", 
-        category, 
+        // author: chant.author || "",
+        category,
       });
       if (!res.ok) {
         Alert.alert("Erreur", res.error || "Impossible d'ajouter ce chant.");
@@ -153,7 +180,7 @@ const SongListScreen: React.FC<Props> = ({
       params: {
         id: String(chant.id),
         title: chant.title,
-        author: chant.author || "", // ← Gère author optionnel
+        author: chant.author || "",
         category,
         previousTitle: previousTitle || headerTitle,
       },
@@ -169,67 +196,131 @@ const SongListScreen: React.FC<Props> = ({
     setShowDownArrow(offsetY + layoutH < contentH - 20);
   };
 
-  const scrollToTop = () => flatListRef.current?.scrollToOffset({ animated: true, offset: 0 });
-  const scrollToBottom = () => flatListRef.current?.scrollToEnd({ animated: true });
+  const scrollToTop = () =>
+    flatListRef.current?.scrollToOffset({ animated: true, offset: 0 });
+  const scrollToBottom = () =>
+    flatListRef.current?.scrollToEnd({ animated: true });
 
   return (
     <View style={styles.container}>
-     <View style={styles.searchWrapper}>
-  <Ionicons
-    name="search"
-    size={20}
-    color="#666"
-    style={styles.searchIcon}
-    onPress={() => filteredData.length && scrollToTop()}
-    accessible
-    accessibilityLabel="Rechercher"
-  />
+      {/* ---------- Barre de recherche ---------- */}
+      <View style={styles.searchWrapper}>
+        <Ionicons
+          name="search"
+          size={20}
+          color="#666"
+          style={styles.searchIcon}
+          onPress={() => filteredData.length && scrollToTop()}
+          accessible
+          accessibilityLabel="Rechercher"
+        />
 
-  <TextInput
-    placeholder="Numéro ou paroles"
-    placeholderTextColor="#555"
-    keyboardType={isNumericInput ? "numeric" : "default"}
-    value={searchInput}
-    onChangeText={setSearchInput}
-    style={styles.searchInput}
-    returnKeyType="search"
-    onSubmitEditing={() => filteredData.length && scrollToTop()}
-  />
-</View>
+        <TextInput
+          placeholder="Numéro ou paroles"
+          placeholderTextColor="#8a8f99"
+          keyboardType={isNumericInput ? "numeric" : "default"}
+          value={searchInput}
+          onChangeText={setSearchInput}
+          style={styles.searchInput}
+          returnKeyType="search"
+          onSubmitEditing={() => filteredData.length && scrollToTop()}
+        />
+      </View>
 
+      {/* ---------- Liste des chants ---------- */}
+      <FlatList
+        ref={flatListRef}
+        data={filteredData}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => {
+          const hasHistoire = !!getHistoire(category, item.id);
+          return (
+            <TouchableOpacity
+              style={styles.item}
+              onPress={() => handlePress(item)}
+              activeOpacity={0.85}
+            >
+              <View style={styles.itemRow}>
+                {/* Badge numéro */}
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{item.id}</Text>
+                </View>
 
-  <FlatList
-  ref={flatListRef}
-  data={filteredData}
-  keyExtractor={(item) => String(item.id)}
-  renderItem={({ item }) => (
-    <TouchableOpacity style={styles.item} onPress={() => handlePress(item)}>
-      <Text style={styles.title} numberOfLines={1}>{item.title}</Text>
-      {!!item.author && (
-        <Text style={styles.author} numberOfLines={1}>Traduit par {item.author}</Text>
-      )}
-    </TouchableOpacity>
-  )}
-  // getItemLayout — supprimé
-  onScroll={handleScroll}
-  scrollEventThrottle={16}
-  removeClippedSubviews={true}         // perf Android
-  windowSize={10}
-  maxToRenderPerBatch={10}
-  initialNumToRender={12}
-  contentContainerStyle={{ paddingBottom: verticalScale(140) }} // pour ne pas cacher le dernier item
-  ItemSeparatorComponent={() => <View style={{ height: verticalScale(8) }} />}
-/>
+                {/* Contenu */}
+                <View style={styles.itemContent}>
+                  <View style={styles.itemTitleRow}>
+                    <Text style={styles.title} numberOfLines={1}>
+                      {item.title}
+                    </Text>
+                    {hasHistoire && (
+                      <View style={styles.histoireIconBadge}>
+                        <Ionicons
+                          name="book-outline"
+                          size={14}
+                          color="#0A1E42"
+                        />
+                      </View>
+                    )}
+                  </View>
 
+                  {!!item.writer && (
+                    <Text style={styles.author} numberOfLines={1}>
+                      Écrit par {item.writer}
+                    </Text>
+                  )}
+                  {!!item.author && (
+                    <Text style={styles.author} numberOfLines={1}>
+                      Traduit par {item.author}
+                    </Text>
+                  )}
+                </View>
 
+                <Ionicons
+                  name="chevron-forward"
+                  size={18}
+                  color="#B8BDC7"
+                  style={{ marginLeft: scale(6) }}
+                />
+              </View>
+            </TouchableOpacity>
+          );
+        }}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        removeClippedSubviews={true}
+        windowSize={10}
+        maxToRenderPerBatch={10}
+        initialNumToRender={12}
+        contentContainerStyle={{ paddingBottom: verticalScale(140) }}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: verticalScale(6) }} />
+        )}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <View style={styles.emptyState}>
+            <Ionicons name="search-outline" size={40} color="#B8BDC7" />
+            <Text style={styles.emptyText}>Aucun cantique trouvé</Text>
+          </View>
+        }
+      />
+
+      {/* ---------- Boutons scroll ---------- */}
       {showUpArrow && (
-        <TouchableOpacity style={styles.upButton} onPress={scrollToTop}>
+        <TouchableOpacity
+          style={[styles.scrollButton, styles.upButton]}
+          onPress={scrollToTop}
+          activeOpacity={0.8}
+        >
           <AntDesign name="arrow-up" size={20} color="#fff" />
         </TouchableOpacity>
       )}
 
       {showDownArrow && (
-        <TouchableOpacity style={styles.downButton} onPress={scrollToBottom}>
+        <TouchableOpacity
+          style={[styles.scrollButton, styles.downButton]}
+          onPress={scrollToBottom}
+          activeOpacity={0.8}
+        >
           <AntDesign name="arrow-down" size={20} color="#fff" />
         </TouchableOpacity>
       )}
@@ -239,75 +330,136 @@ const SongListScreen: React.FC<Props> = ({
 
 export default SongListScreen;
 
+/* =========================================================
+   STYLES
+   ========================================================= */
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#dfdedcf7", padding: moderateScale(16) },
-  search: {
-    backgroundColor: "#f0f0f0",
-    padding: 10,
-    marginBottom: 10,
-    borderRadius: 8,
-    fontSize: 16,
+  /* ---------- Conteneur ---------- */
+  container: {
+    flex: 1,
+    backgroundColor: "#dfdedcf7",
+    paddingHorizontal: moderateScale(16),
+    paddingTop: moderateScale(12),
   },
+
+  /* ---------- Recherche ---------- */
+  searchWrapper: {
+    position: "relative",
+    justifyContent: "center",
+    marginBottom: verticalScale(10),
+  },
+  searchIcon: {
+    position: "absolute",
+    left: 14,
+    zIndex: 1,
+  },
+  searchInput: {
+    paddingLeft: 42,
+    paddingRight: 14,
+    paddingVertical: verticalScale(12),
+    borderWidth: 1,
+    borderColor: "#e2e4e8",
+    borderRadius: moderateScale(14),
+    backgroundColor: "#ffffff",
+    color: "#111",
+    fontSize: scale(14),
+    shadowColor: "#0A1E42",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+
+  /* ---------- Item (carte chant) ---------- */
   item: {
     backgroundColor: "#ffffff",
-    padding: moderateScale(16),
-    marginVertical: verticalScale(8),
-    marginHorizontal: scale(12),
-    borderRadius: moderateScale(8),
-    elevation: 3,
+    paddingVertical: verticalScale(12),
+    paddingHorizontal: moderateScale(12),
+    borderRadius: moderateScale(14),
+    borderLeftWidth: scale(4),
+    borderLeftColor: "#0A1E42",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.5,
-    shadowRadius: 4,
-    borderColor: "red",
-    borderLeftWidth: scale(3),
-    borderRightWidth: scale(2),
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 3,
   },
-  title: { 
-    fontSize: scale(15), 
-    fontWeight: "600", 
-    color: "#0A1E42" 
+  itemRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  badge: {
+    width: scale(34),
+    height: scale(34),
+    borderRadius: scale(17),
+    backgroundColor: "#0A1E42",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: scale(12),
+  },
+  badgeText: {
+    color: "#fff",
+    fontSize: scale(12),
+    fontWeight: "700",
+  },
+  itemContent: {
+    flex: 1,
+  },
+  itemTitleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: scale(6),
+  },
+  title: {
+    fontSize: scale(15),
+    fontWeight: "600",
+    color: "#0A1E42",
+    flexShrink: 1,
+  },
+  histoireIconBadge: {
+    backgroundColor: "#E8EDF7",
+    borderRadius: scale(6),
+    padding: scale(4),
   },
   author: {
     fontSize: scale(12),
     fontStyle: "italic",
     color: "#666",
-    marginTop: verticalScale(4),
+    marginTop: verticalScale(3),
+  },
+
+  /* ---------- Boutons scroll ---------- */
+  scrollButton: {
+    position: "absolute",
+    right: scale(20),
+    backgroundColor: "#0A1E42",
+    borderRadius: scale(24),
+    padding: scale(10),
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
+    elevation: 6,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.15)",
   },
   upButton: {
-    position: "absolute",
-    bottom: verticalScale(150), // ← Ajusté pour éviter chevauchement
-    right: scale(20),
-    backgroundColor: "#0A1E42",
-    borderRadius: scale(25),
-    padding: scale(10),
-    elevation: 5,
+    bottom: verticalScale(150),
   },
   downButton: {
-    position: "absolute",
     bottom: verticalScale(80),
-    right: scale(20),
-    backgroundColor: "#0A1E42",
-    borderRadius: scale(25),
-    padding: scale(10),
-    elevation: 10,
   },
-  searchWrapper: {
-    position: "relative",
+
+  /* ---------- Empty state ---------- */
+  emptyState: {
+    alignItems: "center",
     justifyContent: "center",
+    paddingVertical: verticalScale(60),
+    gap: verticalScale(10),
   },
-  searchIcon: {
-    position: "absolute",
-    left: 12,
-    zIndex: 1,
-  },
-  searchInput: {
-    paddingLeft: 40,     // espace pour l'icône
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 12,
-    backgroundColor: "#fff",
-    color: "#111",
+  emptyText: {
+    color: "#8a8f99",
+    fontSize: scale(14),
+    fontStyle: "italic",
   },
 });

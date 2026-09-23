@@ -29,4 +29,7 @@ export const categories: CategoryItem[] = [
   { label: "Chœurs Français", route: "/ChoeurFrancais", searchKeywords: ["choeurs", "fr"] },
   { label: "Chœurs Créole", route: "/ChoeurCreole", searchKeywords: ["choeurs", "creole"] },
   { label: "Chœurs Anglais", route: "/English", searchKeywords: ["english", "ang", "choirs"] },
+
+  { label: "Version Créole", route: "/VersionCreole", searchKeywords: ["Créole", "Kreyol", "Krey"] },
+
 ];

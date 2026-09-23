@@ -65,7 +65,7 @@ const ChantDetails: React.FC = () => {
   };
 
   const navigation = useNavigation();
-  const { addFavorite, removeFavorite, getFavorites } = useFavorites();
+  const { addFavorite, removeFavorite, isFavorite: checkIsFavoriteLocal } = useFavorites();
 
   const [isFavorite, setIsFavorite] = useState(false);
   
@@ -90,7 +90,6 @@ const ChantDetails: React.FC = () => {
   const ZOOM_STEP = 0.2;
   const [zoomLevel, setZoomLevel] = useState(1);
   const scrollViewRef = useRef<ScrollView>(null);
-  const stableFavorites = useCallback(getFavorites, []);
 
   // charger prefs
   useEffect(() => {
@@ -132,23 +131,16 @@ const ChantDetails: React.FC = () => {
   // appliquer zoom
  useEffect(() => {
   const loadChantData = async () => {
-    console.log("=== loadChantData ===");
-    console.log("id:", id);
-    console.log("category:", category);
-    
     const key = resolveCategoryKey(category as string);
-    console.log("key trouvé:", key);
-    
+
     if (key) {
       const songsInCategory = (categoryMap as any)[key];
-      console.log("nb chants dans catégorie:", songsInCategory?.length);
-      
+
       if (Array.isArray(songsInCategory)) {
         const found = songsInCategory.find(
           (s: any) => String(s.id) === String(id)
         );
-        console.log("chant trouvé:", found?.title);
-        
+
         if (found) {
           setTitle(found.title || "Titre Inconnu");
           setLyrics(found.lyrics || "Aucune Parole Disponible");
@@ -195,15 +187,16 @@ const ChantDetails: React.FC = () => {
 
   const checkIfFavorite = async () => {
     if (!id || !category) return;
-    const favorites = await stableFavorites();
+    // Vérification 100% locale : instantanée, aucun appel réseau.
+    // Évite d'empiler des requêtes Firestore à chaque clic précédent/suivant.
     const uniqueId = `${category}-${id}`;
-    const favoriteExists = favorites.some((song: { id: string }) => song.id === uniqueId);
+    const favoriteExists = await checkIsFavoriteLocal(uniqueId);
     setIsFavorite(favoriteExists);
   };
 
   loadChantData();
   checkIfFavorite();
-}, [id, category, stableFavorites, paramTitle, paramLyrics, paramAuthor, useStorage]);
+}, [id, category, paramTitle, paramLyrics, paramAuthor, useStorage]);
 
   // header dynamique
   useEffect(() => {
@@ -247,17 +240,20 @@ const ChantDetails: React.FC = () => {
 
   // zoom handlers
   const handleZoomIn = async () => {
-    const newZoom = Math.min(zoomLevel + ZOOM_STEP, ZOOM_MAX);
-    setZoomLevel(newZoom);
-    setTimeout(() => scrollViewRef.current?.scrollTo({ y: 0, animated: true }), 100);
-    await AsyncStorage.setItem("zoomLevel", newZoom.toString());
-  };
-  const handleZoomOut = async () => {
-    const newZoom = Math.max(zoomLevel - ZOOM_STEP, ZOOM_MIN);
-    setZoomLevel(newZoom);
-    setTimeout(() => scrollViewRef.current?.scrollTo({ y: 0, animated: true }), 100);
-    await AsyncStorage.setItem("zoomLevel", newZoom.toString());
-  };
+  const newZoom = Math.min(zoomLevel + ZOOM_STEP, ZOOM_MAX);
+  setZoomLevel(newZoom);
+  setCurrentFontSize(baseFontSize * newZoom);
+  setTimeout(() => scrollViewRef.current?.scrollTo({ y: 0, animated: true }), 100);
+  await AsyncStorage.setItem("zoomLevel", newZoom.toString());
+};
+
+const handleZoomOut = async () => {
+  const newZoom = Math.max(zoomLevel - ZOOM_STEP, ZOOM_MIN);
+  setZoomLevel(newZoom);
+  setCurrentFontSize(baseFontSize * newZoom);
+  setTimeout(() => scrollViewRef.current?.scrollTo({ y: 0, animated: true }), 100);
+  await AsyncStorage.setItem("zoomLevel", newZoom.toString());
+};
 
   const styles = createStyles(theme === "dark");
 
@@ -637,18 +633,15 @@ const createStyles = (dark: boolean) =>
       flex: 1,
       backgroundColor: dark ? "black" : "#dfdedcf7",
     },
-    // NOUVEAU: Conteneur pour le contenu principal
     contentContainer: {
       flex: 1,
       marginTop: verticalScale(10),
     },
-    // NOUVEAU: Style pour le contenu du ScrollView
     scrollContent: {
       paddingHorizontal: 16,
       paddingTop: 25,
-      paddingBottom: verticalScale(130), // Plus d'espace en bas
+      paddingBottom: verticalScale(130),
     },
-    // NOUVEAU: Style pour le texte des paroles
     lyricsText: {
       textAlign: "center",
       color: dark ? "#fff" : "#000",

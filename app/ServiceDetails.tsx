@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { auth, db } from "@/services/firebaseConfig";
-import { collection, doc, setDoc, getDocs, writeBatch } from "firebase/firestore";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "@react-navigation/native";
 import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,6 +18,8 @@ import {
   Platform
 } from "react-native";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
+import { useAuth } from "@/hooks/useAuth";
+import { setUserDoc, getUserCollection } from "@/services/firestoreSync";
 
 // Activer LayoutAnimation pour Android
 if (Platform.OS === 'android') {
@@ -47,6 +48,7 @@ interface Service {
 }
 
 const STORAGE_KEY = "@notes_services";
+const CLOUD_COLLECTION = "services";
 
 // Couleurs
 const COLORS = {
@@ -74,6 +76,7 @@ const sectionLabels: Record<SectionKey, string> = {
 
 export default function ServiceDetails() {
   const { serviceId } = useLocalSearchParams<{ serviceId: string }>();
+  const { user } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -84,21 +87,29 @@ export default function ServiceDetails() {
   const navigation = useNavigation();
 
   const load = async () => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
+    // 1) Affichage immédiat depuis le cache local.
+    try {
+      const raw = await AsyncStorage.getItem(STORAGE_KEY);
+      const localData: Service[] = raw ? JSON.parse(raw) : [];
+      setServices(localData);
+    } catch (error) {
+      console.error("Erreur chargement service (local):", error);
+    } finally {
+      setLoading(false);
+    }
 
-    const snapshot = await getDocs(
-      collection(db, "users", user.uid, "cultes")
-    );
-    const data = snapshot.docs.map(d => d.data() as Service);
-    setServices(data);
-  } catch (error) {
-    console.error("Erreur chargement service:", error);
-  } finally {
-    setLoading(false);
-  }
-};
+    // 2) Rafraîchissement cloud en arrière-plan, sans bloquer l'affichage.
+    if (user) {
+      getUserCollection<Service>(user.uid, CLOUD_COLLECTION)
+        .then(async (cloudServices) => {
+          setServices(cloudServices);
+          await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(cloudServices));
+        })
+        .catch((error) =>
+          console.error("Erreur rafraîchissement service (arrière-plan):", error)
+        );
+    }
+  };
 
   useEffect(() => {
     navigation.setOptions({ headerShown: false, headerTitle: "" });
@@ -111,9 +122,9 @@ export default function ServiceDetails() {
       duration: 600,
       useNativeDriver: true,
     }).start();
-  }, []);
+  }, [user]);
 
-  useFocusEffect(useCallback(() => { load(); }, []));
+  useFocusEffect(useCallback(() => { load(); }, [user]));
 
   const service = useMemo(
     () => services.find((s) => s.id === String(serviceId)),
@@ -121,22 +132,21 @@ export default function ServiceDetails() {
   );
 
   const saveService = async (next: Service) => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
-
     const list = services.map((s) => (s.id === next.id ? next : s));
     setServices(list);
 
-    // Mettre à jour uniquement ce document (plus efficace qu'un batch complet)
-    await setDoc(
-      doc(db, "users", user.uid, "cultes", next.id),
-      next
-    );
-  } catch (error) {
-    console.error("Erreur sauvegarde service:", error);
-  }
-};
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (error) {
+      console.error("Erreur sauvegarde locale service:", error);
+    }
+
+    if (user) {
+      setUserDoc(user.uid, CLOUD_COLLECTION, next.id, next).catch((error) =>
+        console.error("Erreur sync service (arrière-plan):", error)
+      );
+    }
+  };
 
   const removeChant = (section: SectionKey, uniqueKey: string) => {
     if (!service) return;

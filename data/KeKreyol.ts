@@ -7687,6 +7687,42 @@ Pou Tout Mèvèy Li Yo
 Nan Lavi Mwen (x2) 
 `
 },
+{
+  id: "260",
+  title: "259- Papa Responsab",
+  lyrics: `
+Tout moun te mèt lage m
+M konnen W ap toujou la 
+W ap Kenbe Mwen 
+Menm Si Wout La Difisil
+M Konnen W ap Sipòte m 
+Ou pap Lage Mwen 
+Dimil Mèt agoch
+Dimil Mèt adwat 
+W ap pase ak mwen 
 
+Menm Si Lemond Leve 
+Ou pap lage m nan wout
+M pa pè anyen
+
+Kè:
+Ou s on Papa Ki pa janm lage pitit Li 
+Ou Se meyè Papa k pi responsab 
+Menm si jou yo nwa pou mwen 
+M konnen W ap parèt pou mwen 
+Yahweh, Yahwe e eh, Yahweh !
+
+BRIDGE
+Pwomès Ou pap janm fayi 
+Nan vi mwen 
+Lè se Ou k fè plan
+Se san pou san reyisit
+
+Kèlkeswa Jan Sa Ye Di :
+M ap reyisi
+M ap pwospere
+M ap eleve
+`
+},
 ];
 export default CreoleSongs;

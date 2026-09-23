@@ -1,4 +1,5 @@
 import chantsC from "@/data/ChantDC";
+import VCreole from "./VersionCreole";
 import englishSongs from "@/data/ChantDE";
 import chantsF from "@/data/ChantDF";
 import frenchSongs from "@/data/ChoeurFr";
@@ -33,6 +34,7 @@ export type SongSource = {
 // Pour ajouter un nouveau livre de chants, il suffit d'ajouter une ligne ici.
 export const SOURCES: SongSource[] = [
   { data: chantsF, type: "ChantDesperanceFrancais", category: "Chant d'Esperance Francais" },
+  { data: VCreole, type: "CEF Version Creole", category: "CEF Version Creole" },
   { data: HymneEtLouangeSongs, type: "HymneEtLouange", category: "Hymne Et Louange" },
   { data: chantsC, type: "ChantDesperanceCreole", category: "Chant d'Esperance Créole" },
   { data: MelodieF, type: "MelodieJoyeusesFrancais", category: "Mélodies Joyeuses Français" },

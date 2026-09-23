@@ -22,10 +22,8 @@ import { moderateScale, scale, verticalScale } from "react-native-size-matters";
 import AddRewarded from '../components/AddRewarded';
 import RewardedButton from '../components/RewardedButton';
 import RewardedCreateButton from '../components/RewardedCreateButton';
-import { auth, db } from "@/services/firebaseConfig";
-import { 
-  collection, doc, setDoc, getDocs, deleteDoc, writeBatch 
-} from "firebase/firestore";
+import { useAuth } from "@/hooks/useAuth";
+import { deleteUserDoc, getUserCollection, setUserDoc } from "@/services/firestoreSync";
 
 // 🔹 Types
 type SectionKey = "introduction" | "partie1" | "partie2" | "partie3";
@@ -46,6 +44,7 @@ interface Service {
 
 // 🔹 Clé de stockage
 const STORAGE_KEY = "@notes_services";
+const CLOUD_COLLECTION = "services";
 
 // 🔹 Couleurs modernes
 const COLORS = {
@@ -66,6 +65,7 @@ const COLORS = {
 
 const Culte: React.FC = () => {
   const navigation = useNavigation();
+  const { user } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
@@ -143,62 +143,65 @@ const Culte: React.FC = () => {
     }).start();
   }, []);
 
-  // Chargement initial
+  // Chargement initial (et à chaque changement d'état de connexion)
   useEffect(() => {
     loadServices();
-  }, []);
+  }, [user]);
 
   const loadServices = async () => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
+    // 1) Affichage immédiat depuis le cache local.
+    try {
+      const raw = await AsyncStorage.getItem(STORAGE_KEY);
+      const localData: Service[] = raw ? JSON.parse(raw) : [];
+      setServices(localData);
+    } catch (e) {
+      console.error("Erreur chargement cultes (local):", e);
+    } finally {
+      setLoading(false);
+    }
 
-    const snapshot = await getDocs(
-      collection(db, "users", user.uid, "cultes")
-    );
-    const data = snapshot.docs.map(d => d.data() as Service);
-    setServices(data);
-  } catch (e) {
-    console.error("Erreur chargement cultes:", e);
-  } finally {
-    setLoading(false);
-  }
-};
+    // 2) Rafraîchissement cloud en arrière-plan, sans bloquer l'affichage.
+    if (user) {
+      getUserCollection<Service>(user.uid, CLOUD_COLLECTION)
+        .then(async (cloudServices) => {
+          setServices(cloudServices);
+          await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(cloudServices));
+        })
+        .catch((e) =>
+          console.error("Erreur rafraîchissement cultes (arrière-plan):", e)
+        );
+    }
+  };
 
   // Recharge quand l'écran reprend le focus
   useFocusEffect(
     React.useCallback(() => {
       loadServices();
-    }, [])
+    }, [user])
   );
 
   const save = async (next: Service[]) => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
-
+    const previous = services;
     setServices(next);
 
-    // Sauvegarder chaque service comme document Firestore
-    const batch = writeBatch(db);
-    
-    // Supprimer tous les anciens documents
-    const snapshot = await getDocs(
-      collection(db, "users", user.uid, "cultes")
-    );
-    snapshot.docs.forEach(d => batch.delete(d.ref));
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch (e) {
+      console.error("Erreur sauvegarde locale cultes:", e);
+    }
 
-    // Réécrire tous les services
-    next.forEach(service => {
-      const ref = doc(db, "users", user.uid, "cultes", service.id);
-      batch.set(ref, service);
-    });
+    if (user) {
+      // Synchronisation cloud en arrière-plan : ne bloque jamais l'action.
+      const removedIds = previous
+        .map((s) => s.id)
+        .filter((id) => !next.some((s) => s.id === id));
 
-    await batch.commit();
-  } catch (e) {
-    console.error("Erreur sauvegarde cultes:", e);
-  }
-};
+      Promise.all([
+        ...removedIds.map((id) => deleteUserDoc(user.uid, CLOUD_COLLECTION, id)),
+        ...next.map((s) => setUserDoc(user.uid, CLOUD_COLLECTION, s.id, s)),
+      ]).catch((e) => console.error("Erreur sync cultes (arrière-plan):", e));
+    }
+  };
 
   const createService = async () => {
     const name = newName.trim();

@@ -1,4 +1,5 @@
 import AntDesign from "@expo/vector-icons/AntDesign";
+import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import MaterialCommunityIcons from "@expo/vector-icons/build/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
@@ -280,6 +281,9 @@ export default function App() {
   const goToChantDesperance = () => {
     router.push("./ChantDesperance");
   };
+  const goToVersionCreole = () => {
+    router.push("./VersionCreole");
+  };
 
   const goToHymneEtLouange = () => {
     router.push({
@@ -306,7 +310,6 @@ export default function App() {
   const goToFavoris = () => {
     router.push("./FavoritesScreen")
   };
-
   const goToService = () => {
     router.push("./Service")
   };
@@ -377,70 +380,97 @@ export default function App() {
           </View>
         )}
       </View>
+    <LinearGradient
+  colors={["#0A1E42", "#1E3A8A", "#0A1E42"]}
+  style={styles.bodyContainer}
+>
+  <View style={styles.decoCircle1} />
+  <View style={styles.decoCircle2} />
 
-      <View style={styles.bodyContainer}>
-        <View style={styles.gridContainer}>
-          <TouchableOpacity style={styles.bookButton} onPress={goToChantDesperance}>
-            <Image
-              source={require("../../assets/images/CE.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Chant d&apos;Espérance</Text>
-          </TouchableOpacity>
+  <View style={styles.gridContainer}>
+    <TouchableOpacity style={styles.bookButton} onPress={goToChantDesperance}>
+      <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/CE.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Chant d&apos;Espérance</Text>
+    </TouchableOpacity>
+    <TouchableOpacity
+  style={[styles.bookButton, { opacity: 0.5 }]}
+  onPress={() => Alert.alert("Information", "Cette section sera bientôt disponible.")}
+>
+  <View style={styles.imageWrapper}>
+    <Image
+      source={require("../../assets/images/cef_creole_transparent.png")}
+      style={styles.image}
+    />
+  </View>
+  <Text style={styles.bookButtonText}>CDF V. Créole</Text>
+</TouchableOpacity>
 
-          <TouchableOpacity style={styles.bookButton} onPress={goToHymneEtLouange}>
-            <Image
-              source={require("../../assets/images/hymne.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Hymne & Louange</Text>
-          </TouchableOpacity>
+    <TouchableOpacity style={styles.bookButton} onPress={goToHymneEtLouange}>
+      <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/hymne.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Hymne & Louange</Text>
+    </TouchableOpacity>
 
-          <TouchableOpacity style={styles.bookButton} onPress={goToEnglish}>
-            <Image
-              source={require("../../assets/images/anglais.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Chœurs Anglais</Text>
-          </TouchableOpacity>
+    <TouchableOpacity style={styles.bookButton} onPress={goToEnglish}>
+     <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/anglais.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Chœurs Anglais</Text>
+    </TouchableOpacity>
 
-          <TouchableOpacity style={styles.bookButton} onPress={goToChoeurCreole}>
-            <Image
-              source={require("../../assets/images/haiti.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Chœurs Créole</Text>
-          </TouchableOpacity>
+    <TouchableOpacity style={styles.bookButton} onPress={goToChoeurCreole}>
+     <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/haiti.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Chœurs Créole</Text>
+    </TouchableOpacity>
 
-          <TouchableOpacity style={styles.bookButton} onPress={goToChoeurFrancais}>
-            <Image
-              source={require("../../assets/images/franc.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Chœurs Français</Text>
-          </TouchableOpacity>
+    <TouchableOpacity style={styles.bookButton} onPress={goToChoeurFrancais}>
+      <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/franc.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Chœurs Français</Text>
+    </TouchableOpacity>
 
-          <TouchableOpacity style={styles.bookButton} onPress={goToFavoris}>
-            <Image
-              source={require("../../assets/images/favorite.png")}
-              style={styles.image}
-            />
-            <Text style={styles.bookButtonText}>Favoris</Text>
-          </TouchableOpacity>
-        </View>
+    <TouchableOpacity style={styles.bookButton} onPress={goToFavoris}>
+     <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/favorite.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Favoris</Text>
+    </TouchableOpacity>
 
-        {/* Bouton "Mes Notes" centré séparément */}
-        <View style={styles.notesButtonWrapper}>
-          <TouchableOpacity style={styles.notesButton} onPress={goToService}>
-            <MaterialCommunityIcons
-              name="church"
-              size={responsiveModerateScale(30)}
-              color="#0A1E42"
-            />
-            <Text style={styles.notesButtonText}>Cultes & Notes</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+    <TouchableOpacity style={styles.bookButton} onPress={goToService}>
+      <View style={styles.imageWrapper}>
+  <Image
+    source={require("../../assets/images/newchurch.png")}
+    style={styles.image}
+  />
+</View>
+      <Text style={styles.bookButtonText}>Cultes & Notes</Text>
+    </TouchableOpacity>
+  </View>
+</LinearGradient>
 
       <MainMenu
         visible={menuVisible}

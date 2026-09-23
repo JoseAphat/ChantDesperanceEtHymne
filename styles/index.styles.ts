@@ -57,6 +57,26 @@ export const styles = StyleSheet.create({
     minWidth: responsiveScale(250),
     maxWidth: responsiveScale(350),
   },
+  decoCircle1: {
+  position: "absolute",
+  top: -80,
+  right: -60,
+  width: responsiveScale(250),
+  height: responsiveScale(250),
+  borderRadius: responsiveScale(125),
+  backgroundColor: "#3B82F6",
+  opacity: 0.15,
+},
+decoCircle2: {
+  position: "absolute",
+  bottom: -100,
+  left: -90,
+  width: responsiveScale(260),
+  height: responsiveScale(260),
+  borderRadius: responsiveScale(130),
+  backgroundColor: "#F59E0B",
+  opacity: 0.1,
+},
   clearButton: {
     position: "absolute",
     right: responsiveScale(8),
@@ -72,16 +92,22 @@ export const styles = StyleSheet.create({
   },
   bodyContainer: {
     flex: 1,
-    paddingHorizontal: responsiveScale(15),
-    paddingTop: responsiveVerticalScale(15),
-    paddingBottom: responsiveVerticalScale(20),
+    overflow: "hidden",
   },
+  bodyContainerContent: {
+  paddingHorizontal: responsiveScale(15),
+  paddingTop: responsiveVerticalScale(5),      // réduit (était 15)
+  paddingBottom: responsiveVerticalScale(15),  // réduit (était 30)
+},
   gridContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    alignContent: "flex-start",
-  },
+  flex: 1,
+  flexDirection: "row",
+  flexWrap: "wrap",
+  justifyContent: "space-between",
+  alignContent: "space-between",
+  paddingHorizontal: responsiveScale(15),
+  paddingVertical: responsiveVerticalScale(10),
+},
   searchWrapper: {
     position: "relative",
     zIndex: 1000,
@@ -147,39 +173,46 @@ export const styles = StyleSheet.create({
   removeButton: {
     padding: responsiveScale(5),
   },
-  bookButton: {
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#dfdedcf7",
-    padding: responsiveVerticalScale(10),
-    borderRadius: responsiveModerateScale(12),
-    width: "45%",
-    height: responsiveVerticalScale(110),
-    marginBottom: responsiveVerticalScale(15),
-    shadowColor: "#000",
-    shadowOpacity: 0.2,
-    shadowOffset: { width: 0, height: 3 },
-    shadowRadius: responsiveModerateScale(6),
-    elevation: 5,
-    borderColor: "red",
-    borderLeftWidth: responsiveModerateScale(4),
-    borderRightWidth: responsiveModerateScale(4),
-  },
-  image: {
-    width: responsiveScale(60),
-    height: responsiveScale(60),
-    resizeMode: "contain",
-    marginBottom: responsiveVerticalScale(5),
-  },
-  bookButtonText: {
-    fontSize: responsiveModerateScale(14),
-    fontWeight: "bold",
-    color: "#0A1E42",
-    textAlign: "center",
-    lineHeight: responsiveModerateScale(16),
-    paddingHorizontal: responsiveScale(4),
-    bottom: responsiveVerticalScale(14),
-  },
+ bookButton: {
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#dfdedcf7",
+  borderRadius: responsiveModerateScale(12),
+  width: "48%",
+  height: "23%",           // 4 rangées × ~23% + espacements = ~100%
+  shadowColor: "#000",
+  shadowOpacity: 0.2,
+  shadowOffset: { width: 0, height: 3 },
+  shadowRadius: responsiveModerateScale(6),
+  elevation: 5,
+  borderColor: "red",
+  borderLeftWidth: responsiveModerateScale(4),
+  borderRightWidth: responsiveModerateScale(4),
+},
+image: {
+  width: responsiveScale(42),                  // réduit (était 60)
+  height: responsiveScale(42),                 // réduit (était 60)
+  resizeMode: "contain",
+  marginBottom: responsiveVerticalScale(4),    // réduit (était 5)
+},
+imageWrapper: {
+  borderRadius: responsiveModerateScale(25), // arrondi selon la taille de l'image
+  backgroundColor: "transparent",
+  shadowColor: "#06021349",
+  shadowOpacity: 0.35,
+  shadowOffset: { width: 0, height: 2 },
+  shadowRadius: responsiveModerateScale(4),
+  elevation: 4,
+},
+bookButtonText: {
+  fontSize: responsiveModerateScale(12),       // réduit (était 14)
+  fontWeight: "bold",
+  color: "#0A1E42",
+  textAlign: "center",
+  lineHeight: responsiveModerateScale(14),     // réduit (était 16)
+  paddingHorizontal: responsiveScale(4),
+  bottom: responsiveVerticalScale(8),          // réduit (était 14)
+},
   notesButtonWrapper: {
     width: "100%",
     alignItems: "center",

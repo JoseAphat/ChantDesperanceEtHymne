@@ -184,9 +184,9 @@ O Senyè mwen, mwen fèb tout tan
 M ap rele: ban m limyè
 
 4.
-San li ki koule a va blanchi m,
-Sentespri ou va pirifye m,
-Richès ou yo va anrichi m
+San Ou ki koule a va blanchi m,
+Sentespri Ou va pirifye m,
+Richès Ou yo va anrichi m
 Men mwen! Vini sove m.
 `,
   },

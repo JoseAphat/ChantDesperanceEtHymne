@@ -1,6 +1,8 @@
 // lib/notes.ts
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Alert } from "react-native";
+import { authService } from "@/services/authService";
+import { getUserSingleDoc, setUserSingleDoc } from "@/services/firestoreSync";
 
 export type SectionKey = "introduction" | "partie1" | "partie2" | "partie3";
 
@@ -13,15 +15,55 @@ export interface Chant {
 
 export type NotesState = Record<SectionKey, Chant[]>;
 
-export const getNotes = async (): Promise<NotesState> => {
-  const raw = await AsyncStorage.getItem("@notes_sections");
-  return raw
-    ? JSON.parse(raw)
-    : { introduction: [], partie1: [], partie2: [], partie3: [] };
+const EMPTY_STATE: NotesState = {
+  introduction: [],
+  partie1: [],
+  partie2: [],
+  partie3: [],
 };
 
-export const setNotes = async (state: NotesState) => {
-  await AsyncStorage.setItem("@notes_sections", JSON.stringify(state));
+const LOCAL_KEY = "@notes_sections";
+const CLOUD_DOC_ID = "notesSections";
+
+const readLocalNotes = async (): Promise<NotesState> => {
+  const raw = await AsyncStorage.getItem(LOCAL_KEY);
+  return raw ? JSON.parse(raw) : EMPTY_STATE;
+};
+
+const writeLocalNotes = async (state: NotesState): Promise<void> => {
+  await AsyncStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+};
+
+export const getNotes = async (): Promise<NotesState> => {
+  // Répond toujours avec le cache local d'abord : réponse instantanée.
+  const local = await readLocalNotes();
+
+  const user = authService.getCurrentUser();
+  if (user) {
+    // Rafraîchit le cache en arrière-plan pour la prochaine lecture.
+    getUserSingleDoc<NotesState>(user.uid, CLOUD_DOC_ID)
+      .then((cloudState) => {
+        if (cloudState) return writeLocalNotes(cloudState);
+      })
+      .catch((error) =>
+        console.error("Erreur rafraîchissement notes (arrière-plan) :", error)
+      );
+  }
+
+  return local;
+};
+
+export const setNotes = async (state: NotesState): Promise<void> => {
+  // Mise à jour locale immédiate.
+  await writeLocalNotes(state);
+
+  // Synchronisation cloud en arrière-plan, sans bloquer l'action.
+  const user = authService.getCurrentUser();
+  if (user) {
+    setUserSingleDoc(user.uid, CLOUD_DOC_ID, state).catch((error) =>
+      console.error("Erreur écriture notes cloud (arrière-plan) :", error)
+    );
+  }
 };
 
 export const addChantToSection = async (
@@ -44,7 +86,7 @@ export const addChantToSection = async (
     return { ok: true };
   } catch (e) {
     console.log("Erreur ajout notes:", e);
-    Alert.alert("Erreur", "Impossible d’ajouter ce chant.");
+    Alert.alert("Erreur", "Impossible d'ajouter ce chant.");
     return { ok: false, error: true };
   }
 };

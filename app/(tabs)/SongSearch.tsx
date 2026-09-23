@@ -121,7 +121,6 @@ export default function SongSearch() {
           style={{
             paddingHorizontal: 16,
             paddingBottom: 6,
-            height: 84,                     // ← avant: 120
             backgroundColor: "#0A1E42",
             flexDirection: "row",
             alignItems: "center",
@@ -171,7 +170,7 @@ export default function SongSearch() {
   const handleSongPress = useCallback(
   (chant: Chant) => {
     router.push({
-      pathname: "./ChantDetails",
+      pathname: "/ChantDetails",
       params: {
         id: String(chant.id),
         title: chant.title,

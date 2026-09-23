@@ -23,6 +23,14 @@
           }
         },
         {
+          "client_id": "625574981121-g77hru1vjah0idnktnrbfgir4bdl7afv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.berly.ChantDesperance",
+            "certificate_hash": "4f0aaee4cbb0e216262053027bbe1cf4b5ab9b6e"
+          }
+        },
+        {
           "client_id": "625574981121-kj4udftu7i7b76nlvnge1hmu74a4bke9.apps.googleusercontent.com",
           "client_type": 3
         }

@@ -162,6 +162,24 @@ useLayoutEffect(() => {
     ),
   },
   {
+    question: "Dois-je avoir peur de me connecter avec mon compte Google ?",
+    answer: (
+      <>
+        <Text selectable={false}>
+          Non, aucune inquiétude à avoir ! La connexion avec votre compte Google sert uniquement 
+          à sauvegarder vos chants favoris, vos cultes créés et vos notes, afin qu&apos;ils ne soient 
+          jamais perdus.{"\n\n"}
+          Une fois connecté, tout ce que vous avez créé est automatiquement conservé et associé 
+          à votre compte. Si vous changez d&apos;appareil, ou si vous réinstallez l&apos;application, 
+          il vous suffit de vous reconnecter avec le même compte Google pour retrouver instantanément 
+          tous vos favoris, vos cultes et vos notes, exactement comme vous les aviez laissés.{"\n\n"}
+          Aucune autre information n&apos;est utilisée : la connexion sert uniquement à protéger 
+          et synchroniser votre contenu personnel au sein de l&apos;application.
+        </Text>
+      </>
+    ),
+  },
+  {
     question: "Vous voulez entrer en contact avec le développeur ?",
     answer: (
       <>

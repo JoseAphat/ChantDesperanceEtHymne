@@ -4009,7 +4009,7 @@ Abandonne tes fardeaux à ton Sauveur.
 4.
 Et si ta jeunesse, un jour,
 T’abandonne sans retour,
-Si tu vas courbé par l’âge et sans vigueur,
+Si tu vas courber par l’âge et sans vigueur,
 Jusqu’au bout Jésus fidèle
 Te gardera sous son aile.
 Abandonne tes fardeaux à ton Sauveur.
@@ -4995,6 +4995,130 @@ Nous élevons Ton nom si grand
 Prosternés, nous T’adorons
 `
 },
+{
+    id: "167",
+    title: "167- Pour sa gloire",
+    lyrics: `1.
+Chaque jour, chaque moment, 
+En ce lieu, en cet instant
+Je vis pour sa Gloire 
+Chaque mot, chaque pensée, 
+Tout endroit que foule mes pieds
+Je vis pour sa Gloire 
+
+Refrain 1:
+Jésus est tout pour moi, 
+Christ est ma vie, ma joie  
+Mon chemin est tracé, 
+Pour sa Gloire 
+
+2.
+Chaque envie, chaque désir 
+Pour lui seul doivent s’accomplir 
+Je vis pour sa Gloire 
+Chaque rêve, chaque vision, 
+Serviront à sa mission 
+Je vis pour sa Gloire 
+
+Refrain 2:
+Jésus est tout pour moi, 
+Christ est ma vie, ma joie  
+Mon chemin est tracé, 
+Pour sa Gloire 
+Il a payé le prix, 
+Son amour me suffit  
+Je suis libre et sauvé, 
+Pour sa Gloire 
+
+Pont
+Non ma volonté, Non ma volonté 
+Que ta volonté soit faite, 
+Que ta volonté soit faite 
+`
+},
+{
+    id: "168",
+    title: "168- Au contrôle",
+    lyrics: `1.
+Des cieux Tu peux entendre
+Je sais que Tu t’approches
+Quand je T’adore
+Épris par Ton amour
+Les vagues, les vents viendront
+Mais je demeure
+
+Refrain:
+Je lève mes mains vers les cieux
+Je Te donne mon cœur
+Je dirai à mon âme, Tu es Dieu de tout
+Même si les mers se déchaînent 
+Tu parles et Tu les calmes
+Tu es mon repos, Tu es au contrôle
+
+2.
+Dans la vallée je crois
+Ton Saint Esprit est là
+Et me conduit
+Tu me guides à chaque étape
+Parle-moi encore
+J’ai besoin de Toi
+
+Pont:
+Toi seul est digne de confiance
+Nul ne peut changer Ta perfection
+Tu es Alpha et Omega
+Plus grand que ce que je comprends
+Il n’y a personne comme Toi Jésus
+`
+},
+{
+    id: "169",
+    title: "169- Libres de nos chaînes",
+    lyrics: `1.
+Libres de nos chaînes 
+Nous marchons vers Toi.
+Ta main souveraine 
+Affermit nos pas.
+Armés de lumière 
+Couronnés d'éclat
+Soyons sur la terre 
+Messagers de joie.
+ 
+Chœur:
+Alléluia !
+Que ton règne vienne !
+Maranatha !
+Viens, Jésus, règne en moi !
+
+2.
+Proclamons Sa grâce 
+Au creux de la nuit.
+Recherchons Sa face 
+Au cœur de Sa vie.
+Célébrons Sa gloire 
+Bannissons la peur.
+Chantons Sa victoire 
+Jésus est vainqueur.
+`
+},
+{
+    id: "170",
+    title: "170- J'entre dans le Sain‍‍t des Saints",
+    lyrics: `1.
+J'entre dans le Sain‍‍t des Saints
+J'entre par le sang de l'agn‍‍eau
+J'entre pour t'adorer toi seul
+J'entre pour ho‍‍norer Jé‍‍sus
+
+Refrain:
+Sei‍‍gneur je t'ad‍‍ore, oui je t'ado‍‍re
+Sei‍‍gneur je t'ad‍‍ore, oui je t'ado‍‍re
+Car ton nom est très saint, 
+Très saint, Seig‍‍neur
+Car ton nom est très saint, 
+Très saint, Seigneur
+`
+}
 ]
 export default frenchSongs;
 

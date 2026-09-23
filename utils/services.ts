@@ -1,6 +1,7 @@
 // utils/services.ts
-import { auth, db } from "@/services/firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { authService } from "@/services/authService";
+import { setUserDoc } from "@/services/firestoreSync";
 
 export type SectionKey = "introduction" | "partie1" | "partie2" | "partie3";
 
@@ -21,6 +22,10 @@ export interface Service {
   sections: Record<SectionKey, Chant[]>;
 }
 
+// Même clé que app/Service.tsx et app/ServiceDetails.tsx pour le cache local.
+const STORAGE_KEY = "@notes_services";
+const CLOUD_COLLECTION = "services";
+
 // Fonction pour générer une clé vraiment unique
 const generateUniqueKey = () => {
   return `chant-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
@@ -32,19 +37,15 @@ export const addChantToService = async (
   chant: Chant
 ): Promise<{ ok: boolean; error?: string }> => {
   try {
-    const user = auth.currentUser;
-    if (!user) {
-      return { ok: false, error: "Utilisateur non connecté" };
-    }
+    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    const services: Service[] = raw ? JSON.parse(raw) : [];
 
-    const serviceRef = doc(db, "users", user.uid, "cultes", serviceId);
-    const serviceSnap = await getDoc(serviceRef);
-
-    if (!serviceSnap.exists()) {
+    const serviceIndex = services.findIndex((s) => s.id === serviceId);
+    if (serviceIndex === -1) {
       return { ok: false, error: "Service non trouvé" };
     }
 
-    const service = serviceSnap.data() as Service;
+    const service = services[serviceIndex];
 
     // CRITIQUE : Créer une NOUVELLE instance du chant avec une clé unique
     const newChant: Chant = {
@@ -63,7 +64,20 @@ export const addChantToService = async (
       },
     };
 
-    await setDoc(serviceRef, updatedService);
+    const updatedServices = [...services];
+    updatedServices[serviceIndex] = updatedService;
+
+    // Cache local (fonctionnement hors-ligne, réponse instantanée)
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedServices));
+
+    // Synchronisation cloud en arrière-plan : ne bloque jamais le clic de
+    // l'utilisateur. Si ça échoue, l'ajout reste valable en local.
+    const user = authService.getCurrentUser();
+    if (user) {
+      setUserDoc(user.uid, CLOUD_COLLECTION, updatedService.id, updatedService).catch(
+        (error) => console.error("Erreur sync chant ajouté (arrière-plan):", error)
+      );
+    }
 
     return { ok: true };
   } catch (error) {

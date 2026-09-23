@@ -69,7 +69,7 @@ const About = () => {
           </View>
         </View>
         <Text style={styles.appName}>Chant d'Esperance & Hymne</Text>
-        <Text style={styles.version}>Version 1.1.9</Text>
+        <Text style={styles.version}>Version 2.0</Text>
       </View>
 
       <View style={styles.content}>

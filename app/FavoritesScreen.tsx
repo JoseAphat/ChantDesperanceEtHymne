@@ -15,6 +15,8 @@ import {
 import { moderateScale, scale } from "react-native-size-matters";
 import useFavorites from "@/hooks/useFavorites";
 import AdBanner from '@/components/AdBanner';
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 interface FavoriteSong {
   id: string;
   title: string;
@@ -25,6 +27,7 @@ interface FavoriteSong {
 }
 
 const FavoritesScreen: React.FC = () => {
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { id, title, lyrics, category, type } = useLocalSearchParams();
   const { getFavorites } = useFavorites();
@@ -202,345 +205,282 @@ const FavoritesScreen: React.FC = () => {
   );
 
   return (
-    <View style={[staticStyles.container, { backgroundColor: theme === "dark" ? "#121212" : "#dfdedcf7" }]}>
-      {/* ✅ Barre de recherche */}
-      <AdBanner />
-      <View style={[
-        staticStyles.searchContainer,
-        { backgroundColor: theme === "dark" ? "#1e1e1e" : "#ffffff" }
-      ]}>
-        <Ionicons 
-          name="search" 
-          size={20} 
-          color={theme === "dark" ? "#bbb" : "#7f8c8d"} 
-        />
-        <TextInput
-          style={[
-            staticStyles.searchInput,
-            { color: theme === "dark" ? "#fff" : "#333" }
-          ]}
-          placeholder="Rechercher dans mes favoris..."
-          placeholderTextColor={theme === "dark" ? "#888" : "#bbb"}
-          value={searchText}
-          onChangeText={setSearchText}
-        />
-        {searchText.length > 0 && (
-          <TouchableOpacity onPress={() => setSearchText("")}>
-            <Ionicons 
-              name="close-circle" 
-              size={20} 
-              color={theme === "dark" ? "#bbb" : "#7f8c8d"} 
-            />
-          </TouchableOpacity>
+  <LinearGradient
+    colors={theme === "dark" ? ["#121212", "#1a1a2e"] : ["#f5f6fa", "#e9ecf3"]}
+    style={staticStyles.container}
+  >
+    <AdBanner />
+
+    {/* Barre de recherche épurée, en pilule */}
+    <View style={[
+      staticStyles.searchContainer,
+      { backgroundColor: theme === "dark" ? "#1e1e1e" : "#ffffff" }
+    ]}>
+      <Ionicons name="search" size={18} color={theme === "dark" ? "#888" : "#a0a4ad"} />
+      <TextInput
+        style={[staticStyles.searchInput, { color: theme === "dark" ? "#fff" : "#2c3e50" }]}
+        placeholder="Rechercher dans mes favoris..."
+        placeholderTextColor={theme === "dark" ? "#666" : "#b0b4bd"}
+        value={searchText}
+        onChangeText={setSearchText}
+      />
+      {searchText.length > 0 && (
+        <TouchableOpacity onPress={() => setSearchText("")}>
+          <Ionicons name="close-circle" size={18} color={theme === "dark" ? "#888" : "#a0a4ad"} />
+        </TouchableOpacity>
+      )}
+    </View>
+
+    {/* Statistiques minimalistes, sans boîte */}
+    {filteredFavorites.length > 0 && (
+      <View style={staticStyles.statsRow}>
+        <Text style={[staticStyles.statsText, { color: theme === "dark" ? "#999" : "#8a8f99" }]}>
+          {filteredFavorites.length} chant{filteredFavorites.length > 1 ? 's' : ''} favori{filteredFavorites.length > 1 ? 's' : ''}
+        </Text>
+        {isSelectionMode && (
+          <Text style={[staticStyles.statsTextAccent]}>
+            {selectedSongs.length} sélectionné{selectedSongs.length > 1 ? 's' : ''}
+          </Text>
         )}
       </View>
+    )}
 
-      {/* ✅ Statistiques */}
-      {filteredFavorites.length > 0 && (
-        <View style={[
-          staticStyles.statsContainer,
-          { backgroundColor: theme === "dark" ? "#1e1e1e" : "#ffffff" }
-        ]}>
-          <Text style={[
-            staticStyles.statsText,
-            { color: theme === "dark" ? "#fff" : "#333" }
-          ]}>
-            {filteredFavorites.length} chant{filteredFavorites.length > 1 ? 's' : ''} favori{filteredFavorites.length > 1 ? 's' : ''}
+    <ScrollView contentContainerStyle={staticStyles.scrollViewContent}>
+      {filteredFavorites.length > 0 ? (
+        filteredFavorites.map((song, index) => (
+          <TouchableOpacity
+            key={index}
+            activeOpacity={0.7}
+            onPress={() => {
+              if (isSelectionMode) {
+                toggleSelection(song.id);
+              } else {
+                router.push({
+                  pathname: "/ChantDetails" as any,
+                  params: { id: song.originalId || song.id, category: song.category, title: song.title },
+                });
+              }
+            }}
+            onLongPress={() => toggleSelection(song.id)}
+            style={[
+              staticStyles.favoriteItem,
+              { backgroundColor: theme === "dark" ? "#1e1e1e" : "#ffffff" },
+              selectedSongs.includes(song.id) && staticStyles.favoriteItemSelected
+            ]}
+          >
+            <LinearGradient
+              colors={["#1E3A8A", "#0A1E42"]}
+              style={staticStyles.iconBadge}
+            >
+              <Ionicons name="musical-notes" size={16} color="#fff" />
+            </LinearGradient>
+
+            <View style={staticStyles.songDetails}>
+              <Text
+                style={[staticStyles.songTitle, { color: theme === "dark" ? "#fff" : "#1a1a2e" }]}
+                numberOfLines={1}
+              >
+                {song.title}
+              </Text>
+              <View style={[
+                staticStyles.categoryPill,
+                { backgroundColor: theme === "dark" ? "#2a2a3d" : "#eef0f7" }
+              ]}>
+                <Text style={[staticStyles.categoryPillText, { color: theme === "dark" ? "#aab" : "#5a5f6d" }]}>
+                  {song.category}
+                </Text>
+              </View>
+            </View>
+
+            <TouchableOpacity onPress={() => toggleSelection(song.id)} style={staticStyles.selectionButton}>
+              {isSelectionMode ? (
+                <Ionicons
+                  name={selectedSongs.includes(song.id) ? "checkbox" : "square-outline"}
+                  size={24}
+                  color={selectedSongs.includes(song.id) ? "#0A1E42" : theme === "dark" ? "#888" : "#c4c8d0"}
+                />
+              ) : (
+                <Ionicons name="heart" size={20} color="#e74c3c" />
+              )}
+            </TouchableOpacity>
+          </TouchableOpacity>
+        ))
+      ) : favoritesFromChantsDetails.length === 0 ? (
+        <View style={staticStyles.emptyContainer}>
+          <Ionicons name="heart-outline" size={72} color={theme === "dark" ? "#3a3a4a" : "#d5d8e0"} style={staticStyles.emptyIcon} />
+          <Text style={[staticStyles.noFavoritesText, { color: theme === "dark" ? "#999" : "#8a8f99" }]}>
+            Aucun favori pour le moment
           </Text>
-          {isSelectionMode && (
-            <Text style={[staticStyles.statsText, { color: "#0A1E42" }]}>
-              {selectedSongs.length} sélectionné{selectedSongs.length > 1 ? 's' : ''}
-            </Text>
-          )}
+          <Text style={[staticStyles.noFavoritesSubtext, { color: theme === "dark" ? "#777" : "#adb1ba" }]}>
+            Ajoutez vos chants préférés en appuyant sur l&apos;étoile dans les détails du chant.
+          </Text>
+        </View>
+      ) : (
+        <View style={staticStyles.emptyContainer}>
+          <Ionicons name="search" size={56} color={theme === "dark" ? "#3a3a4a" : "#d5d8e0"} style={staticStyles.emptyIcon} />
+          <Text style={[staticStyles.noFavoritesText, { color: theme === "dark" ? "#999" : "#8a8f99" }]}>
+            Aucun résultat trouvé
+          </Text>
+          <Text style={[staticStyles.noFavoritesSubtext, { color: theme === "dark" ? "#777" : "#adb1ba" }]}>
+            Essayez avec d&apos;autres mots-clés
+          </Text>
         </View>
       )}
+    </ScrollView>
 
-      <ScrollView contentContainerStyle={staticStyles.scrollViewContent}>
-        {filteredFavorites.length > 0 ? (
-          filteredFavorites.map((song, index) => (
-            <View 
-              key={index} 
-              style={[
-                staticStyles.favoriteItem,
-                { backgroundColor: theme === "dark" ? "#2c2c2c" : "#ffffff" },
-                selectedSongs.includes(song.id) && [
-                  staticStyles.favoriteItemSelected,
-                  { backgroundColor: theme === "dark" ? "#3a4a5c" : "#e3f2fd" }
-                ]
-              ]}
-            >
-              <TouchableOpacity
-                onPress={() => {
-                  if (isSelectionMode) {
-                    toggleSelection(song.id);
-                  } else {
-                    router.push({
-                      pathname: "/ChantDetails" as any,
-                      params: {
-                        id: song.originalId || song.id,
-                        category: song.category,
-                        title: song.title,
-                      },
-                    });
-                  }
-                }}
-                style={staticStyles.songTitleContainer}
-              >
-                <View style={staticStyles.songInfoContainer}>
-                  <Ionicons 
-                    name="musical-notes" 
-                    size={20} 
-                    color="#0A1E42" 
-                    style={staticStyles.favoriteIcon}
-                  />
-                  <View style={staticStyles.songDetails}>
-                    <Text style={[
-                      staticStyles.songTitle,
-                      { color: theme === "dark" ? "#fff" : "#2c3e50" }
-                    ]}>
-                      {song.title}
-                    </Text>
-                    <Text style={[
-                      staticStyles.songCategory,
-                      { color: theme === "dark" ? "#bbb" : "#7f8c8d" }
-                    ]}>
-                      {song.category}
-                    </Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity 
-                onPress={() => toggleSelection(song.id)}
-                style={staticStyles.selectionButton}
-              >
-                {isSelectionMode ? (
-                  <Ionicons
-                    name={selectedSongs.includes(song.id) ? "checkbox" : "square-outline"}
-                    size={28}
-                    color={selectedSongs.includes(song.id) ? "#0A1E42" : theme === "dark" ? "#bbb" : "#7f8c8d"}
-                  />
-                ) : (
-                  <Ionicons
-                    name="heart"
-                    size={24}
-                    color="#e74c3c"
-                  />
-                )}
-              </TouchableOpacity>
-            </View>
-          ))
-        ) : favoritesFromChantsDetails.length === 0 ? (
-          <View style={staticStyles.emptyContainer}>
-            <Ionicons 
-              name="heart-outline" 
-              size={80} 
-              color={theme === "dark" ? "#555" : "#bdc3c7"} 
-              style={staticStyles.emptyIcon}
-            />
-            <Text style={[
-              staticStyles.noFavoritesText,
-              { color: theme === "dark" ? "#bbb" : "#7f8c8d" }
-            ]}>
-              Aucun favori pour le moment !
-            </Text>
-            <Text style={[
-              staticStyles.noFavoritesSubtext,
-              { color: theme === "dark" ? "#888" : "#95a5a6" }
-            ]}>
-              Ajoutez vos chants préférés en appuyant sur l'étoile dans les détails du chant.
-            </Text>
-          </View>
-        ) : (
-          <View style={staticStyles.emptyContainer}>
-            <Ionicons 
-              name="search" 
-              size={60} 
-              color={theme === "dark" ? "#555" : "#bdc3c7"} 
-              style={staticStyles.emptyIcon}
-            />
-            <Text style={[
-              staticStyles.noFavoritesText,
-              { color: theme === "dark" ? "#bbb" : "#7f8c8d" }
-            ]}>
-              Aucun résultat trouvé
-            </Text>
-            <Text style={[
-              staticStyles.noFavoritesSubtext,
-              { color: theme === "dark" ? "#888" : "#95a5a6" }
-            ]}>
-              Essayez avec d&apos;autres mots-clés
-            </Text>
-          </View>
-        )}
-      </ScrollView>
-
-      {/* ✅ Bouton de suppression amélioré */}
-      {selectedSongs.length > 0 && (
-        <View style={staticStyles.deleteButton}>
-          <TouchableOpacity
-            onPress={handleRemoveSelected}
-            style={staticStyles.deleteButtonContent}
-          >
-            <Ionicons 
-              name="trash" 
-              size={20} 
-              color="red" 
-              style={staticStyles.deleteButtonIcon} 
-            />
+    {selectedSongs.length > 0 && (
+      <View style={[staticStyles.deleteButtonWrapper, { bottom: insets.bottom + 20 }]}>
+        <TouchableOpacity onPress={handleRemoveSelected} activeOpacity={0.85}>
+          <LinearGradient colors={["#1E3A8A", "#0A1E42"]} style={staticStyles.deleteButton}>
+            <Ionicons name="trash-outline" size={18} color="white" style={{ marginRight: 8 }} />
             <Text style={staticStyles.deleteButtonText}>
               Supprimer {selectedSongs.length} sélection{selectedSongs.length > 1 ? 's' : ''}
             </Text>
-          </TouchableOpacity>
-        </View>
-      )}
-    </View>
-  );
+          </LinearGradient>
+        </TouchableOpacity>
+      </View>
+    )}
+  </LinearGradient>
+);
 };
-  const staticStyles = StyleSheet.create({
-    container: {
-      flex: 1,
-    },
-    searchContainer: {
-      margin: 16,
-      borderRadius: 12,
-      paddingHorizontal: 16,
-      paddingVertical: 12,
-      flexDirection: "row",
-      alignItems: "center",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 4,
-      elevation: 3,
-    },
-    searchInput: {
-      flex: 1,
-      marginLeft: 12,
-      fontSize: 16,
-      fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-    },
-    scrollViewContent: {
-      paddingBottom: 100,
-    },
-    favoriteItem: {
-      marginHorizontal: 16,
-      marginVertical: 8,
-      borderRadius: 16,
-      padding: 20,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.15,
-      elevation: 6,
-      shadowRadius: moderateScale(8),
-          borderColor: "#0A1E42",
-          borderLeftWidth: scale(3),
-          borderRightWidth: scale(2),
-    },
-    favoriteItemSelected: {
-      borderWidth: 2,
-      borderColor: "#0A1E42",
-    },
-    songTitleContainer: {
-      flex: 1,
-      marginRight: 12,
-    },
-    songTitle: {
-      fontSize: 15,
-      color: "#0A1E42",
-      marginBottom: 4,
-      fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-      fontWeight: "bold",
-    
-    },
-    songCategory: {
-      fontSize: 14,
-      fontStyle: "italic",
-      color: "#0A1E42",
-    },
-    selectionButton: {
-      padding: 8,
-      borderRadius: 20,
-    },
-    emptyContainer: {
-      flex: 1,
-      justifyContent: "center",
-      alignItems: "center",
-      paddingHorizontal: 40,
-      paddingTop: 60,
-    },
-    emptyIcon: {
-      marginBottom: 20,
-      opacity: 0.6,
-    },
-    noFavoritesText: {
-      fontSize: 20,
-      textAlign: "center",
-      fontWeight: "500",
-      marginBottom: 12,
-    },
-    noFavoritesSubtext: {
-      fontSize: 16,
-      textAlign: "center",
-      lineHeight: 24,
-    },
-    deleteButton: {
-      position: "absolute",
-      bottom: 20,
-      left: 20,
-      right: 20,
-      backgroundColor: "#0A1E42",
-      paddingVertical: 16,
-      borderRadius: 12,
-      alignItems: "center",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.3,
-      shadowRadius: 8,
-      elevation: 8,
-    },
-    deleteButtonText: {
-      color: "white",
-      fontSize: 18,
-      fontWeight: "bold",
-    },
-    statsContainer: {
-      margin: 16,
-      marginTop: 0,
-      padding: 16,
-      borderRadius: 12,
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 4,
-      elevation: 3,
-    },
-    statsText: {
-      fontSize: 16,
-      fontWeight: "500",
-    },
-    favoriteIcon: {
-      marginRight: 8,
-    },
-    songInfoContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    songDetails: {
-      flex: 1,
-    },
-    deleteButtonContent: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    deleteButtonIcon: {
-      marginRight: 8,
-    }
-  });
+ const staticStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  searchContainer: {
+    marginHorizontal: 16,
+    marginTop: 16,
+    borderRadius: 24,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  searchInput: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 15,
+    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
+  },
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+  },
+  statsText: {
+    fontSize: 13,
+    fontWeight: "500",
+    letterSpacing: 0.2,
+  },
+  statsTextAccent: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#0A1E42",
+  },
+  scrollViewContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 120,
+  },
+  favoriteItem: {
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+  favoriteItemSelected: {
+    borderWidth: 1.5,
+    borderColor: "#0A1E42",
+  },
+  iconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  songDetails: {
+    flex: 1,
+  },
+  songTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+    marginBottom: 6,
+    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
+  },
+  categoryPill: {
+    alignSelf: "flex-start",
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  categoryPillText: {
+    fontSize: 11,
+    fontWeight: "600",
+    textTransform: "uppercase",
+    letterSpacing: 0.3,
+  },
+  selectionButton: {
+    padding: 6,
+    marginLeft: 8,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 40,
+    paddingTop: 80,
+  },
+  emptyIcon: {
+    marginBottom: 20,
+  },
+  noFavoritesText: {
+    fontSize: 18,
+    textAlign: "center",
+    fontWeight: "600",
+    marginBottom: 8,
+  },
+  noFavoritesSubtext: {
+    fontSize: 14,
+    textAlign: "center",
+    lineHeight: 22,
+  },
+  deleteButtonWrapper: {
+    position: "absolute",
+    left: 20,
+    right: 20,
+    borderRadius: 14,
+    shadowColor: "#0A1E42",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  deleteButton: {
+    paddingVertical: 16,
+    borderRadius: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  deleteButtonText: {
+    color: "white",
+    fontSize: 15,
+    fontWeight: "600",
+    letterSpacing: 0.2,
+  },
+});
 export default FavoritesScreen;

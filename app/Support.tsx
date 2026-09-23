@@ -157,11 +157,11 @@ const handleMonCashPress1 = () => {
           <View style={styles.infoCard}>
             <View style={styles.infoItem}>
               <Text style={styles.infoLabel}>Version de l'application</Text>
-              <Text style={styles.infoValue}>1.1.9</Text>
+              <Text style={styles.infoValue}>2.0</Text>
             </View>
             <View style={styles.infoItem}>
               <Text style={styles.infoLabel}>Dernière mise à jour</Text>
-              <Text style={styles.infoValue}>10 Février 2026</Text>
+              <Text style={styles.infoValue}>17 Août 2026</Text>
             </View>
           </View>
         </View>
