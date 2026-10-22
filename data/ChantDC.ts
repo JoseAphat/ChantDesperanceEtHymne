@@ -3,6 +3,7 @@ export type Chant = {
   id: string;
   title: string;
   lyrics: string;
+  writer?: string;
   //type: string;
 };
 const chantsC = [
@@ -2439,6 +2440,7 @@ N a chante yon kantik nouvo
 E kouwone li Senyè.
 N a chante yon kantik nouvo
 E kouwone li Senyè.`,
+writer: "Edward Perronet",
   },
   {
     id: "71",

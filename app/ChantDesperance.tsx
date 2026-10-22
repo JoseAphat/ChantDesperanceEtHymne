@@ -1,6 +1,6 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useNavigation, useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import {
   Dimensions,
   FlatList,
@@ -32,6 +32,7 @@ import OmbreF from "@/data/OmbreReveil";
 import ReveNC from "@/data/ReveillonsCreole";
 import ReveNF from "@/data/ReveillonsFrancais";
 import RevNC from "@/data/ReveillonsNous";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SEARCH_HISTORY_KEY = '@search_history';
 const MAX_HISTORY_ITEMS = 10;
@@ -153,19 +154,20 @@ const ChantDesperance: React.FC = () => {
   const [inputValue, setInputValue] = useState<string>("");
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const insets = useSafeAreaInsets();
   
   const DASHES_RE = /[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE58\uFE63\uFF0D]/g;
   const DIACRITICS_RE = /[\u0300-\u036f]/g;
 
-  useEffect(() => {
-    navigation.setOptions({
+  useLayoutEffect(() => {
+  navigation.setOptions({
   headerTitle: "Chant d'Espérance",
   headerTitleStyle: {
     color: "#0A1E42",
     fontSize: moderateScale(16),
   },
   headerStyle: {
-    height: verticalScale(100),
+    height: verticalScale(110),
     backgroundColor: "#dfdedcf7",
   },
   headerTitleAlign: "center",
@@ -179,7 +181,7 @@ const ChantDesperance: React.FC = () => {
       }}
     >
       <TouchableOpacity onPress={() => navigation.goBack()}>
-        <Ionicons name="arrow-back" size={responsiveModerateScale(28)} color="#0A1E42" />
+        <Ionicons name="arrow-back" size={responsiveModerateScale(20)} color="#0A1E42" />
       </TouchableOpacity>
     </View>
   ),
@@ -865,18 +867,22 @@ const ChantDesperance: React.FC = () => {
 
       {/* Liste des options */}
       <FlatList
-        data={options}
+       data={options}
         keyExtractor={(item) => item.id}
         numColumns={2}
         columnWrapperStyle={styles.row}
+        contentContainerStyle={{ paddingBottom: insets.bottom + responsiveVerticalScale(20) }}
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <TouchableOpacity
-            onPress={() => handleOptionPress(item.id, item.title)}
-            style={styles.chantItem}
-          >
-            <Image source={item.image} style={styles.chantImage} />
-            <Text style={styles.chantTitle}>{item.title}</Text>
-          </TouchableOpacity>
+  onPress={() => handleOptionPress(item.id, item.title)}
+  style={styles.chantItem}
+>
+  <View style={styles.imageShadow}>
+    <Image source={item.image} style={styles.chantImage} />
+  </View>
+  <Text style={styles.chantTitle}>{item.title}</Text>
+</TouchableOpacity>
         )}
       />
     </View>
@@ -887,7 +893,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0A1E42",
-    paddingHorizontal: responsiveScale(16),
+    paddingHorizontal: responsiveScale(10),
     paddingTop: responsiveVerticalScale(0),
   },
   searchWrapper: {
@@ -1006,35 +1012,39 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: responsiveVerticalScale(16),
-    gap: responsiveScale(10),
+  //  marginBottom: responsiveVerticalScale(16),
+   // gap: responsiveScale(10),
   },
   chantItem: {
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#dfdedcf7",
-    padding: responsiveVerticalScale(10),
-    borderRadius: responsiveModerateScale(12),
-    width: "46%",
-    height: responsiveVerticalScale(110),
-    marginBottom: responsiveVerticalScale(15),
-    shadowColor: "#000",
-    shadowOpacity: 0.2,
-    shadowOffset: { width: 0, height: 3 },
-    shadowRadius: responsiveModerateScale(6),
-    elevation: 5,
-    borderColor: "red",
-    borderLeftWidth: responsiveModerateScale(4),
-    borderRightWidth: responsiveModerateScale(4),
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#dfdedcf7",
+        borderRadius: responsiveModerateScale(12),
+        width: "43%",
+        minHeight: responsiveVerticalScale(80), // minHeight : s'adapte aux grandes polices
+        marginBottom: responsiveVerticalScale(12), // espacement entre rangées
+        shadowColor: "#000",
+        shadowOpacity: 0.2,
+        shadowOffset: { width: 0, height: 3 },
+        shadowRadius: responsiveModerateScale(6),
+        elevation: 5,
+        borderColor: "#eb410e",
+        borderLeftWidth: responsiveModerateScale(2),
+        borderRightWidth: responsiveModerateScale(2),
+  },
+    imageShadow: {
+    borderRadius: responsiveModerateScale(25),
+      backgroundColor: "transparent",
+      shadowColor: "#13060249",
+      shadowOpacity: 0.35,
+      shadowOffset: { width: 0, height: 2 },
+      shadowRadius: responsiveModerateScale(4),
+      elevation: 4,                // ombre sur Android
   },
   chantImage: {
-    width: responsiveScale(65),
+    borderRadius: responsiveModerateScale(25),
+    width: responsiveScale(55),
     height: responsiveVerticalScale(45),
-    marginBottom: responsiveVerticalScale(6),
-    borderColor: "#0A1E42",
-    borderWidth: 1,
-    borderRadius: responsiveModerateScale(10),
-    resizeMode: "contain",
   },
   chantTitle: {
     fontSize: responsiveModerateScale(12),

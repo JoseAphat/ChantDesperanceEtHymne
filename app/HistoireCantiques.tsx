@@ -1,16 +1,30 @@
+import { getHistoiresCEFByCategory } from "@/components/data/HistoireChantDF";
+import { getHistoiresCECByCategory } from "@/components/data/HistoireChantDC";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useNavigation } from "expo-router";
 import React, { useLayoutEffect, useMemo, useState } from "react";
-import { FlatList, Text, TouchableOpacity, View, Alert,Linking } from "react-native";
-import { moderateScale, scale, verticalScale } from "react-native-size-matters";
-import { getHistoiresByCategory } from "@/components/data/HistoireChants";
+import {
+  Alert,
+  FlatList,
+  Linking,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import {
+  moderateScale,
+  scale,
+  verticalScale,
+} from "react-native-size-matters";
 
 export default function HistoireCantiques() {
   const navigation = useNavigation();
+
   const { category, title } = useLocalSearchParams<{
     category: string;
     title: string;
   }>();
+
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   useLayoutEffect(() => {
@@ -19,19 +33,36 @@ export default function HistoireCantiques() {
       headerTitleAlign: "center",
       headerStyle: { backgroundColor: "#0A1E42" },
       headerTintColor: "white",
-      headerTitleStyle: { fontWeight: "bold", fontSize: moderateScale(16) },
+      headerTitleStyle: {
+        fontWeight: "bold",
+        fontSize: moderateScale(16),
+      },
     });
   }, [navigation]);
 
-  const items = useMemo(
-    () => getHistoiresByCategory(category ?? ""),
-    [category]
-  );
+  const items = useMemo(() => {
+    if (!category) return [];
+
+    // Histoires des chants français
+    if (category === "Chant d'Esperance Francais") {
+      return getHistoiresCEFByCategory(category);
+    }
+
+    // Histoires des chants créoles
+    if (category === "Chant d'Esperance Créole") {
+      return getHistoiresCECByCategory(category);
+    }
+
+    return [];
+  }, [category]);
+
   const openLink = (url: string) => {
-  Linking.openURL(url).catch(() =>
-    Alert.alert("Erreur", "Impossible d'ouvrir ce lien.")
-  );
-};
+    if (!url) return;
+
+    Linking.openURL(url).catch(() =>
+      Alert.alert("Erreur", "Impossible d'ouvrir ce lien.")
+    );
+  };
 
   return (
     <View
@@ -58,19 +89,32 @@ export default function HistoireCantiques() {
       <FlatList
         data={items}
         keyExtractor={(i) => i.key}
-        contentContainerStyle={{ paddingBottom: verticalScale(40) }}
-        ItemSeparatorComponent={() => <View style={{ height: verticalScale(8) }} />}
+        contentContainerStyle={{
+          paddingBottom: verticalScale(40),
+        }}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: verticalScale(8) }} />
+        )}
         ListEmptyComponent={
-          <Text style={{ textAlign: "center", marginTop: 40, color: "#666" }}>
+          <Text
+            style={{
+              textAlign: "center",
+              marginTop: 40,
+              color: "#666",
+            }}
+          >
             Aucune histoire disponible pour le moment.
           </Text>
         }
         renderItem={({ item }) => {
           const open = openKey === item.key;
+
           return (
             <TouchableOpacity
               activeOpacity={0.8}
-              onPress={() => setOpenKey(open ? null : item.key)}
+              onPress={() =>
+                setOpenKey(open ? null : item.key)
+              }
               style={{
                 backgroundColor: "#fff",
                 borderRadius: moderateScale(8),
@@ -80,7 +124,12 @@ export default function HistoireCantiques() {
                 borderLeftColor: "red",
               }}
             >
-              <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                }}
+              >
                 <Text
                   style={{
                     flex: 1,
@@ -91,6 +140,7 @@ export default function HistoireCantiques() {
                 >
                   {item.numero}. {item.titre}
                 </Text>
+
                 <Ionicons
                   name={open ? "chevron-up" : "chevron-down"}
                   size={20}
@@ -99,58 +149,92 @@ export default function HistoireCantiques() {
               </View>
 
               {open && (
-                <View style={{ marginTop: verticalScale(10) }}>
+                <View
+                  style={{
+                    marginTop: verticalScale(10),
+                  }}
+                >
                   {!!item.auteur && (
-                    <Text style={{ fontStyle: "italic", color: "#444" }}>
+                    <Text
+                      style={{
+                        fontStyle: "italic",
+                        color: "#444",
+                      }}
+                    >
                       Auteur : {item.auteur}
                     </Text>
                   )}
+
                   {!!item.annee && (
-                    <Text style={{ fontStyle: "italic", color: "#444" }}>
+                    <Text
+                      style={{
+                        fontStyle: "italic",
+                        color: "#444",
+                      }}
+                    >
                       Année : {item.annee}
                     </Text>
                   )}
+
                   <Text
                     style={{
                       marginTop: verticalScale(8),
                       lineHeight: 22,
                       fontSize: scale(14),
                       color: "#222",
+                      textAlign: "justify",
                     }}
                   >
                     {item.texte}
                   </Text>
+
                   {!!item.references?.length && (
-  <View style={{ marginTop: verticalScale(12) }}>
-    <Text style={{ fontWeight: "600", color: "#0A1E42", marginBottom: 4 }}>
-      Pour en savoir plus
-    </Text>
-    {item.references.map((ref, index) => (
-      <TouchableOpacity
-        key={index}
-        onPress={() => openLink(ref.url)}
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          paddingVertical: verticalScale(4),
-        }}
-      >
-       <Ionicons name="link-outline" size={16} color="#1E3A8A" />
-<Text
-  style={{
-    marginLeft: 6,
-    color: "#1E3A8A",
-    textDecorationLine: "underline",
-    fontSize: scale(14),
-    flexShrink: 1,
-  }}
->
-  {ref.label}
-</Text>
-      </TouchableOpacity>
-    ))}
-  </View>
-)}
+                    <View
+                      style={{
+                        marginTop: verticalScale(12),
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontWeight: "600",
+                          color: "#0A1E42",
+                          marginBottom: 4,
+                        }}
+                      >
+                        Pour en savoir plus
+                      </Text>
+
+                      {item.references.map((ref, index) => (
+                        <TouchableOpacity
+                          key={index}
+                          onPress={() => openLink(ref.url)}
+                          style={{
+                            flexDirection: "row",
+                            alignItems: "center",
+                            paddingVertical: verticalScale(4),
+                          }}
+                        >
+                          <Ionicons
+                            name="link-outline"
+                            size={16}
+                            color="#1E3A8A"
+                          />
+
+                          <Text
+                            style={{
+                              marginLeft: 6,
+                              color: "#1E3A8A",
+                              textDecorationLine: "underline",
+                              fontSize: scale(14),
+                              flexShrink: 1,
+                            }}
+                          >
+                            {ref.label}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  )}
                 </View>
               )}
             </TouchableOpacity>

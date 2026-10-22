@@ -11,6 +11,7 @@ import {
   Animated,
 } from "react-native";
 import { router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAuth } from "@/hooks/useAuth";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -68,6 +69,9 @@ export default function LoginScreen() {
     setSigningIn(true);
     try {
       await login();
+      // Mémorise que la configuration du compte est terminée :
+      // l'écran de connexion ne sera plus affiché aux prochains lancements.
+      await AsyncStorage.setItem("@auth_done", "true");
       router.replace("/");
       // Pas de setSigningIn(false) ici : on garde le voile affiché
       // jusqu'à ce que la navigation démonte cet écran, pour éviter
@@ -123,7 +127,7 @@ export default function LoginScreen() {
           tous vos appareils grâce à votre compte Google.
         </Text>
 
-        {/* Carte blanche regroupant les actions de connexion */}
+        {/* Carte regroupant les actions de connexion */}
         <View style={styles.card}>
           <TouchableOpacity
             style={styles.googleButton}
@@ -311,8 +315,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.2,
         shadowRadius: 20,
       },
-      android: {
-      },
+      android: {},
     }),
   },
 

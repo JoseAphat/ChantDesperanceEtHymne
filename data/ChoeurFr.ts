@@ -2,6 +2,7 @@ export type Chant = {
   id: string;
   title: string;
   lyrics: string;
+  writter: string;
 };
 const frenchSongs = [
   {
@@ -5118,7 +5119,60 @@ Très saint, Seig‍‍neur
 Car ton nom est très saint, 
 Très saint, Seigneur
 `
-}
+},
+{
+    id: "171",
+    title: "171- Merci",
+    lyrics: `1.
+    Ma victoire est dans ton sang
+    Ma confiance est dans ton nom
+    Tu as pris ma honte pour que je brille
+    Tu as tout fais sans rien demander
+
+    Refrain:
+    Alors je dis:
+    Merci, merci
+    Merci Seigneur, merci
+
+    2.
+    Ce n'est pas juste un beau chant
+    C'est l'histoire de ma vie
+    Je suis le fruit de sa grâce
+    Je ne serais pas là sans son amour
+    `
+},
+{
+    id: "172",
+    title: "172- Je t'adore",
+    lyrics: `1.
+La terre entière est remplie de ta gloire 
+Les ténèbres s'enfuient à l'écho de ta voix 
+La création toute entière contemple 
+La splendeur du lion de Juda 
+Oh Roi 
+
+Tu parles et ce qui est mort reprends vie 
+Tu déclares et ce qui n'existe pas surgit 
+Tous les peuples et toutes les nations du monde 
+Regardent à Toi Adonai 
+Oh Roi 
+
+Saint, saint, saint, oh éternel 
+Toi qui a fait terre et ciel 
+Je t'adore Oh Dieu 
+Je t'adore Oh Dieu 
+Tout en moi reconnait 
+Que tes œuvres sont parfaites 
+Je t'adore Oh Dieu 
+Je t'adore Oh Dieu 
+
+Racheté je suis car tu m'as 
+fais don de ton nom 
+Tu mérites mon adoration 
+Oh roi de Sion `,
+writer:"Jonathan Cambela",
+},
+
 ]
 export default frenchSongs;
 

@@ -26,13 +26,16 @@ import { useAuth } from "@/hooks/useAuth";
 import { deleteUserDoc, getUserCollection, setUserDoc } from "@/services/firestoreSync";
 
 // 🔹 Types
-type SectionKey = "introduction" | "partie1" | "partie2" | "partie3";
+// Les parties sont dynamiques : la clé est une simple chaîne.
+// Les 4 parties d'origine gardent leurs clés historiques (compatibilité avec les anciens cultes).
+type SectionKey = string;
 interface Chant { 
   id: string | number; 
   title: string; 
   lyrics: string; 
   category: string; 
   author: string;
+  custom?: boolean;
 }
 interface Service {
   id: string;
@@ -40,11 +43,36 @@ interface Service {
   createdAt: string;
   pinned?: boolean;
   sections: Record<SectionKey, Chant[]>;
+  // Ordre d'affichage des parties (absent = ordre par défaut des anciens cultes)
+  sectionOrder?: SectionKey[];
+  // Noms personnalisés des parties (absent = nom par défaut)
+  sectionLabels?: Record<SectionKey, string>;
 }
 
 // 🔹 Clé de stockage
 const STORAGE_KEY = "@notes_services";
 const CLOUD_COLLECTION = "services";
+
+// 🔹 Parties historiques (uniquement pour les anciens cultes)
+const DEFAULT_KEYS: SectionKey[] = ["introduction", "partie1", "partie2", "partie3"];
+
+const DEFAULT_LABELS: Record<string, string> = {
+  introduction: "Introduction",
+  partie1: "1ère Partie",
+  partie2: "2ème Partie",
+  partie3: "3ème Partie",
+};
+
+// Liste ordonnée des parties d'un culte
+const sectionKeys = (svc: Service): SectionKey[] =>
+  svc.sectionOrder ?? [
+    ...DEFAULT_KEYS,
+    ...Object.keys(svc.sections ?? {}).filter((k) => !DEFAULT_KEYS.includes(k)),
+  ];
+
+// Nom affiché d'une partie
+const labelFor = (svc: Service, key: SectionKey): string =>
+  svc.sectionLabels?.[key] ?? DEFAULT_LABELS[key] ?? "Nouvelle partie";
 
 // 🔹 Couleurs modernes
 const COLORS = {
@@ -211,12 +239,15 @@ const Culte: React.FC = () => {
     }
     const now = new Date().toISOString();
     const id = `${Date.now()}`;
+    // Aucune partie par défaut : l'utilisateur crée ses propres parties.
     const service: Service = {
       id,
       name,
       createdAt: now,
       pinned: false,
-      sections: { introduction: [], partie1: [], partie2: [], partie3: [] },
+      sections: {},
+      sectionOrder: [],
+      sectionLabels: {},
     };
     await save([service, ...services]);
     setShowAdd(false);
@@ -266,28 +297,42 @@ const Culte: React.FC = () => {
   };
 
   const shareService = async (service: Service) => {
-    const fmt = (arr: Chant[]) =>
-      arr.length 
-        ? arr.map((c) => `# ${c.title.substring(0, 4)}  ${c.category} \n ${c.title.substring(4)}`).join("\n\n") 
-        : "—";
-    
-    const text =
-      `Service: ${service.name}\n` +
-      `Créé le: ${new Date(service.createdAt).toLocaleString()}\n\n` +
-      `Introduction:\n${fmt(service.sections.introduction)}\n\n` +
-      `1ère partie:\n${fmt(service.sections.partie1)}\n\n` +
-      `2ème partie:\n${fmt(service.sections.partie2)}\n\n` +
-      `3ème partie:\n${fmt(service.sections.partie3)}\n`;
+  const fmt = (arr: Chant[]) =>
+  arr.length
+    ? arr
+        .map((c) => {
+          // Chant saisi à la main : le texte reste sur une seule ligne
+          if (c.custom) return `# ${c.title}`;
 
-    try {
-      await Share.share({ message: text });
-    } catch (e) {
-      Alert.alert("Erreur", "Impossible de partager ce culte.");
-    }
-  };
+          const head = c.title.substring(0, 4);
+          const rest = c.title.substring(4);
+          const cat = c.category ? `  ${c.category}` : "";
+          return `# ${head}${cat} \n ${rest}`;
+        })
+        .join("\n\n")
+    : "—";
+  // Parties dynamiques : on suit l'ordre et les noms choisis par l'utilisateur.
+  const body = sectionKeys(service)
+    .map((k) => `${labelFor(service, k)}:\n${fmt(service.sections[k] ?? [])}`)
+    .join("\n\n");
+
+  const text =
+    `Service: ${service.name}\n` +
+    `Créé le: ${new Date(service.createdAt).toLocaleString()}\n\n` +
+    (body ? `${body}\n` : "Aucune partie.\n");
+
+  try {
+    await Share.share({ message: text });
+  } catch (e) {
+    Alert.alert("Erreur", "Impossible de partager ce culte.");
+  }
+};
 
   const getChantCount = (service: Service) => {
-    return Object.values(service.sections).reduce((total, section) => total + section.length, 0);
+    return Object.values(service.sections ?? {}).reduce(
+      (total, section) => total + (section?.length ?? 0),
+      0
+    );
   };
 
   const sorted = useMemo(() => {
@@ -421,6 +466,7 @@ const Culte: React.FC = () => {
                 value={newName}
                 onChangeText={setNewName}
                 style={styles.input}
+                autoCapitalize="words"
                 autoFocus
                 returnKeyType="done"
                 onSubmitEditing={createService}
@@ -665,7 +711,7 @@ const styles = StyleSheet.create({
     borderRadius: scale(12), 
     paddingHorizontal: scale(16), 
     paddingVertical: verticalScale(14),
-    fontSize: moderateScale(16),
+    fontSize: moderateScale(14),
     color: COLORS.text,
     borderWidth: 1,
     borderColor: COLORS.border,

@@ -16,6 +16,7 @@ import OmbreF from "@/data/OmbreReveil";
 import ReveNC from "@/data/ReveillonsCreole";
 import ReveNF from "@/data/ReveillonsFrancais";
 import RevNC from "@/data/ReveillonsNous";
+import SurLesAiles from "./AilesFoi";
 
 export type Chant = {
   id: string | number;
@@ -51,4 +52,5 @@ export const SOURCES: SongSource[] = [
   { data: CreoleSongs, type: "Kreyol", category: "Chœurs Créole" },
   { data: englishSongs, type: "English", category: "Choeurs Anglais" },
   { data: frenchSongs, type: "Franc", category: "Choeurs Français" },
+  { data: SurLesAiles, type: "Ailes", category: "Ailes de la Foi" },
 ];

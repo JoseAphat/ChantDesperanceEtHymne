@@ -987,7 +987,7 @@ Je reçois de toi la vie
 Qui m'affranchit du péché.
 
 	4.
-Jésus-Christ, en payant ma dette,
+Jésus, en payant ma dette,
 A grand prix m'a racheté
 Près de Lui ma place est prête
 Au ciel, pour l'éternité.

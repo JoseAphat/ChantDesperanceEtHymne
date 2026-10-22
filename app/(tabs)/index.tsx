@@ -1,16 +1,17 @@
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import MaterialCommunityIcons from "@expo/vector-icons/build/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import MainMenu from "@/components/MainMenu";
-import { searchSongs, warmupSearchCache } from "@/utils/searchSongs";
+import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect, useLocalSearchParams, useNavigation } from "expo-router";
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
+  BackHandler,
   Image,
+  ImageSourcePropType,
+  Keyboard,
   Linking,
   Platform,
   ScrollView,
@@ -23,57 +24,172 @@ import {
 import "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
-import {
-  styles,
-  responsiveModerateScale,
-} from "@/styles/index.styles";
 
+import MainMenu from "@/components/MainMenu";
+import { responsiveModerateScale, styles } from "@/styles/index.styles";
+import { searchSongs, warmupSearchCache } from "@/utils/searchSongs";
+import { setSearchResults } from "@/utils/searchResultsStore";
+
+// ---------------------------------------------------------------------------
+// Constantes (hors du composant pour ne pas être recréées à chaque rendu)
+// ---------------------------------------------------------------------------
+const SEARCH_HISTORY_KEY = "@search_history_main";
+// Ancienne clé : les résultats ne passent plus par AsyncStorage.
+// On la supprime au démarrage pour libérer l'espace éventuellement occupé.
+const LEGACY_SEARCH_RESULTS_KEY = "@search_results_temp";
+const MAX_HISTORY_ITEMS = 10;
+const NAVIGATION_LOCK_MS = 800;
+
+const CONTACT_EMAIL = "gedelienjosaphat@gmail.com";
+const FACEBOOK_PAGE_ID = "61574869895472";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.berly.ChantDesperance";
+
+// Routes centralisées (chemins absolus : indépendants de l'emplacement du
+// fichier). Si une route ne fonctionne pas, ne modifiez que cet objet.
+const ROUTES = {
+  politique: "/Politique",
+  foire: "/Foire",
+  about: "/About",
+  support: "/Support",
+  chantDesperance: "/ChantDesperance",
+  hymneEtLouange: "/HymneEtLouange",
+  ailes: "/Ailes_de_la_foi",
+  english: "/English",
+  choeurFrancais: "/ChoeurFrancais",
+  choeurCreole: "/ChoeurCreole",
+  favoris: "/FavoritesScreen",
+  service: "/Service",
+  notes: "/Notes",
+  searchResults: "/SearchResults",
+} as const;
+
+type BookItem = {
+  label: string;
+  image: ImageSourcePropType;
+  onPress: () => void;
+  disabled?: boolean;
+};
+
+// ---------------------------------------------------------------------------
+// Historique : lecture / écriture centralisées et validées
+// ---------------------------------------------------------------------------
+const readHistory = async (): Promise<string[]> => {
+  try {
+    const raw = await AsyncStorage.getItem(SEARCH_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((x): x is string => typeof x === "string")
+      .slice(0, MAX_HISTORY_ITEMS);
+  } catch (error) {
+    console.error("Erreur lors de la lecture de l'historique:", error);
+    return [];
+  }
+};
+
+const writeHistory = async (history: string[]): Promise<void> => {
+  await AsyncStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
+};
 
 export default function App() {
   const [inputValue, setInputValue] = useState<string>("");
   const [menuVisible, setMenuVisible] = useState(false);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+
   const navigation = useNavigation();
   const { fromNotes, section } = useLocalSearchParams();
   const isFromNotes = fromNotes === "true";
 
-  const SEARCH_HISTORY_KEY = '@search_history_main';
-  const SEARCH_RESULTS_TEMP_KEY = '@search_results_temp';
-  const MAX_HISTORY_ITEMS = 10;
+  // Garde anti double-appui (navigation et recherche)
+  const isNavigating = useRef(false);
+  const isSearchingRef = useRef(false);
+  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Charger l'historique au montage du composant
+  // -------------------------------------------------------------------------
+  // Montage / démontage
+  // -------------------------------------------------------------------------
   useEffect(() => {
-    loadSearchHistory();
-    // ✅ Préchauffe le cache de recherche en arrière-plan (petits paquets,
+    readHistory().then(setSearchHistory);
+
+    // Nettoyage de l'ancienne clé de résultats temporaires
+    AsyncStorage.removeItem(LEGACY_SEARCH_RESULTS_KEY).catch(() => {});
+
+    // Préchauffe le cache de recherche en arrière-plan (petits paquets,
     // ne bloque jamais l'UI), pour que la 1ère recherche ne freeze plus.
     warmupSearchCache();
+
+    return () => {
+      if (blurTimer.current) clearTimeout(blurTimer.current);
+      if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    };
   }, []);
 
-  const loadSearchHistory = async () => {
-    try {
-      const history = await AsyncStorage.getItem(SEARCH_HISTORY_KEY);
-      if (history) {
-        setSearchHistory(JSON.parse(history));
-      }
-    } catch (error) {
-      console.error('Erreur lors du chargement de l\'historique:', error);
-    }
-  };
+  // -------------------------------------------------------------------------
+  // Navigation sécurisée (évite les doubles empilements d'écrans)
+  // -------------------------------------------------------------------------
+  const safePush = useCallback((to: Parameters<typeof router.push>[0]) => {
+    if (isNavigating.current) return;
+    isNavigating.current = true;
+    router.push(to);
 
+    if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    navigationTimer.current = setTimeout(() => {
+      isNavigating.current = false;
+    }, NAVIGATION_LOCK_MS);
+  }, []);
+
+  // Au retour sur l'écran : on vide la recherche, on ferme l'historique
+  // et on déverrouille la navigation.
+  useFocusEffect(
+    useCallback(() => {
+      setInputValue("");
+      setShowHistory(false);
+      isNavigating.current = false;
+    }, [])
+  );
+
+  // Bouton Retour Android : ferme d'abord le menu, puis l'historique
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+        if (menuVisible) {
+          setMenuVisible(false);
+          return true;
+        }
+        if (showHistory) {
+          setShowHistory(false);
+          Keyboard.dismiss();
+          return true;
+        }
+        return false;
+      });
+      return () => subscription.remove();
+    }, [menuVisible, showHistory])
+  );
+
+  // -------------------------------------------------------------------------
+  // Historique de recherche
+  // -------------------------------------------------------------------------
   const saveToHistory = async (searchTerm: string) => {
     try {
       const trimmedTerm = searchTerm.trim();
       if (!trimmedTerm) return;
 
-      let updatedHistory = [trimmedTerm];
-      const filteredHistory = searchHistory.filter(item => item !== trimmedTerm);
-      updatedHistory = [...updatedHistory, ...filteredHistory].slice(0, MAX_HISTORY_ITEMS);
+      const currentHistory = await readHistory();
+      const updatedHistory = [
+        trimmedTerm,
+        ...currentHistory.filter((item) => item !== trimmedTerm),
+      ].slice(0, MAX_HISTORY_ITEMS);
 
-      await AsyncStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updatedHistory));
+      await writeHistory(updatedHistory);
       setSearchHistory(updatedHistory);
     } catch (error) {
-      console.error('Erreur lors de la sauvegarde de l\'historique:', error);
+      console.error("Erreur lors de la sauvegarde de l'historique:", error);
     }
   };
 
@@ -82,53 +198,57 @@ export default function App() {
       await AsyncStorage.removeItem(SEARCH_HISTORY_KEY);
       setSearchHistory([]);
     } catch (error) {
-      console.error('Erreur lors de la suppression de l\'historique:', error);
+      console.error("Erreur lors de la suppression de l'historique:", error);
     }
   };
 
   const removeHistoryItem = async (itemToRemove: string) => {
     try {
-      const updatedHistory = searchHistory.filter(item => item !== itemToRemove);
-      await AsyncStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updatedHistory));
+      const currentHistory = await readHistory();
+      const updatedHistory = currentHistory.filter((item) => item !== itemToRemove);
+      await writeHistory(updatedHistory);
       setSearchHistory(updatedHistory);
     } catch (error) {
-      console.error('Erreur lors de la suppression de l\'élément:', error);
+      console.error("Erreur lors de la suppression de l'élément:", error);
     }
   };
 
+  // -------------------------------------------------------------------------
+  // Liens externes
+  // -------------------------------------------------------------------------
   const openEmail = () => {
-    const email = "gedelienjosaphat@gmail.com";
     const subject = "Demande depuis l'application Chant d'Espérance & Hymne";
     const body = "Bonjour ! Je vous contacte depuis l'application.";
 
-    const url = `mailto:${email}?subject=${encodeURIComponent(
+    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
 
     Linking.openURL(url).catch(() => {
-      alert(
+      Alert.alert(
+        "Erreur",
         "Impossible d'ouvrir le client mail. Veuillez vérifier votre application de messagerie."
       );
     });
   };
 
   const openFacebook = async () => {
-    const pageId = "61574869895472";
-    const fbWebUrl = `https://www.facebook.com/profile.php?id=${pageId}`;
+    const fbWebUrl = `https://www.facebook.com/profile.php?id=${FACEBOOK_PAGE_ID}`;
 
-    const deepLinks = Platform.select({
-      ios: [
-        `fb://profile/${pageId}`,
-        `fb://page/?id=${pageId}`,
-        `fb://facewebmodal/f?href=${encodeURIComponent(fbWebUrl)}`,
-      ],
-      android: [
-        `fb://profile/${pageId}`,
-        `fb://page/${pageId}`,
-        `fb://facewebmodal/f?href=${encodeURIComponent(fbWebUrl)}`,
-        `intent://profile/${pageId}#Intent;scheme=fb;package=com.facebook.katana;end`,
-      ],
-    })!;
+    const deepLinks =
+      Platform.select({
+        ios: [
+          `fb://profile/${FACEBOOK_PAGE_ID}`,
+          `fb://page/?id=${FACEBOOK_PAGE_ID}`,
+          `fb://facewebmodal/f?href=${encodeURIComponent(fbWebUrl)}`,
+        ],
+        android: [
+          `fb://profile/${FACEBOOK_PAGE_ID}`,
+          `fb://page/${FACEBOOK_PAGE_ID}`,
+          `fb://facewebmodal/f?href=${encodeURIComponent(fbWebUrl)}`,
+          `intent://profile/${FACEBOOK_PAGE_ID}#Intent;scheme=fb;package=com.facebook.katana;end`,
+        ],
+      }) ?? [];
 
     for (const url of deepLinks) {
       try {
@@ -140,15 +260,34 @@ export default function App() {
     try {
       await Linking.openURL(fbWebUrl);
     } catch {
-      Alert.alert("Erreur", "Impossible d'ouvrir Facebook. Vérifiez que l'application est installée.");
+      Alert.alert(
+        "Erreur",
+        "Impossible d'ouvrir Facebook. Vérifiez que l'application est installée."
+      );
     }
   };
 
   const handleUpdateApp = () => {
-    const updateUrl = "https://play.google.com/store/apps/details?id=com.berly.ChantDesperance";
-    Linking.openURL(updateUrl);
+    Linking.openURL(PLAY_STORE_URL).catch(() => {
+      Alert.alert("Erreur", "Impossible d'ouvrir le Play Store.");
+    });
   };
 
+  const shareApp = async () => {
+    setMenuVisible(false);
+
+    try {
+      await Share.share({
+        message: `Découvrez l'application Chant d'Espérance & Hymne: ${PLAY_STORE_URL}`,
+      });
+    } catch (error) {
+      console.error("Erreur lors du partage:", error);
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // Header
+  // -------------------------------------------------------------------------
   useLayoutEffect(() => {
     navigation.setOptions({
       headerTitle: "Chant d'Espérance & Hymne",
@@ -184,6 +323,9 @@ export default function App() {
         <TouchableOpacity
           onPress={() => setMenuVisible(true)}
           style={{ marginRight: scale(15) }}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          accessibilityRole="button"
+          accessibilityLabel="Ouvrir le menu"
         >
           <AntDesign name="bars" size={moderateScale(24)} color="#001F5C" />
         </TouchableOpacity>
@@ -192,127 +334,190 @@ export default function App() {
     });
   }, [navigation]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      setInputValue("");
-    }, [])
-  );
-
+  // -------------------------------------------------------------------------
+  // Navigation
+  // -------------------------------------------------------------------------
   const goToPolitique = () => {
     setMenuVisible(false);
-    router.push("./Politique");
+    safePush(ROUTES.politique);
   };
 
   const goToFoire = () => {
     setMenuVisible(false);
-    router.push("./Foire");
+    safePush(ROUTES.foire);
   };
 
   const goToAbout = () => {
     setMenuVisible(false);
-    router.push("./About");
+    safePush(ROUTES.about);
   };
 
   const goToSupport = () => {
     setMenuVisible(false);
-    router.push("./Support");
+    safePush(ROUTES.support);
   };
 
-  const shareApp = async () => {
-    setMenuVisible(false);
-
-    const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.berly.ChantDesperance';
-
-    try {
-      await Share.share({
-        message: `Découvrez l'application Chant d'Espérance & Hymne: ${playStoreUrl}`,
-      });
-    } catch (error) {
-      console.error('Erreur lors du partage:', error);
-    }
-  };
-
-  const performSearch = (searchTerm: string) => searchSongs(searchTerm);
-
-  const goToSearchResults = async (results: ReturnType<typeof performSearch>) => {
-    try {
-      // ✅ On stocke les résultats (potentiellement volumineux, paroles incluses)
-      // dans AsyncStorage plutôt que dans les params d'URL: évite de sérialiser/
-      // désérialiser un gros JSON pendant la transition de navigation (= freeze).
-      await AsyncStorage.setItem(SEARCH_RESULTS_TEMP_KEY, JSON.stringify(results));
-      router.push({
-        pathname: "./SearchResults",
-        params: { fromStorage: "true" },
-      });
-    } catch (error) {
-      console.error("Erreur lors du stockage des résultats de recherche:", error);
-      Alert.alert("Erreur", "Impossible d'afficher les résultats. Réessayez.");
-    }
-  };
-
-  const handleSearch = async () => {
-    if (!inputValue.trim()) return;
-
-    const results = performSearch(inputValue);
-
-    if (results.length > 0) {
-      await saveToHistory(inputValue);
-      setShowHistory(false);
-      await goToSearchResults(results);
-    } else {
-      alert("Aucun résultat trouvé");
-    }
-  };
-
-  const handleHistoryItemPress = async (item: string) => {
-    setInputValue(item);
-    setShowHistory(false);
-    const results = performSearch(item);
-
-    if (results.length > 0) {
-      await goToSearchResults(results);
-    }
-  };
-
-  const handleInputChange = (text: string) => {
-    setInputValue(text);
-  };
-
-  const goToChantDesperance = () => {
-    router.push("./ChantDesperance");
-  };
-  const goToVersionCreole = () => {
-    router.push("./VersionCreole");
-  };
+  const goToChantDesperance = () => safePush(ROUTES.chantDesperance);
 
   const goToHymneEtLouange = () => {
-    router.push({
-      pathname: "./HymneEtLouange",
+    safePush({
+      pathname: ROUTES.hymneEtLouange,
       params: {
         fromNotes: isFromNotes ? "true" : "false",
-        section
+        section,
       },
     });
   };
 
-  const goToEnglish = () => {
-    router.push("./English")
+  const goToAiles = () => safePush(ROUTES.ailes);
+  const goToEnglish = () => safePush(ROUTES.english);
+  const goToChoeurFrancais = () => safePush(ROUTES.choeurFrancais);
+  const goToChoeurCreole = () => safePush(ROUTES.choeurCreole);
+  const goToFavoris = () => safePush(ROUTES.favoris);
+  const goToService = () => safePush(ROUTES.service);
+  const goToNote = () => safePush(ROUTES.notes);
+
+  // -------------------------------------------------------------------------
+  // Recherche
+  // -------------------------------------------------------------------------
+  const runSearch = async (rawTerm: string, options: { saveHistory: boolean }) => {
+    const term = rawTerm.trim();
+    if (!term) return;
+    if (isSearchingRef.current || isNavigating.current) return;
+
+    isSearchingRef.current = true;
+    Keyboard.dismiss();
+    setShowHistory(false);
+    setIsSearching(true);
+
+    try {
+      // Laisse React afficher l'indicateur de chargement avant que la
+      // recherche (synchrone) ne monopolise le thread JS.
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+      const results = searchSongs(term);
+
+      if (results.length > 0) {
+        if (options.saveHistory) {
+          await saveToHistory(term);
+        }
+        // Store en mémoire : pas de sérialisation, pas de limite de taille.
+        setSearchResults(results);
+        safePush({
+          pathname: ROUTES.searchResults,
+          params: { fromStore: "true" },
+        });
+      } else {
+        Alert.alert("Recherche", "Aucun résultat trouvé");
+      }
+    } catch (error) {
+      console.error("Erreur lors de la recherche:", error);
+      Alert.alert("Erreur", "Impossible d'effectuer la recherche. Réessayez.");
+    } finally {
+      isSearchingRef.current = false;
+      setIsSearching(false);
+    }
   };
 
-  const goToChoeurFrancais = () => {
-    router.push("./ChoeurFrancais")
+  const handleSearch = () => runSearch(inputValue, { saveHistory: true });
+
+  const handleHistoryItemPress = (item: string) => {
+    setInputValue(item);
+    runSearch(item, { saveHistory: false });
   };
 
-  const goToChoeurCreole = () => {
-    router.push("./ChoeurCreole")
+  // Petit délai pour laisser le tap sur un élément de l'historique passer
+  // avant de fermer la liste.
+  const handleInputFocus = () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    setShowHistory(true);
   };
 
-  const goToFavoris = () => {
-    router.push("./FavoritesScreen")
+  const handleInputBlur = () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    blurTimer.current = setTimeout(() => setShowHistory(false), 150);
   };
-  const goToService = () => {
-    router.push("./Service")
-  };
+
+  // -------------------------------------------------------------------------
+  // Grille des livres
+  // -------------------------------------------------------------------------
+  const books: BookItem[] = [
+    {
+      label: "Chant d'Espérance",
+      image: require("../../assets/images/CE.png"),
+      onPress: goToChantDesperance,
+    },
+    {
+      label: "Hymne & Louange",
+      image: require("../../assets/images/hymne.png"),
+      onPress: goToHymneEtLouange,
+    },
+    {
+      label: "Ailes de la Foi",
+      image: require("../../assets/images/ailes_de_la_foi_transparent.png"),
+      onPress: goToAiles,
+    },
+    {
+      label: "Chœurs Anglais",
+      image: require("../../assets/images/anglais.png"),
+      onPress: goToEnglish,
+    },
+    {
+      label: "Chœurs Créole",
+      image: require("../../assets/images/haiti.png"),
+      onPress: goToChoeurCreole,
+    },
+    {
+      label: "Chœurs Français",
+      image: require("../../assets/images/franc.png"),
+      onPress: goToChoeurFrancais,
+    },
+     {
+      label: "CDF V. Créole",
+      image: require("../../assets/images/cef_creole_transparent.png"),
+      onPress: () =>
+        Alert.alert("Information", "Cette section sera bientôt disponible."),
+      disabled: true,
+    },
+    {
+      label: "Favoris",
+      image: require("../../assets/images/favorite.png"),
+      onPress: goToFavoris,
+    },
+    {
+      label: "Cultes",
+      image: require("../../assets/images/newchurch.png"),
+      onPress: goToService,
+    },
+    {
+      label: "Notes",
+      image: require("../../assets/images/icone_note.png"),
+      onPress: goToNote,
+    },
+  ];
+
+  const renderBook = (book: BookItem) => (
+    <TouchableOpacity
+      key={book.label}
+      style={[styles.bookButton, book.disabled && styles.bookButtonDisabled]}
+      onPress={book.onPress}
+      accessibilityRole="button"
+      accessibilityLabel={book.label}
+      accessibilityState={{ disabled: !!book.disabled }}
+    >
+      <View style={styles.imageWrapper}>
+        <Image source={book.image} style={styles.image} />
+      </View>
+      <Text style={styles.bookButtonText} maxFontSizeMultiplier={1.2}>
+        {book.label}
+      </Text>
+    </TouchableOpacity>
+  );
+
+  // Si le nombre de boutons est impair, le dernier est centré sur sa propre ligne
+  const hasOrphan = books.length % 2 === 1;
+  const regularBooks = hasOrphan ? books.slice(0, -1) : books;
+  const orphanBook = hasOrphan ? books[books.length - 1] : null;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -322,21 +527,38 @@ export default function App() {
             placeholder="Rechercher un chant (n°, titre, paroles)"
             placeholderTextColor="gray"
             returnKeyType="search"
-            autoCapitalize="sentences"
+            autoCapitalize="none"
             style={styles.textInput}
             value={inputValue}
-            onChangeText={handleInputChange}
+            onChangeText={setInputValue}
             onSubmitEditing={handleSearch}
-            onFocus={() => setShowHistory(true)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+            accessibilityLabel="Rechercher un chant"
           />
 
-          {inputValue.length > 0 && (
-            <TouchableOpacity
-              onPress={() => setInputValue("")}
-              style={styles.clearButton}
-            >
-              <MaterialIcons name="clear" size={responsiveModerateScale(20)} style={styles.clearIcon} />
-            </TouchableOpacity>
+          {isSearching ? (
+            <ActivityIndicator
+              size="small"
+              color="#dfdedcf7"
+              style={styles.searchSpinner}
+            />
+          ) : (
+            inputValue.length > 0 && (
+              <TouchableOpacity
+                onPress={() => setInputValue("")}
+                style={styles.clearButton}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                accessibilityRole="button"
+                accessibilityLabel="Effacer la recherche"
+              >
+                <MaterialIcons
+                  name="clear"
+                  size={responsiveModerateScale(20)}
+                  style={styles.clearIcon}
+                />
+              </TouchableOpacity>
+            )
           )}
         </View>
 
@@ -345,13 +567,20 @@ export default function App() {
           <View style={styles.historyContainer}>
             <View style={styles.historyHeader}>
               <Text style={styles.historyTitle}>Recherches récentes</Text>
-              <TouchableOpacity onPress={clearHistory}>
+              <TouchableOpacity
+                onPress={clearHistory}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              >
                 <Text style={styles.clearHistoryText}>Effacer tout</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={styles.historyList} nestedScrollEnabled={true}>
-              {searchHistory.map((item, index) => (
-                <View key={index} style={styles.historyItem}>
+            <ScrollView
+              style={styles.historyList}
+              nestedScrollEnabled={true}
+              keyboardShouldPersistTaps="handled"
+            >
+              {searchHistory.map((item) => (
+                <View key={item} style={styles.historyItem}>
                   <TouchableOpacity
                     style={styles.historyItemButton}
                     onPress={() => handleHistoryItemPress(item)}
@@ -367,6 +596,9 @@ export default function App() {
                   <TouchableOpacity
                     onPress={() => removeHistoryItem(item)}
                     style={styles.removeButton}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Supprimer ${item} de l'historique`}
                   >
                     <Ionicons
                       name="close"
@@ -380,97 +612,26 @@ export default function App() {
           </View>
         )}
       </View>
-    <LinearGradient
-  colors={["#0A1E42", "#1E3A8A", "#0A1E42"]}
-  style={styles.bodyContainer}
->
-  <View style={styles.decoCircle1} />
-  <View style={styles.decoCircle2} />
 
-  <View style={styles.gridContainer}>
-    <TouchableOpacity style={styles.bookButton} onPress={goToChantDesperance}>
-      <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/CE.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Chant d&apos;Espérance</Text>
-    </TouchableOpacity>
-    <TouchableOpacity
-  style={[styles.bookButton, { opacity: 0.5 }]}
-  onPress={() => Alert.alert("Information", "Cette section sera bientôt disponible.")}
->
-  <View style={styles.imageWrapper}>
-    <Image
-      source={require("../../assets/images/cef_creole_transparent.png")}
-      style={styles.image}
-    />
-  </View>
-  <Text style={styles.bookButtonText}>CDF V. Créole</Text>
-</TouchableOpacity>
+      <LinearGradient
+        colors={["#0A1E42", "#1E3A8A", "#0A1E42"]}
+        style={styles.bodyContainer}
+      >
+        <View style={styles.decoCircle1} />
+        <View style={styles.decoCircle2} />
 
-    <TouchableOpacity style={styles.bookButton} onPress={goToHymneEtLouange}>
-      <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/hymne.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Hymne & Louange</Text>
-    </TouchableOpacity>
+        <ScrollView
+          contentContainerStyle={styles.gridContainer}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          {regularBooks.map(renderBook)}
 
-    <TouchableOpacity style={styles.bookButton} onPress={goToEnglish}>
-     <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/anglais.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Chœurs Anglais</Text>
-    </TouchableOpacity>
-
-    <TouchableOpacity style={styles.bookButton} onPress={goToChoeurCreole}>
-     <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/haiti.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Chœurs Créole</Text>
-    </TouchableOpacity>
-
-    <TouchableOpacity style={styles.bookButton} onPress={goToChoeurFrancais}>
-      <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/franc.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Chœurs Français</Text>
-    </TouchableOpacity>
-
-    <TouchableOpacity style={styles.bookButton} onPress={goToFavoris}>
-     <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/favorite.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Favoris</Text>
-    </TouchableOpacity>
-
-    <TouchableOpacity style={styles.bookButton} onPress={goToService}>
-      <View style={styles.imageWrapper}>
-  <Image
-    source={require("../../assets/images/newchurch.png")}
-    style={styles.image}
-  />
-</View>
-      <Text style={styles.bookButtonText}>Cultes & Notes</Text>
-    </TouchableOpacity>
-  </View>
-</LinearGradient>
+          {orphanBook && (
+            <View style={styles.lastRowWrapper}>{renderBook(orphanBook)}</View>
+          )}
+        </ScrollView>
+      </LinearGradient>
 
       <MainMenu
         visible={menuVisible}

@@ -44,6 +44,44 @@ const resolveCategoryKey = (cat: any): string | undefined => {
 };
 /* ---------- fin helpers ---------- */
 
+/* ---------- mise en forme des paroles ---------- */
+const BOLD = { fontWeight: "bold" as const };
+
+const renderLyrics = (text: string) =>
+  text.split("\n").map((line, i, arr) => {
+    const nl = i < arr.length - 1 ? "\n" : "";
+
+    // Numéro de strophe : "1." seul, ou "5. Texte..." (seul le numéro est en gras)
+    const verse = line.match(/^(\d+\.)(.*)$/);
+    if (verse) {
+      return (
+        <Text key={i}>
+          <Text style={BOLD}>{verse[1]}</Text>
+          {verse[2]}
+          {nl}
+        </Text>
+      );
+    }
+
+    // "Refrain" / "Refrain:" (et "Chorus" par sécurité)
+    if (/^\s*(Refrain|Chorus|Kè|Strophe 1|Strophe 2|Strophe 3|Strophe 4|Strophe 5|Strophe 6|Strophe 7|Strophe 8|)\s*:?\s*$/i.test(line)) {
+      return (
+        <Text key={i} style={BOLD}>
+          {line}
+          {nl}
+        </Text>
+      );
+    }
+
+    return (
+      <Text key={i}>
+        {line}
+        {nl}
+      </Text>
+    );
+  });
+/* ---------- fin mise en forme ---------- */
+
 const ChantDetails: React.FC = () => {
   const params = useLocalSearchParams();
   const {
@@ -374,7 +412,7 @@ const handleZoomOut = async () => {
                 }
               ]}
             >
-              {lyrics}
+              {renderLyrics(lyrics)}
             </Text>            
           </ScrollView>
         </View>

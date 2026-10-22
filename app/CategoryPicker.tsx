@@ -14,7 +14,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
 import { categories } from "../components/categories";
 
-type SectionKey = "introduction" | "partie1" | "partie2" | "partie3";
+type SectionKey = string;
 
 interface PickerParams {
   serviceId?: string;

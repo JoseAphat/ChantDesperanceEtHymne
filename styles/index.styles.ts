@@ -1,4 +1,4 @@
-import { StyleSheet, Dimensions } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
 
 const { width: screenWidth } = Dimensions.get("window");
@@ -31,13 +31,21 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#0A1E42",
     paddingHorizontal: responsiveScale(10),
-    paddingTop: responsiveVerticalScale(-30),
+    paddingTop: 0,
+  },
+
+  // ---------------------------------------------------------------------
+  // Recherche
+  // ---------------------------------------------------------------------
+  searchWrapper: {
+    position: "relative",
+    zIndex: 1000,
   },
   searchContainer: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginTop: responsiveVerticalScale(5),
+    marginTop: responsiveVerticalScale(0),
     marginBottom: responsiveVerticalScale(10),
     marginHorizontal: responsiveScale(10),
     position: "relative",
@@ -46,8 +54,8 @@ export const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    height: responsiveVerticalScale(45),
-    borderBottomColor: "#dfdedcf7",
+    height: responsiveVerticalScale(35),
+    borderBottomColor: "#dddcdff7",
     borderBottomWidth: moderateScale(2),
     paddingLeft: responsiveScale(15),
     paddingRight: responsiveScale(45),
@@ -57,26 +65,6 @@ export const styles = StyleSheet.create({
     minWidth: responsiveScale(250),
     maxWidth: responsiveScale(350),
   },
-  decoCircle1: {
-  position: "absolute",
-  top: -80,
-  right: -60,
-  width: responsiveScale(250),
-  height: responsiveScale(250),
-  borderRadius: responsiveScale(125),
-  backgroundColor: "#3B82F6",
-  opacity: 0.15,
-},
-decoCircle2: {
-  position: "absolute",
-  bottom: -100,
-  left: -90,
-  width: responsiveScale(260),
-  height: responsiveScale(260),
-  borderRadius: responsiveScale(130),
-  backgroundColor: "#F59E0B",
-  opacity: 0.1,
-},
   clearButton: {
     position: "absolute",
     right: responsiveScale(8),
@@ -90,28 +78,14 @@ decoCircle2: {
   clearIcon: {
     color: "red",
   },
-  bodyContainer: {
-    flex: 1,
-    overflow: "hidden",
+  searchSpinner: {
+    position: "absolute",
+    right: responsiveScale(8),
   },
-  bodyContainerContent: {
-  paddingHorizontal: responsiveScale(15),
-  paddingTop: responsiveVerticalScale(5),      // réduit (était 15)
-  paddingBottom: responsiveVerticalScale(15),  // réduit (était 30)
-},
-  gridContainer: {
-  flex: 1,
-  flexDirection: "row",
-  flexWrap: "wrap",
-  justifyContent: "space-between",
-  alignContent: "space-between",
-  paddingHorizontal: responsiveScale(15),
-  paddingVertical: responsiveVerticalScale(10),
-},
-  searchWrapper: {
-    position: "relative",
-    zIndex: 1000,
-  },
+
+  // ---------------------------------------------------------------------
+  // Historique
+  // ---------------------------------------------------------------------
   historyContainer: {
     backgroundColor: "#1a2d52",
     borderRadius: responsiveModerateScale(12),
@@ -155,7 +129,8 @@ decoCircle2: {
     justifyContent: "space-between",
     paddingVertical: responsiveVerticalScale(10),
     borderBottomWidth: 0.5,
-    borderBottomColor: "#dfdedcf750",
+    // Hexadécimal valide (#RRGGBBAA) : même couleur à ~31 % d'opacité
+    borderBottomColor: "#dfdedc50",
   },
   historyItemButton: {
     flex: 1,
@@ -173,77 +148,94 @@ decoCircle2: {
   removeButton: {
     padding: responsiveScale(5),
   },
- bookButton: {
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: "#dfdedcf7",
-  borderRadius: responsiveModerateScale(12),
-  width: "48%",
-  height: "23%",           // 4 rangées × ~23% + espacements = ~100%
-  shadowColor: "#000",
-  shadowOpacity: 0.2,
-  shadowOffset: { width: 0, height: 3 },
-  shadowRadius: responsiveModerateScale(6),
-  elevation: 5,
-  borderColor: "red",
-  borderLeftWidth: responsiveModerateScale(4),
-  borderRightWidth: responsiveModerateScale(4),
-},
-image: {
-  width: responsiveScale(42),                  // réduit (était 60)
-  height: responsiveScale(42),                 // réduit (était 60)
-  resizeMode: "contain",
-  marginBottom: responsiveVerticalScale(4),    // réduit (était 5)
-},
-imageWrapper: {
-  borderRadius: responsiveModerateScale(25), // arrondi selon la taille de l'image
-  backgroundColor: "transparent",
-  shadowColor: "#06021349",
-  shadowOpacity: 0.35,
-  shadowOffset: { width: 0, height: 2 },
-  shadowRadius: responsiveModerateScale(4),
-  elevation: 4,
-},
-bookButtonText: {
-  fontSize: responsiveModerateScale(12),       // réduit (était 14)
-  fontWeight: "bold",
-  color: "#0A1E42",
-  textAlign: "center",
-  lineHeight: responsiveModerateScale(14),     // réduit (était 16)
-  paddingHorizontal: responsiveScale(4),
-  bottom: responsiveVerticalScale(8),          // réduit (était 14)
-},
-  notesButtonWrapper: {
+
+  // ---------------------------------------------------------------------
+  // Corps / grille
+  // ---------------------------------------------------------------------
+  bodyContainer: {
+    flex: 1,
+    overflow: "hidden",
+  },
+  decoCircle1: {
+    position: "absolute",
+    top: -responsiveVerticalScale(80),
+    right: -responsiveScale(60),
+    width: responsiveScale(250),
+    height: responsiveScale(250),
+    borderRadius: responsiveScale(125),
+    backgroundColor: "#3B82F6",
+    opacity: 0.15,
+  },
+  decoCircle2: {
+    position: "absolute",
+    bottom: -responsiveVerticalScale(100),
+    left: -responsiveScale(90),
+    width: responsiveScale(260),
+    height: responsiveScale(260),
+    borderRadius: responsiveScale(130),
+    backgroundColor: "#F59E0B",
+    opacity: 0.1,
+  },
+  // Contenu du ScrollView : pas de flex:1 ni de alignContent
+  gridContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    paddingHorizontal: responsiveScale(15),
+    paddingTop: responsiveVerticalScale(10),
+    paddingBottom: responsiveVerticalScale(30),
+  },
+  // Conteneur du dernier bouton quand le nombre total est impair
+  lastRowWrapper: {
     width: "100%",
     alignItems: "center",
-    justifyContent: "center",
-    marginTop: responsiveVerticalScale(0),
-    marginBottom: responsiveVerticalScale(10),
   },
-  notesButton: {
+
+  // ---------------------------------------------------------------------
+  // Boutons
+  // ---------------------------------------------------------------------
+  bookButton: {
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#dfdedcf7",
-    padding: responsiveVerticalScale(10),
     borderRadius: responsiveModerateScale(12),
-    width: "45%",
-    height: responsiveVerticalScale(105),
-    marginBottom: responsiveVerticalScale(15),
+    width: "43%",
+    minHeight: responsiveVerticalScale(80), // minHeight : s'adapte aux grandes polices
+    marginBottom: responsiveVerticalScale(12), // espacement entre rangées
     shadowColor: "#000",
     shadowOpacity: 0.2,
     shadowOffset: { width: 0, height: 3 },
     shadowRadius: responsiveModerateScale(6),
     elevation: 5,
-    borderColor: "red",
-    borderLeftWidth: responsiveModerateScale(4),
-    borderRightWidth: responsiveModerateScale(4),
+    borderColor: "#eb410e",
+    borderLeftWidth: responsiveModerateScale(2),
+    borderRightWidth: responsiveModerateScale(2),
   },
-  notesButtonText: {
-    fontSize: responsiveModerateScale(14),
+  bookButtonDisabled: {
+    opacity: 0.5,
+  },
+  image: {
+    width: responsiveScale(42),
+    height: responsiveScale(42),
+    resizeMode: "contain",
+    marginBottom: responsiveVerticalScale(4),
+  },
+  imageWrapper: {
+    borderRadius: responsiveModerateScale(25),
+    backgroundColor: "transparent",
+    shadowColor: "#13060249",
+    shadowOpacity: 0.35,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: responsiveModerateScale(4),
+    elevation: 4,
+  },
+  bookButtonText: {
+    fontSize: responsiveModerateScale(12),
     fontWeight: "bold",
     color: "#0A1E42",
     textAlign: "center",
-    lineHeight: responsiveModerateScale(16),
+    lineHeight: responsiveModerateScale(14),
     paddingHorizontal: responsiveScale(4),
+    marginTop: responsiveVerticalScale(2), // remplace l'ancien "bottom"
   },
 });

@@ -2,6 +2,8 @@ export type Chant = {
   id: string;
   title: string;
   lyrics: string;
+  author?: string;
+  writer?: string;
   //type: string;
 };
 
@@ -50,60 +52,60 @@ Ou p ap janm pa la
 Nan nenpòt sa m ye
 M ap fè w konfyans 
 E mwen konnen W ap aji
-
-
-  _Delly Benson & Cassandra Guillaume_`,
+`,
+  writer:"Delly Benson & Cassandra Guillaume"
   },
   {
     title: "002- Kris fè m travay",
     id: "2",
     lyrics: `1.
-        Senyè mwen va yon temwen
-        Si w ede m nan feblès mwen
-        Senyè mwen konnen mwen pa bon ditou
-        Ak je lafwa mwen wè Ou
-        Anwo sou mòn kalvè a
-        Senyè m ap mande w ede m sèvi Ou
+  Senyè mwen va yon temwen
+  Si w ede m nan feblès mwen
+  Senyè mwen konnen mwen pa bon ditou
+  Ak je lafwa mwen wè Ou
+  Anwo sou mòn kalvè a
+  Senyè m ap mande w ede m sèvi Ou
 
-        Kè:
-        Kris, fè m travay
-        Tanpri pa repouse mwen
-        "Surement" gen yon travay mwen kapab fè
-        Menm si se yon travay enb
-        Ede m pou m bliye tèt mwen
-        Malgre pri a gran m ap fè l pou ou
+  Kè:
+  Kris, fè m travay
+  Tanpri pa repouse mwen
+  "Surement" gen yon travay mwen kapab fè
+  Menm si se yon travay enb
+  Ede m pou m bliye tèt mwen
+  Malgre pri a gran m ap fè l pou ou
 
-        2.
-        Ou se Woze de Saron
-        Etwal briyan maten an
-        Ou se plis pase dimil pou nanm mwen
-        Ou se lis nan vale a
-        Gid enfayib pou nanm mwen
-        Senyè m ap mande w ede m sèvi Ou
+  2.
+  Ou se Woze de Saron
+  Etwal briyan maten an
+  Ou se plis pase dimil pou nanm mwen
+  Ou se lis nan vale a
+  Gid enfayib pou nanm mwen
+  Senyè m ap mande w ede m sèvi Ou
 
-        3.
-        Senyè m ap di ou mèsi
-        Pou kote ou te pran mwen
-        Ou pran mwen
-        Ou fè mwen vin pitit Ou
-        Malgre tout sa mwen fè Ou
-        Ou pa janm abandone mwen
-        Senyè mwen vle ba ou tout lavi mwen
+  3.
+  Senyè m ap di ou mèsi
+  Pou kote ou te pran mwen
+  Ou pran mwen
+  Ou fè mwen vin pitit Ou
+  Malgre tout sa mwen fè Ou
+  Ou pa janm abandone mwen
+  Senyè mwen vle ba ou tout lavi mwen
 
-        4.
-        M vle kanpe pou Ou Senyè
-        Menm si lanmò an fas mwen
-        M vle preche levanjil la toupatou
-        E si se volonte Ou 
-        Pou m al lòtbò rivyè a
-        Senyè fè m gen volonte e di "Wi"
-        `,
+  4.
+  M vle kanpe pou Ou Senyè
+  Menm si lanmò an fas mwen
+  M vle preche levanjil la toupatou
+  E si se volonte Ou 
+  Pou m al lòtbò rivyè a
+  Senyè fè m gen volonte e di "Wi"
+  `,
+  writer:"Joy Clerf Dérisier & Mike Lee Elminis"
   },
   {
     title: "003- Rèy Bondye desann",
     id: "3",
     lyrics: `1.
-Nan syèl la gen yon sinyal k ap bay,
+Nan syèl gen yon sinyal k ap bay,
 Vwa yon akanj n ap tande,
 Twonpèt Bondye pral sone,
 Legliz la pral vòltije,
@@ -151,10 +153,8 @@ Nou va wè yon péyi si bèl,
 Kote bèl moun abite,
 Kote tristès pap antre,
 Nan bra Bondye n a rete.
-
-
-_By Les Théophiles_
 `,
+ writer:"Chorale Les Théophiles"
   },
   {
     id: "4",
@@ -183,10 +183,8 @@ Avèk tout fyète m ap fè lwanj pou ou
 O Papa Yahweh
 Ou merite sa Ou travay pou sa
 Sèl Ou ki konsa
-
-
-            _Delly Benson_
   `,
+  writer:"Delly Benson"
   },
   {
     id: "5",
@@ -209,9 +207,8 @@ Li kite twòn li , ak lame zanj yo
 Li site non mwen chèn yo kase
 Wayòm li vini ak tout pouvwa li
 Li rachte nanm mwen mwen libere
-
-       By Lovenson Clerveau 
-       `,
+`,
+writer:"Lovenson Clerveau "
   },
   {
     id: "6",
@@ -232,9 +229,8 @@ Ak asirans m ap avanse
 Nenpòt sa k rive pap enkyete m 
 Paske m konnen mwen byen kache 
 
-
-_By Amiel Rosilien_
 `,
+writer:"Amiel Rosilien"
   },
   {
     id: "7",
@@ -256,10 +252,8 @@ Lè w pa bò kote m lavi mwen pa gen sans
 Lèw pa bò kote m mwen pa gen rezon
 Lè w pa bò kote m fènwa anvayi mwen
 Rete avè mwen Senyè
-
-
-_By Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "8",
@@ -285,9 +279,8 @@ Espri ki konn bay lavi a
 Espri Etènel
 Espri verite
 Espri ki abite nan mwen an
-
-_By Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "9",
@@ -314,10 +307,8 @@ Se va toujou Ou menm
 
 Sentespri
 Fè travay Ou nan lavi m
-
-
-_By Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "10",
@@ -351,9 +342,8 @@ Jan mwen dwe ye, eksplwa m dwe fè
 Kwayans mwen, se pi gwo fòs mwen
 Jan m kwè l la konsa l va ye
 Jan m di l la konsa m va wè l
-
-
-_By Delly Benson_`,
+`,
+writer:"Delly Benson",
   },
   {
     id: "11",
@@ -372,9 +362,8 @@ Se pou malad geri lè men m leve
 3.
 Sentespri mwen bezwen w kounya
 Fè yon bagay nan lavi m
-Ke w poko janm fè, poko janm fè
-
-_By Spencer Brutus_`,
+Ke w poko janm fè, poko janm fè`,
+writer:"Spencer Brutus"
   },
   {
     id: "12",
@@ -390,9 +379,8 @@ Fasone m jan W vle
 Tout volonte m se fè tankou Ou
 Vire m tounen m, 
 Wete tout sa k pa bon
-
-
-_James Smith Alcindor_`,
+`,
+writer:"James Smith Alcindor"
   },
   {
     id: "13",
@@ -425,10 +413,8 @@ M komble paske ou renmen mwen
 M pwisan paske lespri w nan mwen
 M briye paske glwa ou nan mwen
 Tout sa mwen ye se gras a ou
-
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "14",
@@ -464,16 +450,37 @@ _James Smith Alcindor_
   },
   {
     id: "16",
-    title: "016- Li toujou tande m",
-    lyrics: `1.
+    title: "016- Pi bon zanmi m",
+    lyrics: `Kè:
     Li toujou tande m
     Se li k pran swen mwen
     Men pouki m renmen l
-    Zanmi sa pap janm twonpe m
-    Tout det mwen peye
+    Zanmi sa pa janm twonpe m
+    Tout dèt mwen peye
     Peche m yo lave
     M pa bezwen anyen
-    Sèl gras li sifi pou men`,
+    Sèl gras li sifi pou men
+    
+    1.
+    Di m kilès ki pi bon zanmi ou
+    Pou rakonte zafè w
+    Ki pa janm lage w
+    Ni trayi ou, lè ou nan malè
+    Mwen gen yon moun mwen chwazi
+    Non li se JeziKri
+    Konfyans mwen se nan Li
+    Li ban mwen lavi
+    
+    2.
+    W ap mache tou dekouraje
+    Tèt ou prèt pou pati
+    Ou bezwen yon moun pou pale
+    Ki pap ba w manti
+    Gen yon moun ki ka tande w
+    Se sèlman Jezikri
+    Pa gen yon lòt kon Li
+    Ki kapab sove w`,
+writer:"Julien Janvier"
   },
   {
     id: "17",
@@ -506,9 +513,8 @@ Lè w pale
 Pont: 
 Lè Ou pale, lavi m transfòme
 Lè Ou pale, lavi m transfòme
-
-_By Abimael Constant_
   `,
+  writer:"Abimael Constant"
   },
   {
     id: "19",
@@ -556,9 +562,8 @@ _By Abimael Constant_
     Ki chaje ak feblès
     Ou met fòs ou nan nou 
     Lè nou prèske fin tonbe
-
-    _Franck Doristil_
     `,
+    writer:"Franck Doristil"
   },
   {
     id: "20",
@@ -628,6 +633,7 @@ _By Abimael Constant_
     Sèlman yon ti mo 
     Ape sifi pou ka pa m nan
     `,
+    writer:"Jude Samuel Merat"
   },
   {
     id: "23",
@@ -654,9 +660,8 @@ _By Abimael Constant_
     Sèl ou k konn plede
     M pa mande w anpil
     Sèlman yon mo
-
-    _Emmanuel Céné_
     `,
+    writer:"Emmanuel Céné"
   },
   {
     id: "24",
@@ -681,6 +686,7 @@ _By Abimael Constant_
     Lè ou pale, gwo van kalme
     Si ou vle, ou ka aji
     `,
+    writer:"DONALD DESIR"
   },
   {
     id: "25",
@@ -720,10 +726,8 @@ _By Abimael Constant_
     Ou konn fè wout, kote k pa gen wout
     Kraze prizon, ou mete m deyò
     Bondye Izrayèl, mwen adore w
-
-
-    _Julio Narcelas_
     `,
+    writer:"Julio Narcelas"
   },
   {
     id: "27",
@@ -744,6 +748,7 @@ Ou pwouve saw ye nan lavim
 E mwen vinn reyalize
 Ou twò fidèl pou w ta trayi m
 `,
+author:"Rosena Josselin Orys"
   },
   {
     id: "28",
@@ -786,7 +791,7 @@ Vin renye nan nou
     id: "30",
     title: "030- Mwen menm ki pat anyen ",
     lyrics: `1.
-Mwen menm ki pat anyen 
+Mwen menm ki pa t anyen 
 Kris te fè m gras 
 Selon pwomès li yo 
 Mwen gen pou m viv 
@@ -882,9 +887,8 @@ Resevwa mwen kòm ofrand
 Tande vwa mwen, tande rèl mwen 
 Prezans ou mwen bezwen 
 Sèl sa sifi pou mwen
-
-_Amiel Rosilien_
     `,
+    writer:"Amiel Rosilien"
   },
   {
     id: "34",
@@ -893,7 +897,7 @@ _Amiel Rosilien_
 Jezi o o
 Gade jis kote ou menmen m
 Ou fè m sezi o
-M pat panse se la w t ap mennen m
+M pa t panse se la w t ap mennen m
 Pou kote m soti
 Pou mizè m pase
 Jan m te imilye
@@ -910,9 +914,8 @@ Pou jan m te kòmanse
 Mirak sa a pat sanble m
 Lavi mwen konfime l
 Se BonDye k konn leve moun
-
-_Neslin Destilhomme_
      `,
+     author:"Neslin Destilhomme"
   },
   {
     id: "35",
@@ -966,9 +969,8 @@ Loray mèt gwonde
 Sa gen pou l rive 
 Bondye te gentan pale
 Bondye te gentan pale
-
-_Barbara Cassamajor_
     `,
+    writer:"Barbara Cassamajor"
   },
   {
     id: "36",
@@ -1045,9 +1047,8 @@ Jouk tan Jezi vin pran n sou latè
     Li enposib pou m ta pèdi
     Sa ki avè m nan se pi fò a
     Viktwa se pou mwen
-
-    _Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "39",
@@ -1085,15 +1086,13 @@ Ou se tout pou mwen
 Pon:
 Si w ka bay Jezi pou mwen
 Kisa w pa ka fè pou mwen
-Pa gen anyen ou pap fè
-Pou mwen
-
-_Wiliadel Denervil_
+Pa gen anyen ou pap fè pou mwen
     `,
+    writer:"Wiliadel Denervil"
   },
   {
     id: "40",
-    title: "040-  Wont ou yo",
+    title: "040- Wont ou yo",
     lyrics: `1.
 Ou pa bezwen bese tèt ou 
 Yo p ap imilye w ankò
@@ -1126,11 +1125,8 @@ Li te siyen l ak san l ki te koule
 Menm si tout latè ta pran tranble 
 Pa panike , pa panike 
 Je Bondye sou ou
-
-
-
-_Rosena Josselin Orys_
     `,
+    writer:"Rosena Josselin Orys"
   },
   {
     id: "41",
@@ -1176,9 +1172,6 @@ Lè pèsòn pa wè mwen
 Lè konba yo tròp pou mwen
 Nan tout zeprèv mwen yo
 Ou toujou la
-
-
-_Wiliadel Denervil_
     `,
   },
   {
@@ -1215,9 +1208,8 @@ Wa a pou tout tan
 Li ki tou pisan 
 Li menm janl te ye a 
 Li pa janm chanje
-
-_Wiliadel Denervil_
     `,
+    writer:"Wiliadel Denervil"
   },
   {
     id: "43",
@@ -1269,9 +1261,8 @@ M leve je m gade mòn yo
 Sekou m ap chèche
 Letenèl O m antrave
 Sekou m ap chèche
-
-_Wiliadel Denervil_
     `,
+    writer:"Wiliadel Denervil"
   },
   {
     id: "44",
@@ -1324,8 +1315,8 @@ Mwen gen viktwa
 Chèn yo kase
 Mwen delivre
 Mwen libere
-_Rosena Orys_
     `,
+    writer:"Rosena J. Orys"
   },
   {
     id: "46",
@@ -1360,9 +1351,8 @@ Lemond mèt kanpe
 M ap pwospere
 M s on beni
 
-M s on beni (2x)
-
-_Rosena Orys_`,
+M s on beni (2x)`,
+writer:"Rosena J. Orys"
   },
   {
     id: "47",
@@ -1396,7 +1386,6 @@ Tèt mwen leve m ap avanse
 Sou tèt mwen louvri byen gran 
 les écluses des cieux
 
-
 3.
 A chak teritwa pye m pile
 M pral konkeri m pral posede
@@ -1405,7 +1394,8 @@ Devan eritaj ki pou mwen
 M pral domine 
 
 
-_Loutchina Décius_`,
+`,
+writer:"Loutchina Décius"
   },
   {
     id: "48",
@@ -1417,7 +1407,6 @@ Depi lontan l ap chèche fè zanmi avè m
 Se yon zanmi fidèl
 Li p ap abandone m
 Nan moman difisil ou mèt konte sou li
-
 
 
     _Symphonie Angélique_`,
@@ -1459,10 +1448,8 @@ Nan moman difisil ou mèt konte sou li
     L ap beni w l ap beni w
     Pawòl li se : wi e amèn
     L ap beni w, l ap beni w
-
-
-    _Salomon Lirah_
     `,
+    writer:"Salomon Lirah"
   },
   {
     id: "50",
@@ -1505,7 +1492,7 @@ Nan moman difisil ou mèt konte sou li
     M koube m byen ba 
     Pou m di w jan w bon
     Ou bon pou mwen
-        [PON]
+        
 
     Kè:
     Pi plis pase sab lanmè
@@ -1513,12 +1500,10 @@ Nan moman difisil ou mèt konte sou li
     Anyen pa egale lanmou ou
     Pi plis ke sa je ka wè
     Lanmou ki pa gen fontyè
-    Anyen pa egale lanmou ou
+    Anyen pa egale lanmou ou`,
 
-
-
-      _Loutchina Décius_
-    `,
+    writer:"Loutchina Décius"
+    ,
   },
   {
     id: "52",
@@ -1561,10 +1546,8 @@ Nan moman difisil ou mèt konte sou li
     Paske m nan plan BonDye
     Wi mwen kwè avèk Kris
     M ap rive
-
-
-    _Loutchina Décius_
     `,
+    writer:"Loutchina Décius"
   },
   {
     id: "53",
@@ -1608,10 +1591,8 @@ Nan moman difisil ou mèt konte sou li
     Senyè, Senyè
     M sispann viv pou mwen
     Kounye a m ap viv pou Ou
-
-
-    _Wiliadel Denervil & Salomon Lira_
     `,
+    writer:"Wiliadel Denervil & Salomon Lira"
   },
   {
     id: "55",
@@ -1697,8 +1678,8 @@ M ap antre yèèèèè
 Map antre nan destine m ouohohohohoh
 Map antre nan destinem
 
-
-_By Salomon Lira_`,
+`,
+ writer:"Salomon Lira"
   },
   {
     id: "56",
@@ -1719,11 +1700,8 @@ _By Salomon Lira_`,
     Glwa pou ou
     Ou enfayib, Ou san parèy
     Ou se BonDye, ooo (4 fwa)
-
-
-    _By Salomon Lira_
-
     `,
+    writer:"Salomon Lira"
   },
   {
     id: "57",
@@ -1756,10 +1734,8 @@ _By Salomon Lira_`,
     Jezi W leve m an diyite
     Louwanj twò piti
     Louwanj pa sifi pou Ou
-
-
-    _By Salomon Lira_
     `,
+    writer:"Salomon Lira"
   },
   {
     id: "58",
@@ -1785,11 +1761,8 @@ _By Salomon Lira_`,
     Kounye a m vle patisipe
     Se pou m fètil, se pou m ere
     Se pou m mache nan lye elve
-
-
-    _By Salomon Lira_
-
     `,
+    writer:"Salomon Lira"
   },
   {
     id: "59",
@@ -1814,10 +1787,8 @@ _By Salomon Lira_`,
     Sa ou di a, w ap fè l kanmenm
     Loraj met gwonde, gwo van met soufle
     Sa Ou di a w ap fè l kanmenm
-
-
-    _By Beethoven Chenet_
 `,
+writer:"Beethoven Chenet"
   },
   {
     id: "60",
@@ -1876,10 +1847,8 @@ _By Salomon Lira_`,
     Si w seme pa lespri
     W ap rekòlte pou lavi
     E lapè pou toutan
-
-
-  _By Lochard Rémy_
     `,
+    writer:"Lochard Rémy"
   },
   {
     id: "61",
@@ -1916,10 +1885,8 @@ _By Salomon Lira_`,
     Pa genyen kondanasyon pou yo
     Moun k ap sevi JEZI yo
     Lavi yo pa ka fini mal
-
-
-    _By Lochard Rémy_
     `,
+    writer:"Lochard Rémy"
   },
   {
     id: "62",
@@ -1949,11 +1916,8 @@ _By Salomon Lira_`,
     Kache m pi fon anndan W
     Sere m pi fon anndan W
     Se la mwen santi m byen
-
-
-              _By Gregory Paul_
-
     `,
+    writer:"Gregory Paul"
   },
   {
     id: "63",
@@ -1997,10 +1961,8 @@ _By Salomon Lira_`,
     Pè m yo nwaye nan lanmou ou
     Ou sove mwen kounye a mwen ka chante
     Mwen se pitit BonDye
-
-
-_Stéphanie Saint-Surin_
     `,
+    author:"Stéphanie Saint-Surin"
   },
   {
     id: "64",
@@ -2033,12 +1995,9 @@ _Stéphanie Saint-Surin_
     Tout sa m ye se nan Ou l soti
     Se pou non w beni BonDye
     Se pou non w beni Yaweh
-
-
-    _Stéphanie Saint-Surin_
-
-
     `,
+        writer:"Stéphanie Saint-Surin"
+
   },
   {
     id: "65",
@@ -2077,9 +2036,10 @@ _Stéphanie Saint-Surin_
     id: "67",
     title: "067- Adore BonDye",
     lyrics: `Adore BonDye (3 fwa)
-            Li merite glwa
-            Tout zanj nan syèl yo chante non Li (2 fwa)
-            Li merite glwa`,
+  Li merite glwa
+  Tout zanj nan syèl yo 
+  Chante non Li 
+  Li merite glwa`,
   },
   {
     id: "68",
@@ -2109,9 +2069,8 @@ Ou banm lavi
 Ou seche dlo nan zye m
 Ou toujou la
 Ou se Bondye fidèl
-
-
-Daphné Leopold`,
+`,
+writer:"Daphné Leopold"
   },
   {
     id: "70",
@@ -2176,8 +2135,8 @@ Se ou k prospere m,
 Ou kase chenn yo,  
 Ou leve tèt mwen,
 Ou kraze konplo
-
-_James Smith Alcindor_`,
+`,
+writer:"James Smith Alcindor"
   },
   {
     id: "74",
@@ -2280,7 +2239,7 @@ Senyè mwen leve non ou.`,
   },
   {
     id: "82",
-    title: "082- Toutan m ap viv map louwe w",
+    title: "082- Toutan m ap viv m ap louwe w",
     lyrics: `1.
 Pou kote ou soti avèk mwen
 Pou pasyans ou pran avèk vye mwen 
@@ -2408,9 +2367,8 @@ M paka dil mèsi
     Pou m pa abize pasyans ou
     M ap adore ou san pran souf
     Ou merite sa vre
-    
-    
     `,
+    writer:"Sherline Dalberis"
   },
   {
     id: "87",
@@ -2426,23 +2384,25 @@ M paka dil mèsi
     Poutan Jezi te la
 
     Kè:
-    Li p ap kite ou sèl, L ap toujou bò kote w
+    Li p ap kite ou sèl, 
+    L ap toujou bò kote w
     Lè tout moun meprize w, voye w jete
     BonDye gen pou l leve w
-    Li p ap kite ou sèl, L ap toujou bo kote w
+    Li p ap kite ou sèl, 
+    L ap toujou bo kote w
     Nanm ou gen pri pou Li,
     L p ap janm lage w
-
-
     `,
+    writer:"Lynda Joseph"
   },
   {
     id: "88",
     title: "088- Lavi mwen pa yon aksidan",
-    lyrics: `Lavi mwen pa yon aksidan
-    Yawe Planifye Tout Bagay Pou Mwen
-    Tout Sa Mwen Dwe Ye Jodi a
-    Sa Te Gentan Ekri
+    lyrics: `1.
+Lavi mwen pa yon aksidan
+Yawe Planifye Tout Bagay Pou Mwen
+Tout Sa Mwen Dwe Ye Jodi a
+Sa Te Gentan Ekri
 
     Kè:
 Mwen P ap Kriye
@@ -2464,8 +2424,8 @@ Yon Branch Cheve Nan Tèt Mwen
 Pa Ka Sòti Si Yahweh Pa Vle
 Tout Plan Mechan Fè Sou Mwen
 Yo Tout San ZEfè, Yahweh Kap Mennenm
-
 `,
+writer:"Fisher Raymond"
   },
   {
     id: "89",
@@ -2610,10 +2570,8 @@ Pale pou mwen, Senyè pale pou mwen
 Aji pou mwen, Senyè aji pou mwen
 Kanpe pou mwen, Senyè kanpe pou mwen o o
 Ou se tout sa m genyen
-
-_By Aquela Dorvil_
-
     `,
+    writer:"Aquela Dorvil"
   },
   {
     id: "97",
@@ -2624,9 +2582,8 @@ _By Aquela Dorvil_
     Avèk ou, Jezi mwen
     Mwen vle viv yon lòt moman damou
     Avèk ou, avèk Ou
-    
-    _James Smith Alcindor_
     `,
+    writer:"James Smith Alcindor"
   },
   {
     id: "98",
@@ -2679,12 +2636,8 @@ Pon:
     Mèsi Senyè pou tout sa ou fè
     Ou leve m an diyite
     Ou etone m ( 3 fwa)
-
-
-    _By Aquela Dorvil_
-
-
     `,
+    writer:"Aquela Dorvil"
   },
   {
     id: "100",
@@ -2709,10 +2662,11 @@ lè ou soti, lè ou antre
 lè w ap kriye, lè w ap rejwi
 Bondye pou ou, wi li pou ou
 Bondye pou ou, wi li pou ou
-Bondye pou ou, li pa p kite w (yeeeeeeeeee)
+Bondye pou ou, li pa p kite w 
 
 Amèn, Amèn, Amèn (2x)
     `,
+    author:"Rodberry & Lizzy Jacques"
   },
   {
     id: "101",
@@ -2745,10 +2699,8 @@ Dlo ki sanktifye a li pa lôt moun se Jezi
 Dlo k bay gerizon an li pa lôt moun se Jezi
 Dlo bay libète a li pa lôt moun se Jezi
 Vini, vini, vini bwè dlo sa
-
-
-_By Finette Pierre_
  `,
+ writer:"Finette Pierre"
   },
   {
     id: "102",
@@ -2767,9 +2719,8 @@ Kè:
 Mwen rele Jezi
 Vin sove m Jezi (3 fwa)
 Pa gen lot non ki gen plis pwisans
-Pase non Jezi
-
-_By Tamie_`,
+Pase non Jezi`,
+writer:"Tami"
   },
   {
     id: "103",
@@ -2820,6 +2771,7 @@ Li lè pou m ale mwen bouke plas mwen prepare
 
 Men pakèt mwen mare , se jou map konte 
 Nan syèl la, li lè pou mwen rive`,
+writer:"Gospel Kreol"
   },
   {
     id: "104",
@@ -2866,8 +2818,8 @@ Yo brize w pou m gen sante
 Se akoz blese w yo m deklare m beni
 Paske tout sa se te pou mwen
 
-
 `,
+writer:"Thamar Joseph",
   },
   {
     id: "105",
@@ -2899,10 +2851,8 @@ Paske tout sa se te pou mwen
     Alelouya, alelouya, Ou bon pou mwen (x2)
     Mwen konsyan, Ou bon pou mwen
     Mwen rekonèt, Ou bon pou mwen
-
-     _James Smith Alcindor_
-
     `,
+    writer:"James Smith Alcindor"
   },
   {
     id: "106",
@@ -2916,8 +2866,6 @@ Paske tout sa se te pou mwen
     Jetsemane, se imilite
     Agòlgota, fò w soufri
     Nan pte lakwa, se Maranata
-
-
     `,
   },
   {
@@ -3012,13 +2960,9 @@ Paske tout sa se te pou mwen
     Satan boulvèse, paske jou l rive
     Santans li fin pwoklame
     Bò kote Jezi, se la m ap rete
-    Jodi a e pou tout tan
-
-
-
-    _Las Vocas Angelicas_
-
+    Jodi a e pou tout ane
     `,
+    writer:"Las Vocas Angelicas"
   },
   {
     id: "110",
@@ -3058,10 +3002,8 @@ Paske tout sa se te pou mwen
     Lavi m jwenn sans nan ou 
     Ou se sèl sous mwen
     Papa m bèje m, gid mwen
-  
-
-  _James Smith Alcindor_
     `,
+    writer:"James Smith Alcindor"
   },
   {
     id: "111",
@@ -3076,11 +3018,10 @@ Paske tout sa se te pou mwen
     Jezi m bezwen w,Jezi m bezwen w
 
     M bezwen w ( 4 fwa) Jezi
-
-    _James Smith Alcindor_
-
     
     `,
+writer:"James Smith Alcindor"
+
   },
   {
     id: "112",
@@ -3094,10 +3035,9 @@ Paske tout sa se te pou mwen
      Ou se tout sa ke m bezwen tout vi m
 
      M bezwen ou plis (3 fwa)
-
-
-    _James Smith Alcindor_
     `,
+ writer:"James Smith Alcindor"
+
   },
   {
     id: "113",
@@ -3108,11 +3048,9 @@ Paske tout sa se te pou mwen
     Pa gen lòt pi bon chwa m te ka fè ke Ou
     Senyè, prezans ou gate m
     Prezans ou gate m (2 fwa)
-
-
-
-    _James Smith Alcindor_
     `,
+        writer:"James Smith Alcindor"
+
   },
   {
     id: "114",
@@ -3129,9 +3067,9 @@ Paske tout sa se te pou mwen
     Tout vi m
     Mwen swaf tande w k ap di
     Ki jan m fè kè w plezi
-
-   _James Smith Alcindor_
     `,
+        writer:"James Smith Alcindor"
+
   },
   {
     id: "115",
@@ -3147,12 +3085,13 @@ Paske tout sa se te pou mwen
     Travay ak men mwen jan ou vle
     Mache ak pye mwen
     Renmen ak kè mwen
-    
-     _James Smith Alcindor_`,
+    `,
+  writer:"James Smith Alcindor"
+
   },
   {
     id: "116",
-    title: "116- Lè map mache nan tout kafou",
+    title: "116- Lè m ap mache nan tout kafou",
     lyrics: `1.
 Lè m ap mache nan tout kafou lanmò
 Kè m pa janm sote
@@ -3209,9 +3148,8 @@ Ou banm yo gratis
 Koze maladi, koze lanmò, tout bagay sa yo regle 
 Ou se doktè m konseye m,
 Se sa mwen ka di w 
-
-
 `,
+writer:"Les Gilbert"
   },
   {
     id: "118",
@@ -3280,6 +3218,7 @@ Senyè si ou kite nou
 Yahve Rafa touche malad yo. 
 
 `,
+writer:"Lochard Rémy"
   },
   {
     id: "121",
@@ -3369,11 +3308,8 @@ Viv pawòl la, pawòl Bondye a
 Se li m vle pou tout vi m
 Pawòl sa gen yon pisans
 Yon pisans ki pa genyen limit.
-
-
-
-_Composition: Onor SAINT-LOT_
 `,
+writer:"Onor Saint-Lot"
   },
   {
     id: "123",
@@ -3409,10 +3345,8 @@ _Composition: Onor SAINT-LOT_
     Kote viktwa sa tonbe, li tonbe lakay mwen
     Kot bòn nouvèl sa tonbe,   li tonbe lakay mwen
     Kot gerizon sa a tonbe, li tonbe lakay mwen
-    
-
-    _Carl Emile & Salomon Lira_
     `,
+    writer:"Carl Emile & Salomon Lira"
   },
   {
     id: "124",
@@ -3436,10 +3370,8 @@ _Composition: Onor SAINT-LOT_
     Kè m pa sote
     Non m p ap kite m twouble
     Paske Jezi w avè m
-
-
-            _By Delly Benson_
     `,
+  writer:"Delly Benson"
   },
   {
     id: "125",
@@ -3469,10 +3401,8 @@ _Composition: Onor SAINT-LOT_
     Pon:
     Engra m ta ye, si m pa louwe non Ou
     Engra m ta ye,si m pa di sa Ou fè
-    
-
-      _By Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "126",
@@ -3487,9 +3417,8 @@ _Composition: Onor SAINT-LOT_
     Yon sèl Dye, yon sèl Senyè
     Yon Sèl espri
     Mwen kwè, nan Ou Yahweh
-
-    
-    _By Kensley Alexandre_`,
+`,
+    writer:"Kensley Alexandre"
   },
   {
     id: "127",
@@ -3529,33 +3458,31 @@ _Composition: Onor SAINT-LOT_
     Sou Ayiti, menm jan li ye nan syèl la
     Yahweh ke volonte Ou fèt sou Ayiti
     Menm jan li ye nan syèl la
-
-    _By Delly Benson_
-
-
-
     `,
+    writer:"Delly Benson"
   },
   {
     id: "128",
     title: "128- M ap chèche w",
     lyrics: `1.
-Map chèche w, mwen bezwen w
-Mwen bezwenw plis ke avan
-Mwen santi, nanm mwen swaf
+M ap chèche w, mwen bezwen w
+Mwen bezwen w plis ke avan
+Mwen santi nanm mwen swaf
 Mwen bezwen w nan yon lòt nivo (bis)
 
 Kè:
 Men mwen, men mwen Senyè
 M grangou pou prezans ou
-Mwen vle wè glwa ou, nan yon lòt nivo (bis)
+Mwen vle wè glwa ou, 
+Nan yon lòt nivo (bis)
 
 4.
 M ap kriye, kriye pou glwa ou
-Map rele rele pou glwa ou 
-Mwen vle wè ou nan yon lot nan yon lòt nivo
-
-_Delly Benson_`,
+M ap rele rele pou glwa ou 
+Mwen vle wè ou 
+Nan yon lòt nivo
+`,
+writer:"Delly Benson"
   },
   {
     id: "129",
@@ -3592,10 +3519,8 @@ _Delly Benson_`,
 
     Barak, Barak
     Barak, a Letènèl
-
-
-      _By Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "130",
@@ -3633,10 +3558,8 @@ _Delly Benson_`,
     Madichon mwen yo kraze
     San ki sot nan syèl la ki pase nan chè a
     Ki fè pon pou m jwenn Yahweh
-
-     
-     _By Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "131",
@@ -3668,6 +3591,7 @@ W ap domine pou letènite
 Lè w pale kiyès ki ka reziste
 Mwen koube m byen ba pou m adore W
 `,
+writer:"Thamar Joseph"
   },
   {
     id: "132",
@@ -3683,9 +3607,8 @@ Mwen koube m byen ba pou m adore W
     Pwodwi lagras
     Mwen s on chwazi
     Mwen s on beni
-
-    _JUDE SAMUEL MERAT ft Julie Laguerre_
     `,
+    writer:"Jude Samuel Merat ft Julie Laguerre"
   },
   {
     id: "133",
@@ -3710,10 +3633,8 @@ Mwen koube m byen ba pou m adore W
     O o o o
     O o o o o o
 
-    _By Delly Benson_
-
-
     `,
+    writer:"Delly Benson"
   },
   {
     id: "134",
@@ -3739,10 +3660,8 @@ Mwen koube m byen ba pou m adore W
     Pon:
     Mwen lage mwen (3 fwa)
     Nan men W Senyè
-
-
-    _By Delly Benson & James Alcindor_  
     `,
+    writer:"Delly Benson & James Alcindor"
   },
   {
     id: "135",
@@ -3769,10 +3688,8 @@ Mwen koube m byen ba pou m adore W
     Jezi o o o
     Jezi
     Se ou nanm mwen pi renmen
-
-
-    _By Stanley Georges_
     `,
+    writer:"Stanley Georges"
   },
   {
     id: "136",
@@ -3801,11 +3718,8 @@ Mwen koube m byen ba pou m adore W
     Jezi m adore w
     M adore w, m adore w
     Jezi m adore w
-
-
-        _Delly Benson_
-
     `,
+    writer:"Delly Benson"
   },
   {
     id: "137",
@@ -3834,11 +3748,8 @@ Mwen koube m byen ba pou m adore W
     Paske wòch mwen yo woule, m ap di w mèsi
     Paske ènmi mwen yo tonbe, m ap di w mèsi
     Paske ou ban m viktwa, m ap di w mèsi
-
-
-            _By Delly Benson_
-
     `,
+    writer:"Delly Benson"
   },
   {
     id: "138",
@@ -3848,9 +3759,8 @@ Mwen koube m byen ba pou m adore W
     Nan prezan Ou Yahweh
     M pa vle gen tan, pou m tande yon lòt vwa
     Ke Ou, Yahweh
-
-    _By Delly Benson_
      `,
+     writer:"Delly Benson"
   },
   {
     id: "139",
@@ -3876,10 +3786,8 @@ Mwen koube m byen ba pou m adore W
     Nan non Jezi chèn mwen yo kase
     Nan non Jezi wòch mwen yo woule
     Nan non Jezi, mòn yo deplase
-
-
-     _By Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "140",
@@ -3899,11 +3807,8 @@ Mwen koube m byen ba pou m adore W
     Tout lavi mwen se sou kontwòl Ou
     Ou se Wa mwen, Ou se BonDye mwen
     Letènèl, o Letènèl
-    
-        _By Delly Benson_
-
-
     `,
+    writer:"Delly Benson"
   },
   {
     id: "141",
@@ -3937,10 +3842,8 @@ Mwen koube m byen ba pou m adore W
     Vin nn prezans Li
     Chèche, chèche fas Li
     Chèche fas li, adore Li (x2)
-
-
-      _By Stanley Georges_
     `,
+    writer:"Stanley Georges_"
   },
   {
     id: "142",
@@ -3969,11 +3872,9 @@ Mwen koube m byen ba pou m adore W
     Tout otèl ki anpeche mwen wè glwa Ou
     Se pou yo tonbe, se pou yo tonbe
     Tout planifikasyon ki anpeche mwen wè glwa Ou
-    Se pou yo tonbe, se pou yo tonbe
-
-
-        _By Stanley Georges_
+    Se pou yo tonbe, se pou yo tonbe  
     `,
+    writer:"Stanley Georges"
   },
   {
     id: "143",
@@ -4029,10 +3930,8 @@ Mwen koube m byen ba pou m adore W
     Mwen aktive benediksyon mwen
     Lènmi m y tranble, yo dispèse
     Lè m sou jenou m, lè m sou jenou m
-
-       _By Stanley Georges_
-
     `,
+    writer:"Stanley Georges"
   },
   {
     id: "144",
@@ -4067,9 +3966,8 @@ Ki pa janm lage mwen
 Malgre mwen peche , 
 Ou pa sispann pwouve m 
 Kòman ou renmen mwen
-
-
-_By Tom Karencini JECROIS_`,
+`,
+writer:"Tom Karencini JECROIS"
   },
   {
     id: "145",
@@ -4089,10 +3987,8 @@ _By Tom Karencini JECROIS_`,
     Wi mwen kwè ou ka fè l (2 fwa)
     Pa gen anyen ke w pa ka fè
     Sa pa anyen pou BonDye m nan
-
-
-    _Joel Leon_
     `,
+    writer:"Joel Leon"
   },
   {
     id: "146",
@@ -4131,8 +4027,8 @@ _By Tom Karencini JECROIS_`,
     
     M adore w, m adore w
     M adore w, Senyè m adore w
-    
-    _Peterson St.Dic_`,
+    `,
+    writer:"Peterson St.Dic"
   },
   {
     id: "148",
@@ -4228,8 +4124,8 @@ Ou Se Tout Pou Mwen
 Se Ou K Konsole M 
 Jezi
 
-_JOY CLERF DERISIER ZOOM_
 `,
+writer:"JOY CLERF DERISIER"
   },
   {
     id: "154",
@@ -4261,9 +4157,8 @@ BonDye pral fè yon bagay spesyal avè m
 Yon bagay ki pral etone tout mond lan
 Glwa BonDye pral manifeste  
 Atravè lavi m (3x) 
-
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "155",
@@ -4312,9 +4207,8 @@ M ap louwe w (2x)
  
 Yawe Yawe Yawe 
 Ou merite louwanj (4x) 
- 
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "156",
@@ -4352,9 +4246,8 @@ Yo tonbe, Yo tonbe
 Yo tonbe, Wi yo tonbe 
 Yo tonbe , Yo tonbe  
 Nan non Jezi yo tonbe (2x ) 
-
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "157",
@@ -4390,10 +4283,8 @@ Pon:
 Ak pouvwa w nou mare  
 Tout fòs fènwa ki te lache 
 Sentespri anvayi nou (2x) 
-
-
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "158",
@@ -4426,10 +4317,8 @@ Aksyon de gras pou BonDye
 Aksyon de gras, pou BonDye (4x) 
 Remèsiman,pou BonDye (4x) 
 Egzaltasyon, pou BonDye (4x) 
-
-     
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "159",
@@ -4457,11 +4346,8 @@ _Delly Benson_
     Pou tout tan w ap renye
     Pou tout tan mwen va chante
     Alelouya
-
-
-
-    _Peterson Jules_
 `,
+writer:"Peterson Jules"
   },
   {
     id: "160",
@@ -4494,10 +4380,8 @@ _Delly Benson_
     Non, non,non, non
     Men li bay zanj li yo lòd
     Pou veye sou mwen chak jou, alelouya
-
-        _Peterson Jules_
-
     `,
+    writer:"Peterson Jules"
   },
   {
     id: "161",
@@ -4525,10 +4409,8 @@ M adorew peyi a nan men w
 M adore w lavi mwen nan men w.
 M adore w legliz la nan men w
 M adore w pèp ou a nan men w.
-
-   _Cherisson NOEL_
-
 `,
+writer:"Cherisson NOEL"
   },
   {
     id: "162",
@@ -4571,10 +4453,8 @@ M adore w pèp ou a nan men w.
     Anba gras BonDye, m jwenn lavi etènèl
     Fò m ta egare, pou m ta bliye gras BonDye
 
-
-       _Jean René Charles_
-
     `,
+    writer:"Jean René Charles"
   },
 
   {
@@ -4605,9 +4485,8 @@ M adore w pèp ou a nan men w.
     Si L ba yo manje, Nan mitan dezè a
     Si l te delivre Danyèl nan fòs lyon an
     Twa jèn ebre yo, nan mitan founèz la
-
-          _Edner Dalcin_
      `,
+     writer:"Edner Dalcin"
   },
   {
     id: "164",
@@ -4648,9 +4527,8 @@ M adore w pèp ou a nan men w.
 Pon:
  Yon mo Senyè
  Di yon mo non Senyè
-
-  _Edner Dalcin_
   `,
+  writer:"Edner Dalcin"
   },
   {
     id: "165",
@@ -4677,17 +4555,15 @@ Pon:
     Tout sa w fè pou mwen deja
     Mwen pa t ap janm kapab
     Gen twòp rezon pou m fè w konfyans
-
-
-    _Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "166",
     title: "166- BonDye ou fidèl vre",
     lyrics: `Kè:
-Ehehehehehehe 
-Ohohohohoho 
+Eh eh eh eh eh eh eh
+O o o o o o 
 BonDye ou fidèl vre 
 
 1.
@@ -4708,9 +4584,8 @@ M pa t ap janm fin pale
 Si m ta pran pou mwen temwanye 
 jan Bondye bon pou mwen 
 Mpa sa pale
-
-_Amiel Rosilien_
 `,
+writer:"Amiel Rosilien_"
   },
   {
     id: "167",
@@ -4768,9 +4643,8 @@ L’Éternel oh, L’Éternel oh
 Mon Sauveur, mon Dieu, mon Roi
 Yeshua Hamashiach
 Tout lavi mwen nan men ou
-
-_Delly Benson_
 `,
+writer:"Delly Benson"
   },
   {
     id: "169",
@@ -4875,8 +4749,8 @@ Ou leve Estè byen wo
 M ap tann ou leve m an diyite  
 Ou egzose priye Danyèl 
 M kwè ou ap  egzose priyè m yo 
-  
-    _Barbara Cassamajor_`,
+    `,
+    writer:"Barbara Cassamajor"
   },
   {
     title: "173- Vin domine",
@@ -4914,8 +4788,8 @@ M kwè ou ap  egzose priyè m yo
     `,
   },
   {
-    title: "175- Ak tout kè",
     id: "175",
+    title: "175- Ak tout kè",
     lyrics: `1.
     Agolgota, sou yon kwa
     San Jezi te koule
@@ -4948,9 +4822,8 @@ Li vire yo an byen pou glwa non li
 
 O O O! O O O!
 Bondye leve mwen! Bondye leve mwen! (Bis)
-
-_Spencer Brutus_
     `,
+    writer:"Spencer Brutus"
   },
   {
     title: "177- Tout sa ou di",
@@ -4984,6 +4857,7 @@ L ap renye pou letènite
 O o o o o o (4 fwa) 
 L ap renye pou letènite
 `,
+writer:"Ammiel Rosilien"
   },
   {
     title: "179- Pran volonte m",
@@ -5035,7 +4909,6 @@ L ap renye pou letènite
     Paske Jezi nan kan sa
     M gen Jezi nan kan pa m
     
-    
     Kè:
     Jewova Rafa, Alfa, Omega
     Jewova Chama, pa janm an reta
@@ -5061,9 +4934,8 @@ L ap renye pou letènite
     Au bien de ceux qui aiment Dieu"
     Tout ti bòykotaj yo
     Pi devan k pral avantaj mwen
-    
-    
-    _Rosena Josselin Orys_`,
+    `,
+    writer:"Rosena Josselin Orys"
   },
   {
     title: "181- Menm jan plant",
@@ -5205,9 +5077,8 @@ Li gran, li si gran e li san parèy.
     Fè m kole sou ou plis
     Lavi m pa anyen san ou
     Senyè mennen m jan ou vle(bis 4 liy)
-
-    _Delly Benson_
     `,
+    writer:"Delly Benson"
   },
   {
     id: "186",
@@ -5249,10 +5120,8 @@ O! anyen paka ranplase
 Presans Sentespri nan lavi m
 Pa gen anyen ki ka ranplase
 Prezans ou Seyè nan lavi m.
-
-_Groupe les Gilbert_
-
     `,
+    writer:"Les Gilbert"
   },
 
   {
@@ -5264,25 +5133,25 @@ Ak kè nou aswafe, n ap ret tann ou
 Genyen k bezw on touche, k ap ret tann ou
 Gerizon y ap chèche, y ap ret tann ou
 
-	    Kè:
+Kè:
 Le maten lè n leve, ke wòb ou n touche
 A midi pou n kanpe, se sou ou n konte
 Le swa lè n al kouche, sou kont ou n kouche
 San rezèv nou bezwen w n ap rele w touche n
 
-            2.
+2.
 Genyen ki aflije, k ap ret tann ou
 Ki anvi s8wiside, y ap ret tann ou
 Genyen k de bra pandye, y ap ret tann ou
 De pye l nan on sèl soulye, y ap ret tann ou
 
-            3.
+3.
 Gen lòt ki atriste, y ap ret tann ou
 Se yon pwòch yo k tonbe, y ap ret tann ou
 Genyen de zye l bouche, y ap ret tann ou
 Touche l tankou Batime, y ap ret tann ou
 
-            4. 
+4. 
 Genyen k kouch on kote, k ap ret tann ou 
 Maladi ap krake, y ap ret tann ou
 Pou yo m ap sipliye w, m ap ret tann ou 
@@ -5299,9 +5168,8 @@ N ap rele w touche n
 Gen sa k pa janm konn koulè lajounen
 Y ap rele w touche 
 Senyè (2 fwa), Jeziii ooo
-
-_Jameson Innocent_
        `,
+       writer:"Jameson Innocent"
   },
   {
     id: "188",
@@ -5312,26 +5180,33 @@ _Jameson Innocent_
     Ou se Bondye k depase tout sa lòm ka panse
     Tout tan m vivan m ap toujou louwe w
 
-    Ou se BonDye lè w pale pa gen wòch ki ka kanpe
+    Ou se BonDye lè w pale 
+    Pa gen wòch ki ka kanpe
     Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k konn kanpe lè pitit ou an danje
+    Ou se BonDye k konn kanpe 
+    Lè pitit ou an danje
     Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k konn leve timoun paran mouri kite
+    Ou se BonDye k konn leve 
+    Timoun paran mouri kite
     Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k repare tout moun lamizè blaze
-    Tout tan m vivan m ap toujou louwe w
-
-    Ou se Bondye k konn ranje moun tafya, sigarèt blaze
-    Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k konn chanje moun prizon pa ka chanje
-    Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k konn ranje tout moun sèks ak dwòg kraze
-    Tout tan m vivan m ap toujou louwe w
-    Ou se BonDye k konn fè wout nan lanmè ba pitit ou pase
+    Ou se BonDye k repare 
+    Tout moun lamizè blaze
     Tout tan m vivan m ap toujou louwe w
 
-    _Jameson Innocent_
+    Ou se Bondye k konn ranje 
+    Moun tafya, sigarèt blaze
+    Tout tan m vivan m ap toujou louwe w
+    Ou se BonDye k konn chanje 
+    Moun prizon pa ka chanje
+    Tout tan m vivan m ap toujou louwe w
+    Ou se BonDye k konn ranje 
+    Tout moun sèks ak dwòg kraze
+    Tout tan m vivan m ap toujou louwe w
+    Ou se BonDye k konn fè wout 
+    Nan lanmè ba pitit ou pase
+    Tout tan m vivan m ap toujou louwe w
     `,
+    writer:"Jameson Innocent"
   },
   {
     id: "189",
@@ -5346,7 +5221,7 @@ Kè ki rele l pa l
 Yon kado ki gen gwo valè
 Yon sèvitè pou bal onè
 
- 	  Kè:
+Kè:
 Mwen pap janm ofri Senyè anyen
 Ki pa vo anyen
 Jezi pa m nan dwe resevwa 
@@ -5356,7 +5231,7 @@ Sa dwe gen gwo valè pou Kris
 Pap janm ofri Senyè m anyen 
 Ki pa vo anyen
 
-	  2.
+2.
 Sèvi li se dezi m
 Jezi se tout plèzi m
 Tout sa m genyen
@@ -5365,9 +5240,8 @@ Tout se pou li nenpòt sa l ta mande m
 M ap fè li san boude
 Menm si m pèdi tout byen m genyen
 Depi se pou li, se pou mwen
-
-_Lionel Mentor_
 `,
+writer:"Lionel Mentor"
   },
   {
     id: "190",
@@ -5402,9 +5276,8 @@ _Lionel Mentor_
     Anyen pa ebranle m
     Lè m rete anba pouvwa Li
     Mond envizib tranble
-
-    _Stephanie Saint-Surin_
     `,
+    writer:"Stephanie Saint-Surin"
   },
   {
     id: "191",
@@ -5436,9 +5309,8 @@ _Lionel Mentor_
     3.
     Li desann jis anba, l al sezi kle lanmò
     M libere, m libere (x2)
-
-    _Stephanie Saint-Surin_
     `,
+    writer:"Stephanie Saint-Surin"
   },
   {
     id: "192",
@@ -5456,8 +5328,8 @@ _Lionel Mentor_
     Kè: 
     Pa gen tankou w (x5)
     Senyè, pa gen lòt tankou w
-
-    _James Smith Alcindor_`,
+`,
+    writer:"James Smith Alcindor"
   },
   {
     id: "193",
@@ -5473,18 +5345,18 @@ _Lionel Mentor_
     Nan non Ou, Bwate soude geri
     Nan non Ou, menm mò resisite
 
-      Kè:
-      Nanm mwen beni non ou Redanmtè mwen
-      Nanm mwen beni non ou Sovè mwen
-      Nanm mwen beni non ou, Dye toupuisan
-      Ou se Senyè tout letènite, Jezi
+    Kè:
+    Nanm mwen beni non ou Redanmtè mwen
+    Nanm mwen beni non ou Sovè mwen
+    Nanm mwen beni non ou, Dye toupuisan
+    Ou se Senyè tout letènite, Jezi
       
-     Nan non Ou, madichon yo kraze
-     Nan non ou, kaptif yo delivre
-     Nan non Ou, lespri w bay libete
-     Nan non Ou Jezi (x2)
-     
-     _James Smith Alcindor_`,
+    Nan non Ou, madichon yo kraze
+    Nan non ou, kaptif yo delivre
+    Nan non Ou, lespri w bay libete
+    Nan non Ou Jezi (x2)
+     `,
+     writer:"James Smith Alcindor"
   },
   {
     id: "194",
@@ -5510,8 +5382,8 @@ Se ou menm sèl ki Bondye
 Ou se sen sovè a
 Pou sa w merite tout glwa 
 E nou kriye:
-
-_James Smith Alcindor_`,
+`,
+writer:"James Smith Alcindor"
   },
   {
     id: "195",
@@ -5556,8 +5428,8 @@ Pou sajès ou
 Tout sa ou di 
 Ou toujou fè l
 Ou pap janm chanje
-
-_James Smith Alcindor_`,
+`,
+writer:"James Smith Alcindor"
   },
   {
     id: "196",
@@ -5589,8 +5461,8 @@ Senyè mwen
 
 M egzalte non ou
 Senyè mwen
-
-_James Smith Alcindor_`,
+`,
+writer:"James Smith Alcindor"
   },
   {
     id: "197",
@@ -5623,9 +5495,8 @@ Pou tout saw ye nan mwen
 Jezi, Jezi, Ou se Kris la
 Ou se Senyè a
 Jezi, Jezi, non ou pi wo
-Ke tout lòt yo
-
-_James Smith Alcindor_`,
+Ke tout lòt yo`,
+writer:"James Smith Alcindor"
   },
   {
     id: "198",
@@ -5662,9 +5533,8 @@ Lavi m pap janm sispann fin temwanye
 Lanmou w, m pap janm sispann fin temwanye 
 Gras ou, m pap janm sispann fin temwanye 
 Pisans ou, la glwa ou 
-(3 fwa)
-
-_James Smith Alcindor_`,
+(3 fwa)`,
+writer:"James Smith Alcindor"
   },
   {
     id: "199",
@@ -5709,8 +5579,8 @@ Chimen lanmou gen tan monte
 Lè manman t ape priye
 lè papa t ape gide
 Lè Jezi t ape kriye.
-
-_Groupe Alabanza_`,
+`,
+writer:"Groupe Alabanza"
   },
   {
     id: "200",
@@ -5729,10 +5599,8 @@ _Groupe Alabanza_`,
     Ou gouvène tout vi m
 
     Alelouya (x2)
-    Glwa pou ou Jezi
-
-    _James Smith Alcindor_
-    `,
+    Glwa pou ou Jezi`,
+    writer:"James Smith Alcindor"
   },
   {
     id: "201",
@@ -5769,9 +5637,8 @@ _Groupe Alabanza_`,
 
     Mwen di ou mèsi 
     Mèsi Senyè (x2)
-
-    _James Smith Alcindor_
     `,
+    writer:"James Smith Alcindor"
   },
   {
     id: "202",
@@ -5789,10 +5656,8 @@ Ou tèlman gloriye
 Ou tèlman mèvèye
 Pa gen tankou w
 Senyè pa gen lòt tankou w
-
-_James Smith Alcindor_
-    
     `,
+    writer:"James Smith Alcindor"
   },
 
   {
@@ -5818,9 +5683,8 @@ Nan non Ou, madichon yo kraze
 Nan non Ou, kaptif yo delivre
 Nan non Ou, Lespri w bay libète
 Nan non Ou Jezi, Nan non ou Jezi
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "204",
@@ -5848,9 +5712,8 @@ Ou sen, wi ou sen Senyè
 Ou Toupisan, wi ou sen Senyè, nou adore w
 Wi ou sen Senyè, ou TouPisan
 Nou aore w (x2)
-
-_James Smith A_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "205",
@@ -5880,9 +5743,8 @@ Mèsi Senyè, pou sajès ou
 Mèsi Papa, pou sajès ou
 Tout sa Ou di
 Ou toujou fè l, ou pap janm chanje
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "206",
@@ -5899,10 +5761,8 @@ M glorifye non ou (3 fwa) Sovè mwen
 
 Se ou ki bati lafwa mwen
 Je m fikse sou ou (2 fwa)
-
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "207",
@@ -5929,10 +5789,8 @@ Mwen renmen w
 Ou se trezò mwen
 M ba ou tout glwa, wi tout glwa
 M remèsye w, pou tout sa w ye nan mwen
-
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "208",
@@ -5961,11 +5819,8 @@ Bridge:
 Lavi m pap janm sispann fin temwanye lanmou w
 M pap janm sispann fin temwaye gras ou
 M pap janm sispann fin temwanye puisans ou, ak glwa ou
-
-
-_James Smith Alcindor_
-
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "209",
@@ -6018,9 +5873,8 @@ Se yon moun fini m te ye
 Lè m rankontre avèk Jezi
 Li kraze m epi li refè m
 Depi lè sa a m chanje, men mwen.
-
-_Les Gilbert_
 `,
+writer:"Les Gilbert"
   },
   {
     id: "210",
@@ -6037,9 +5891,8 @@ Kò mwen, ou gouvène tout vi m (2 fwa, 2 liy)
 
 Alelouya, alelouya
 Glwa pou ou Jezi
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "211",
@@ -6056,10 +5909,8 @@ Se li k konble tout vid mwen yo
 Mwen santi m byen
 Chak fwa Sentespri manifeste, e debòde nan mwen
 
-
-_James Smith Alcindor_
-
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "212",
@@ -6080,9 +5931,8 @@ Beni Letènèl,o nanm mwen
 Louwe Letènèl, o nan mwen
 Louwe Letènèl, o nan mwen
 
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "213",
@@ -6095,10 +5945,8 @@ Tout louwanj, tout louwanj
 
 Senyè, Senyè, Senyè,
 Ou merite tout louwanj
-
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "214",
@@ -6117,10 +5965,8 @@ Alelouya ( 3 fwa)
 
 Twòn Jezi pi wo
 
-
-_James Smith Alcindor_
-
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "215",
@@ -6136,10 +5982,8 @@ Plen tout plas lavi mwen ak plis ou menm
 Kè:
 Plis ou menm, mwens mwen menm
 Plis ou menm, mwens mwen menm (2 fwa)
-
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "216",
@@ -6163,9 +6007,8 @@ Ke m ap gen plis pasyon
 Pou ou etènèlman 
 Sa a se kri kè mwen
 O non de Jezi
-
-_James Smith Alcindor_
 `,
+writer:"James Smith Alcindor"
   },
   {
     id: "217",
@@ -6211,9 +6054,8 @@ Je mwen pap janm sispann fikse ou
 Avèk li mwen va wè la glwa ou  
 Bouch mwen pap janm sispann beni ou  
 Ou menm ki Wa pou tout tan
-
-
-_Gwoup Revelasyon_`,
+`,
+writer:"Gwoup Revelasyon"
   },
   {
     id: "219",
@@ -6276,8 +6118,8 @@ Mwen pa nenpot ki moun
 Gad jan m spesyal 
 Wi mwen spesyal
 Gad jan m spesyal pou BONDYE.
-
-_AURALIE ANTOINE_`,
+`,
+writer:"AURALIE ANTOINE"
   },
   {
     id: "221",
@@ -6305,8 +6147,8 @@ Nan tan w vle a
 Ou pa janmen fè m mal
 Ou pwoteje m
 Ou Bondye yè a, w ap toujou la
-
-_Ruth Lassègue NOEL_`,
+`,
+writer:"Ruth Lassègue NOEL"
   },
   {
     id: "222",
@@ -6346,8 +6188,8 @@ M pap janm ka fin rakonte byenfè w yo
 Ak men m anlè m adore w kou zanj yo
 Ou merite tout louwanj, adorasyon mwen yo
 Tout lavi m se pou m chante non ou
-
-_Thamar Joseph_`,
+`,
+writer:"Thamar Joseph"
   },
   {
     id: "223",
@@ -6384,7 +6226,8 @@ Bridge:
 Fè m konnen ki jan pou m sèvi ou
 Jiska lafen
 Fè m konnen, ki jan pou m renmen ou, Jiska lafen
-_Abner G_`,
+`,
+writer:"Abner G"
   },
   {
     id: "224",
@@ -6555,29 +6398,31 @@ Adonay ranpli mwen ak Sentespri ou
     id: "230",
     title: "230- Non li",
     lyrics: `1.
-Kilès moun ki te ka banm lavi?
+Kilès moun ki te ka ban m lavi ?
 Kilès moun ki te soufri pou mwen?
 Sou yon kwa se la li te mouri
-Se pou sa map chante lwanj li
+Se pou sa m ap chante lwanj li
 
 Kè:
 Non li se Jezi, redanmtè mwen 
-Mèt mwen, zanmim mwen, konseye mwen
+Mèt mwen, zanmi mwen, konseye mwen
 Avèk li lavi mwen pap fini
-Se pou sa map chante lwanj li
+Se pou sa m ap chante lwanj li
 
 2.
-Kilès moun ki pi gwo filozòf?
-Kilès moun o ki pi gwo doktè?
+Kilès moun ki pi gwo filozòf ?
+Kilès moun o ki pi gwo doktè ?
 Ki geri san l pa mande senkòb
-Moun sa domine tout linivè
+Moun sa domine tout linivè.
 
 3.
-Kilès moun ki konnen bezwen m yo?
-Kilès moun ki tande soupim yo?
-Lèm pale ki toujou reponn mwen
-Ki moun sa? Se ou Senyè Jezi
+Kilès moun ki konnen bezwen m yo ?
+Kilès moun ki tande soupi m yo ?
+Lè m pale ki toujou reponn mwen
+Ki moun sa ? Se ou Senyè Jezi
    `,
+   writer:"Julien Janvier"
+   ,
   },
 
   {
@@ -6607,9 +6452,9 @@ Kounya lavi m chanje totalman
 Mwen jwenn nan Kris, tout sam pat janm espere
 Li pran pasyans avèm, li banm amitye li
 Pi bon zanmim, se Jezikri (2 fwa)
-
-_Julien Janvier_
     `,
+    writer:"Julien Janvier"
+    ,
   },
 
   {
@@ -6664,9 +6509,9 @@ Se pou ou m vle rete
 Kote m ye a Bondye
 Vin touche m 
 Abite mwen souple 
-
-_Vilaire Pierre_
      `,
+writer:"Vilaire Pierre"
+     ,
   },
 
   {
@@ -6687,9 +6532,9 @@ Pou sal fè pou nou
 Fòn ta engra pou n pa ta dil mèsi
 Li ba nou lavi
 Gade limyè kap klere nan nanm nou
-
 Lonè, glwa, respè (2 fwa)
     `,
+writer:"Vilaire Pierre",
   },
 
   {
@@ -6716,9 +6561,8 @@ Bri loraj yo p ap ebranle m
 Kè mwen byen poze
 Lavi mwen asire 
 Nanm mwen an pè
-
-_Lynda Joseph_
      `,
+     writer:"Lynda Joseph"
   },
   {
     id: "235",
@@ -6777,9 +6621,8 @@ Lè w pale, tout latè pran tranble
 Lè w pale, puisans Satan sekwe
 Lè w pale lanati boulvèse
 Pèsonn pa ka kanpe devan w
-
-_Spencer Brutus_
       `,
+    writer:"Spencer Brutus"
   },
   {
     id: "237",
@@ -6799,9 +6642,8 @@ Pou mwen w te vin mouri
 Pou m te ka gen sali
 M leve w pi wo (3 fwa)
 
-
-Deborah HENRISTAL
      `,
+     writer:"Deborah HENRISTAL"
   },
   {
     id: "238",
@@ -6874,9 +6716,8 @@ Validasyon ak atansyon lòt moun
 Ou al chèche m Ou repare tout sa k brize 
 Ou fè m sonje ke tout Sa m bezwen 
 Se ou l ye Ou restore m ou chanje m m libere
-
-_Loutchina Décius_
-`
+`,
+writer:"Loutchina Décius"
 },
 {
   id: "240",
@@ -6908,10 +6749,8 @@ Pwisans li ka fè ou sa ou dwe ye
 San l ka netwaye kè ou jan li ye 
 Amou li ka plen nanm ou si ou kwè 
 Pito w kite l kondwi ou jan li vle
-
-_Joy Clerf Derisier & Wiliadel Denervil_
-
-`
+`,
+writer:"Joy Clerf Derisier & Wiliadel Denervil"
 },
 {
   id: "241",
@@ -6957,9 +6796,8 @@ Ou se Bondye enposib la
 Se ou k gen pouvwa sou lanmò 
 Lè ou pale latè tranble 
 Ou se siprèm otorite Jistis (bis)
-
-_Wiliadel Denervil_
-`
+`,
+writer:"Wiliadel Denervil"
 },
 {
   id: "242",
@@ -6987,8 +6825,8 @@ Se lè n pa gen fòs ankò
 Glwa li manifeste
 Se lè n pa kapab ankò
 Glwa li manifeste
-
-_Spencer Brutus_`
+`,
+writer:"Spencer Brutus"
 },
 {
   id: "243",
@@ -7020,8 +6858,8 @@ Leve De Men w Rele
 Leve De Men w Non 
 Oumenm Depi w Nan Yon Dosye Dosye A Bloke 
 Tout pòt Fèmen Devan w Rele 
-
-  `
+  `,
+  writer:"Joy Clerf Derisier"
 },
 {
   id: "244",
@@ -7100,8 +6938,8 @@ Lè m kriye non sa
 Viktwa m garanti
 Lè m kriye non sa 
 Glwa syèl la pran jayi
-
-_Jude Samuel Merat & Salomon Lira_`
+`,
+writer:"Jude Samuel Merat & Salomon Lira"
 
 },
 {
@@ -7148,9 +6986,8 @@ Rete la menm si w wè wout la move
 Pa fè bak menm si lanmè wouj devan w
 Ejipsyen sa ou wè yo gade yo byen 
 Aji fwa w, ou pap janm wè yo ankò
-
-_Noutchy_
-`
+`,
+writer:"Noutchy"
 },
 {
   id: "247",
@@ -7174,10 +7011,8 @@ _Noutchy_
   L ap toujou bò kote w
   Nanm ou gen pri pou li
   L p ap janm lage w
-
-_Lynda Joseph_
-
-  `
+  `,
+  writer:"Lynda Joseph"
 },
 {
   id: "248",
@@ -7202,9 +7037,8 @@ _Lynda Joseph_
   Se pou pwoblèm yo rezoud
   Se pou Dyab la ban m pase
   Paske de men m anlè
-
-  _Orchestre El Elyon_
-  `
+  `,
+  writer:"Orchestre El Elyon"
 },
 {
   id: "249",
@@ -7244,9 +7078,8 @@ _Lynda Joseph_
   Nou p ap wè san k ap koule
   Mechanste pral kaba nèt ale
 
-  _Chorale Les Théophiles_
-
-  `
+  `,
+  writer:"Chorale Les Théophiles"
 },
 {
   id: "250",
@@ -7284,10 +7117,8 @@ _Lynda Joseph_
   Li ban m tout sa m bezwen
   Pa dekouraje lè nou pa wè devan
   Yon jou fòk solèy la leve
-
-  _Chorale Les Théophiles_
-
-  `
+  `,
+  writer:"Chorale Les Théophiles"
 },
 {
   id: "251",
@@ -7326,10 +7157,8 @@ _Lynda Joseph_
   Viza syèl la nan men m
   Tikè m deja achte
   Jou vwayaj la sèlman m ape tann
-
-_Chorale Les Théophiles_
-
-  `},
+  `,
+ writer:"Chorale Les Théophiles"},
   {
   id: "252",
   title: "252- Ou se BonDye",
@@ -7344,7 +7173,6 @@ Ou se BonDye maten
 BonDye a midi 
 Ou se Bondye aswè 
 BonDye pou toutan 
-
 
 Sezon chanje ou pa chanje 
 Bon tan move tan w se Bondye
@@ -7380,9 +7208,9 @@ Yahweh Jehova
 Yahweh Adonaï
 Yahweh Yeshua 
 Yahweh pou toutan
+`,
+writer:"Ammiel Rosilien"
 
-_Amiel Rosilien_
-`
 },
 {
   id: "253",
@@ -7428,10 +7256,9 @@ P ap gen kote pou n al kache ak gwo zam nou yo
 Pon:
 Yo pral mande sa yo fè y ap peye
 Yo konnen, yo konnen, yo konnen...
-
-_Lochard Rémy_
-
-`},
+`,
+writer:"Lochard Rémy"
+},
 {
   id: "254",
   title: "254- Ayiti demilkat",
@@ -7478,10 +7305,8 @@ Ti souf ki nan ou a, mèt li ka mande l
 Lè sa a di ki bò ou prale
 Sispann sèvi Djab, aksepte Jezi
 Lè sa a peyi nou va bèl
-
-_Lochard Rémy_
-
-`
+`,
+writer:"Lochard Rémy"
 },
 {
   id: "255",
@@ -7520,9 +7345,8 @@ Se pou ènmi m yo konfese
 Ke Bondye konn leve moun an dinyite!
 
 M ap Pwospere...
-
-_ASTHARMONIE FEAT DAVID_
-`
+`,
+writer:"ASTHARMONIE FEAT DAVID MORINVIL"
 },
 {
     id: "256",
@@ -7582,15 +7406,15 @@ Se dènye jou l, li pral disparèt (2 fwa)
   `
 },
 {
-  id: "257",
-  title: "257- Eze Ebube",
+  id: "258",
+  title: "258- Eze Ebube",
   lyrics: `1.
   Plis ke sa bouch mwen ka pale
   Plis ke sa lespri m ka konprann
   Mwen wè jan gras ou mèvèye
   Si m ap viv, toujou se gras ou
 
-  Ke:
+  Kè:
   BonDye Papa mwen sonje kote w te jwenn mwen
   Bondye Papa, mwen kontan ou restore mwen
   Mwen ka wè, Mwen ka di
@@ -7610,11 +7434,12 @@ Se dènye jou l, li pral disparèt (2 fwa)
   Gras ou rachte m
   Gras ou soutni m
   Gras ou fè m ap viv toujou
-  `
+  `,
+  author: "Ammiel Rosilien",
 },
 {
-  id: "258",
-  title: "258- Sa k ta di se mwen",
+  id: "259",
+  title: "259- Sa k ta di se mwen",
   lyrics: `
 (Sa k ta di se mwen Bondye leve atè a
 O wi se mwen) 2 fwa
@@ -7652,20 +7477,19 @@ O wi se mwen) 4 fwa
 
 3.
 (Jezi, w kwè se mwen k ap jwenn tout favè sa? 
-Non m pat travay pou sa
+Non m pa t travay pou sa
 M pa merite l 
 Se gras ou fè m
 Paske w renmen m) 4 fwa
 
 (Sa k ta di se mwen Bondye leve atè a
 O wi se mwen) 4 fwa
-
-_Ruchama Poteau_
-`
+`,
+writer: "Ruchama Poteau",
 },
 {
-  id: "259",
-  title: "259- Kisa m ta ofri",
+  id: "260",
+  title: "260- Kisa m ta ofri",
   lyrics: `
 Ou Tèlman Fè Pou Mwen 
 M Paka Fin Rakonte Yo 
@@ -7688,9 +7512,9 @@ Nan Lavi Mwen (x2)
 `
 },
 {
-  id: "260",
-  title: "259- Papa Responsab",
-  lyrics: `
+  id: "261",
+  title: "261- Papa Responsab",
+  lyrics: `1.
 Tout moun te mèt lage m
 M konnen W ap toujou la 
 W ap Kenbe Mwen 
@@ -7722,7 +7546,106 @@ Kèlkeswa Jan Sa Ye Di :
 M ap reyisi
 M ap pwospere
 M ap eleve
-`
+`,
+writer: "Joy Clerf Derisier",
+},
+{
+  id: "262",
+  title: "262- Si ou pa t kanpe pou mwen",
+  lyrics: `Kè:
+  Si Ou pa t kanpe pou mwen
+  Jezi kòman sa ta ye 
+  Si Ou pa t kanpe pou mwen
+  Jezi kòman sa ta ye 
+
+  1.
+  Nan detrès yo
+  Jezi w se sèl refij mwen
+  Lè mwen febli
+  Se nan ou m jwenn fòs mwen
+  M ap di w mèsi
+  Paske w toujou la pou mwen
+  Si m la toujou / (Si m pa echwe)
+  Se paske w avè m
+
+  Bridge:
+  Lè tanpèt yo soufle
+  Jezi kalme yo pou mwen
+  Lè lavi m menase
+  Ou kanpe, ou defann mwen
+  `,
+   writer: "Jonas Max Trofort",
+},
+{
+  id: "263",
+  title: "263- Gad on BonDye",
+  lyrics: `1.
+  Ala ou gran Senyè
+  Tout moun konnen 
+  Ou se BonDye
+  Non ou diy e sen
+  M adore w, Majeste
+
+  Kè:
+  Gad on BonDye
+  Gad gwos on BonDye
+  Se ou k BonDye
+  Ki fè tout kalite mirak
+  Mwen etone devan pisans ou
+  M adore w
+  E m selebre w
+  `
+},
+{
+  id: "264",
+  title: "264- Mwen gen yon Zye k ap veye sou mwen",
+  lyrics: `Kè:
+  Mwen gen yon Zye k ap veye sou mwen
+  Ou genlè konprann mwen pou kont mwen
+  Mwen gen yon Zye k ap veye sou mwen
+  Mwen pa pou kont mwen
+  Lè mechan yo vle fè gol sou mwen
+  Mwen fè yo konprann 
+  Mwen pa pou kont mwen
+  Mwen gen yon Zye k ap veye sou mwen
+  Mwen pa pou kont mwen
+
+  1.
+  Gen de lè m rete, m ap reflechi
+  Si Jezi pa te la kote m t ap ye
+  Pou jan gen moun k ap konte pou m echwe
+  Yo fè konplo, yo pale m mal
+  Tankou yo panse yo se mèt lavi a
+  Mèt lavi a li se Jezi de Nazarèt
+  
+  2.
+  Si w ta wè bato mwen vle neye
+  Van ap soufle, dlo ap monte
+  Ou pa bezwen pè,
+  Mwen gen yon zye k ap veye sou mwen
+  Depi menm lè m te rankontre l
+  Men yon pawol li te di mwen
+  Poko gen moun k ap mache avè l
+  Pou lavi l fini mal
+
+  Kè 2:
+  Gen de lè tèt mwen ta pati
+  Si Sovè m nan pa te la
+  Gen de lè mwen ta pran lari
+  Si Sovè m nan pa te la
+  Gen de lè m tap leve kouri
+  Si Sovè m nan pa te la
+  Gloire à Dieu, à la croix
+  Il a payé ma rançon
+
+  Gen de lè tèt mwen ta pati
+  Si Sovè m nan pa te la
+  Gen de lè m tap leve kouri
+  Si Sovè m nan pa te la
+  Gen de lè m t ap pèdi bon sans mwen
+  Si Sovè m nan pa te la
+  `,
+  writer:"Les Débonnaires"
 },
 ];
 export default CreoleSongs;

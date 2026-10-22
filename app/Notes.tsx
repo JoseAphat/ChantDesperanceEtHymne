@@ -1,10 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect } from "@react-navigation/native";
 import { router, useNavigation } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
+  Clipboard,
   Dimensions,
+  Image,
   KeyboardAvoidingView,
   Keyboard,
   Platform,
@@ -16,6 +19,8 @@ import {
   View
 } from "react-native";
 import { moderateScale, scale, ScaledSheet, verticalScale } from "react-native-size-matters";
+import { useAuth } from "@/hooks/useAuth";
+import { deleteUserDoc, getUserCollection, setUserDoc } from "@/services/firestoreSync";
 
 // Import de react-native-pell-rich-editor
 let RichEditor: any;
@@ -32,6 +37,7 @@ try {
 }
 
 const NOTES_STORAGE_KEY = "@user_notes";
+const CLOUD_COLLECTION = "notes"; // Collection Firestore pour les notes
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 interface Note {
@@ -52,13 +58,21 @@ const Notes: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
   const navigation = useNavigation();
   const richText = useRef<any>(null);
+
+  const showConfirmation = (message: string) => {
+    setConfirmationMessage(message);
+    setTimeout(() => setConfirmationMessage(null), 2000);
+  };
+
+  // 🔹 Récupérer l'utilisateur connecté (même pattern que Culte.jsx)
+  const { user } = useAuth();
 
   useEffect(() => {
     loadNotes();
 
-    // Écouteurs du clavier
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
       () => setIsKeyboardVisible(true)
@@ -72,32 +86,81 @@ const Notes: React.FC = () => {
       keyboardDidShowListener.remove();
       keyboardDidHideListener.remove();
     };
-  }, []);
+  }, [user]); // 🔹 Recharger quand l'utilisateur change
+
+  // 🔹 Recharger quand l'écran reprend le focus (même pattern que Culte.jsx)
+  useFocusEffect(
+    useCallback(() => {
+      loadNotes();
+    }, [user])
+  );
 
   useEffect(() => {
     navigation.setOptions({ headerShown: false, headerTitle: '' });
   }, [navigation]);
 
   const loadNotes = async () => {
-  try {
-    const raw = await AsyncStorage.getItem(NOTES_STORAGE_KEY);
-    const data: Note[] = raw ? JSON.parse(raw) : [];
-    setNotes(data);
-  } catch (error) {
-    console.log("Error loading notes:", error);
-    Alert.alert("Erreur", "Impossible de charger les notes");
-  }
-};
+    // 1) Affichage immédiat depuis le cache local (même pattern que Culte.jsx)
+    try {
+      const raw = await AsyncStorage.getItem(NOTES_STORAGE_KEY);
+      const localData: Note[] = raw ? JSON.parse(raw) : [];
+      setNotes(localData);
+    } catch (error) {
+      console.error("Erreur chargement notes (local):", error);
+    }
 
+    // 2) Rafraîchissement cloud en arrière-plan, sans bloquer l'affichage
+    if (user) {
+      getUserCollection<Note>(user.uid, CLOUD_COLLECTION)
+        .then(async (cloudNotes) => {
+          // Trier : épinglées d'abord, puis par date décroissante
+          const sorted = cloudNotes.sort((a, b) => {
+            if (a.pinned && !b.pinned) return -1;
+            if (!a.pinned && b.pinned) return 1;
+            return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          });
+          setNotes(sorted);
+          await AsyncStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(sorted));
+        })
+        .catch((e) =>
+          console.error("Erreur rafraîchissement notes (arrière-plan):", e)
+        );
+    }
+  };
+
+  // 🔹 Sauvegarde locale + sync cloud (même pattern que Culte.jsx)
   const saveNotes = async (notesList: Note[]) => {
-  try {
+    const previous = notes;
     setNotes(notesList);
-    await AsyncStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notesList));
-  } catch (error) {
-    console.log("Error saving notes:", error);
-    Alert.alert("Erreur", "Impossible de sauvegarder les notes");
-  }
-};
+
+    // Sauvegarde locale immédiate
+    try {
+      await AsyncStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notesList));
+    } catch (error) {
+      console.error("Erreur sauvegarde locale notes:", error);
+    }
+
+    // Sync cloud en arrière-plan si connecté
+    if (user) {
+      const removedIds = previous
+        .map((n) => n.id)
+        .filter((id) => !notesList.some((n) => n.id === id));
+
+      Promise.all([
+        // Supprimer les notes effacées du cloud
+        ...removedIds.map((id) =>
+          deleteUserDoc(user.uid, CLOUD_COLLECTION, id)
+        ),
+        // Upsert toutes les notes restantes
+        ...notesList.map((n) =>
+          setUserDoc(user.uid, CLOUD_COLLECTION, n.id, n)
+        ),
+      ]).catch((e) =>
+        console.error("Erreur sync notes (arrière-plan):", e)
+      );
+    }
+  };
+
   const createNewNote = () => {
     setCurrentNote(null);
     setTitle("");
@@ -118,15 +181,14 @@ const Notes: React.FC = () => {
 
     try {
       let finalContent = content;
-      
-      // Récupérer le contenu HTML de l'éditeur
+
       if (richText.current && richText.current.getContentHtml) {
         const html = await richText.current.getContentHtml();
         if (html && html.trim() && html !== "<div><br></div>") {
           finalContent = html;
         }
       }
-      
+
       if (!finalContent.trim() || finalContent === "<div><br></div>") {
         Alert.alert("Contenu requis", "Veuillez saisir le contenu de votre note.");
         return;
@@ -138,15 +200,10 @@ const Notes: React.FC = () => {
       if (currentNote) {
         updatedNotes = notes.map(note =>
           note.id === currentNote.id
-            ? { 
-                ...note, 
-                title: title.trim(), 
-                content: finalContent, 
-                updatedAt: now 
-              }
+            ? { ...note, title: title.trim(), content: finalContent, updatedAt: now }
             : note
         );
-        Alert.alert("Succès", "Note modifiée avec succès");
+        showConfirmation("Note modifiée avec succès");
       } else {
         const newNote: Note = {
           id: Date.now().toString(),
@@ -157,7 +214,7 @@ const Notes: React.FC = () => {
           pinned: false,
         };
         updatedNotes = [newNote, ...notes];
-        Alert.alert("Succès", "Note créée avec succès");
+        showConfirmation("Note créée avec succès");
       }
 
       await saveNotes(updatedNotes);
@@ -168,24 +225,22 @@ const Notes: React.FC = () => {
       setContent("");
       setHtmlContent("");
     } catch (error) {
-      console.log("Error saving note:", error);
+      console.error("Erreur sauvegarde note:", error);
       Alert.alert("Erreur", "Impossible de sauvegarder la note");
     }
   };
 
   const togglePinNote = async (noteId: string) => {
     const updatedNotes = notes.map(note =>
-      note.id === noteId
-        ? { ...note, pinned: !note.pinned }
-        : note
+      note.id === noteId ? { ...note, pinned: !note.pinned } : note
     );
-    
+
     const sortedNotes = updatedNotes.sort((a, b) => {
       if (a.pinned && !b.pinned) return -1;
       if (!a.pinned && b.pinned) return 1;
       return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
     });
-    
+
     await saveNotes(sortedNotes);
   };
 
@@ -195,7 +250,6 @@ const Notes: React.FC = () => {
     setContent(note.content);
     setHtmlContent(note.content);
     if (richText.current && richText.current.setContentHTML) {
-      // Délai pour s'assurer que l'éditeur est monté
       setTimeout(() => {
         richText.current.setContentHTML(note.content);
       }, 100);
@@ -223,25 +277,43 @@ const Notes: React.FC = () => {
               setContent("");
               setHtmlContent("");
             }
+            showConfirmation("Note supprimée");
           },
         },
       ]
     );
   };
 
-  const copyToClipboard = (text: string) => {
-    const plainText = text.replace(/<[^>]*>/g, '');
-    Alert.alert("Copié", "Le contenu a été copié dans le presse-papiers");
+  // Convertit le HTML en texte lisible avec sauts de ligne corrects
+  const htmlToPlainText = (html: string): string => {
+    return html
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/p>/gi, '\n')
+      .replace(/<\/div>/gi, '\n')
+      .replace(/<\/h[1-6]>/gi, '\n')
+      .replace(/<\/li>/gi, '\n')
+      .replace(/<li[^>]*>/gi, '• ')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  };
+
+  const copyToClipboard = (html: string) => {
+    const plainText = htmlToPlainText(html);
+    Clipboard.setString(plainText);
   };
 
   const shareNote = async (note: Note) => {
     try {
-      const plainText = note.content.replace(/<[^>]*>/g, '');
+      const plainText = htmlToPlainText(note.content);
       const shareText = `📝 ${note.title}\n\n${plainText}\n\nCréé le: ${new Date(note.createdAt).toLocaleString('fr-FR')}`;
-      await Share.share({
-        message: shareText,
-        title: note.title,
-      });
+      await Share.share({ message: shareText, title: note.title });
     } catch (error) {
       Alert.alert("Erreur", "Impossible de partager cette note.");
     }
@@ -288,117 +360,123 @@ const Notes: React.FC = () => {
   };
 
   const getPlainTextPreview = (html: string) => {
-    return html.replace(/<[^>]*>/g, '').substring(0, 150);
+    return htmlToPlainText(html).substring(0, 150);
   };
 
   const pinnedNotes = notes.filter(note => note.pinned);
   const unpinnedNotes = notes.filter(note => !note.pinned);
 
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       style={{ flex: 1 }}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.container}>
-        {/* Header - masqué quand le clavier est visible */}
-        {!isKeyboardVisible && (
-          <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+        {/* Header — toujours visible, contient les actions d'édition quand clavier ouvert */}
+        <View style={styles.header}>
+          <TouchableOpacity
+            onPress={isEditing ? cancelEdit : () => router.back()}
+            style={styles.backButton}
+          >
+            <Ionicons
+              name={isEditing ? "close" : "arrow-back"}
+              size={24}
+              color="#FFFFFF"
+            />
+          </TouchableOpacity>
+
+          <Text style={styles.headerTitle} numberOfLines={1}>
+            {isEditing ? (currentNote ? "Modifier la note" : "Nouvelle note") : "Mes Notes"}
+          </Text>
+
+          {isEditing ? (
+            // Bouton Enregistrer/Modifier dans le header
+            <TouchableOpacity onPress={saveNote} style={styles.saveHeaderButton}>
+              <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+              <Text style={styles.saveHeaderText}>
+                {currentNote ? "Modifier" : "Enregistrer"}
+              </Text>
             </TouchableOpacity>
-            <Text style={styles.headerTitle}>
-              {isEditing ? (currentNote ? "Modifier la note" : "Nouvelle note") : "Mes Notes"}
-            </Text>
-            {!isEditing && (
-              <TouchableOpacity onPress={createNewNote} style={styles.newNoteButton}>
-                <Ionicons name="add" size={24} color="#FFFFFF" />
-              </TouchableOpacity>
-            )}
-          </View>
-        )}
+          ) : (
+            <TouchableOpacity onPress={createNewNote} style={styles.newNoteButton}>
+              <Ionicons name="add" size={24} color="#FFFFFF" />
+            </TouchableOpacity>
+          )}
+        </View>
 
         {isEditing ? (
           <View style={styles.editorWrapper}>
-            <View style={styles.editorHeader}>
-              <Text style={styles.editorTitle}>
-                {currentNote ? "Modifier votre note" : "Nouvelle note"}
-              </Text>
-              <View style={styles.charCountBadge}>
-                <Text style={styles.charCountText}>{title.length}/100</Text>
-              </View>
-            </View>
-
-            <View style={styles.inputContainer}>
-              <TextInput
-                style={styles.titleInput}
-                placeholder="Titre"
-                placeholderTextColor="#94A3B8"
-                value={title}
-                onChangeText={setTitle}
-                maxLength={100}
+            {/* Barre d'outils de formatage — fixe au-dessus de l'éditeur */}
+            {RichEditor && RichToolbar && (
+              <RichToolbar
+                editor={richText}
+                selectedIconTint="#0A1E42"
+                iconTint="#64748B"
+                iconSize={16}
+                actions={[
+                  actions.setBold,
+                  actions.setItalic,
+                  actions.setUnderline,
+                  actions.setStrikethrough,
+                  actions.heading2,
+                  actions.heading3,
+                  actions.insertBulletsList,
+                  actions.insertOrderedList,
+                  actions.foreColor,
+                  actions.hiliteColor,
+                  actions.undo,
+                  actions.redo,
+                ]}
+                style={styles.richToolbar}
               />
-              
+            )}
+
+            {/* Champ titre */}
+            <View style={styles.inputContainer}>
+              <View style={styles.titleRow}>
+                <TextInput
+                  style={styles.titleInput}
+                  placeholder="Titre"
+                  placeholderTextColor="#94A3B8"
+                  value={title}
+                  onChangeText={setTitle}
+                  maxLength={100}
+                  autoCapitalize="words"
+                />
+                <Text style={styles.charCount}>{title.length}/100</Text>
+              </View>
               <View style={styles.separator} />
             </View>
 
-            {/* Éditeur de texte riche */}
+            {/* Zone d'écriture — prend tout l'espace restant */}
             {RichEditor ? (
-              <>
-                <ScrollView style={styles.richEditorContainer} showsVerticalScrollIndicator={false}>
-                  <RichEditor
-                    ref={richText}
-                    onChange={(text: string) => {
-                      // Extraire le texte brut du HTML pour la prévisualisation
-                      const plainText = text.replace(/<[^>]*>/g, '');
-                      setContent(plainText);
-                      setHtmlContent(text);
-                    }}
-                    placeholder="Commencez à écrire..."
-                    initialContentHTML={htmlContent}
-                    editorStyle={{
-                      backgroundColor: '#FFFFFF',
-                      color: '#334155',
-                      placeholderColor: '#94A3B8',
-                      contentCSSText: `
-                        font-size: 16px; 
-                        line-height: 24px; 
-                        padding: 0 24px;
-                        min-height: 300px;
-                        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                      `
-                    }}
-                    style={styles.richEditor}
-                    useContainer={true}
-                  />
-                </ScrollView>
-                
-                {/* Barre d'outils en BAS */}
-                {RichToolbar && (
-                  <RichToolbar
-                    editor={richText}
-                    selectedIconTint="#0A1E42"
-                    iconTint="#64748B"
-                    iconSize={16}
-                    actions={[
-                      actions.setBold,
-                      actions.setItalic,
-                      actions.setUnderline,
-                      actions.setStrikethrough,
-                      actions.heading2,
-                      actions.heading3,
-                      actions.insertBulletsList,
-                      actions.insertOrderedList,
-                      actions.foreColor,
-                      actions.hiliteColor,
-                      actions.undo,
-                      actions.redo,
-                    ]}
-                    style={styles.richToolbar}
-                  />
-                )}
-              </>
+              <ScrollView style={styles.richEditorContainer} showsVerticalScrollIndicator={false}>
+                <RichEditor
+                  ref={richText}
+                  onChange={(text: string) => {
+                    const plainText = text.replace(/<[^>]*>/g, '');
+                    setContent(plainText);
+                    setHtmlContent(text);
+                  }}
+                  placeholder="Commencez à écrire..."
+                  initialContentHTML={htmlContent}
+                  editorStyle={{
+                    backgroundColor: '#faf6f6',
+                    color: '#334155',
+                    placeholderColor: '#94A3B8',
+                    contentCSSText: `
+                      font-size: 17px;
+                      line-height: 26px;
+                      padding: 0px 15px;
+                      min-height: 400px;
+                      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                    `
+                  }}
+                  style={styles.richEditor}
+                  useContainer={true}
+                />
+              </ScrollView>
             ) : (
-              // Fallback si l'éditeur n'est pas disponible
               <ScrollView style={styles.richEditorContainer} showsVerticalScrollIndicator={false}>
                 <TextInput
                   style={styles.contentInput}
@@ -411,26 +489,6 @@ const Notes: React.FC = () => {
                 />
               </ScrollView>
             )}
-            
-            <View style={styles.editorFooter}>
-              <TouchableOpacity 
-                style={[styles.footerButton, styles.cancelButton]} 
-                onPress={cancelEdit}
-              >
-                <Ionicons name="close-circle-outline" size={20} color="#64748B" />
-                <Text style={styles.cancelButtonText}>Annuler</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.footerButton, styles.saveButton]} 
-                onPress={saveNote}
-              >
-                <Ionicons name="checkmark-circle" size={20} color="#FFFFFF" />
-                <Text style={styles.saveButtonText}>
-                  {currentNote ? "Modifier" : "Enregistrer"}
-                </Text>
-              </TouchableOpacity>
-            </View>
           </View>
         ) : (
           <View style={styles.notesContainer}>
@@ -498,11 +556,21 @@ const Notes: React.FC = () => {
           </View>
         )}
       </View>
+        {/* Toast de confirmation — même pattern que les favoris */}
+        {confirmationMessage && (
+          <View style={styles.toastContainer}>
+            <Image
+              source={require("../assets/images/ic_launcher_foreground.png")}
+              style={styles.toastLogo}
+            />
+            <Text style={styles.toastText}>{confirmationMessage}</Text>
+          </View>
+        )}
     </KeyboardAvoidingView>
   );
 };
 
-// Composant de carte de note
+// Composant de carte de note (inchangé)
 const NoteCard: React.FC<{
   note: Note;
   onEdit: (note: Note) => void;
@@ -530,44 +598,30 @@ const NoteCard: React.FC<{
           </Text>
         </View>
       </View>
-      
+
       <View style={styles.iconsColumn}>
-        <TouchableOpacity 
-          style={styles.iconButton}
-          onPress={() => onTogglePin(note.id)}
-        >
-          <Ionicons 
-            name={note.pinned ? "pin" : "pin-outline"} 
-            size={20} 
-            color={note.pinned ? "#fff" : "#64748B"} 
-          />
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.iconButton}
-          onPress={() => onEdit(note)}
-        >
+      
+        <TouchableOpacity style={styles.iconButton} onPress={() => onEdit(note)}>
           <Ionicons name="open-outline" size={20} color="#fff" />
         </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.iconButton}
-          onPress={() => onCopy(note.content)}
-        >
+
+        <TouchableOpacity style={styles.iconButton} onPress={() => onTogglePin(note.id)}>
+          <Ionicons
+            name={note.pinned ? "pin" : "pin-outline"}
+            size={20}
+            color={note.pinned ? "#fff" : "#64748B"}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.iconButton} onPress={() => onCopy(note.content)}>
           <Ionicons name="copy-outline" size={20} color="#fff" />
         </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.iconButton}
-          onPress={() => onShare(note)}
-        >
+
+        <TouchableOpacity style={styles.iconButton} onPress={() => onShare(note)}>
           <Ionicons name="share-social-outline" size={20} color="#fff" />
         </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.iconButton}
-          onPress={() => onDelete(note.id)}
-        >
+
+        <TouchableOpacity style={styles.iconButton} onPress={() => onDelete(note.id)}>
           <Ionicons name="trash-outline" size={20} color="#EF4444" />
         </TouchableOpacity>
       </View>
@@ -583,17 +637,20 @@ const styles = ScaledSheet.create({
   header: {
     backgroundColor: "#0A1E42",
     paddingTop: verticalScale(Platform.OS === 'ios' ? 60 : 40),
-    paddingBottom: verticalScale(20),
-    paddingHorizontal: scale(16),
+    paddingBottom: verticalScale(14),
+    paddingHorizontal: scale(12),
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: scale(8),
   },
   backButton: {
     padding: scale(8),
+    borderRadius: scale(8),
+    backgroundColor: "rgba(255,255,255,0.1)",
   },
   headerTitle: {
-    fontSize: moderateScale(18),
+    fontSize: moderateScale(16),
     fontWeight: "700",
     color: "#FFFFFF",
     flex: 1,
@@ -601,59 +658,64 @@ const styles = ScaledSheet.create({
   },
   newNoteButton: {
     padding: scale(8),
+    borderRadius: scale(8),
+    backgroundColor: "rgba(255,255,255,0.1)",
+  },
+  // Bouton Enregistrer/Modifier dans le header
+  saveHeaderButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: scale(4),
+    backgroundColor: "rgba(255,255,255,0.18)",
+    paddingHorizontal: scale(12),
+    paddingVertical: verticalScale(8),
+    borderRadius: scale(10),
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.3)",
+  },
+  saveHeaderText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+    fontSize: moderateScale(13),
   },
   editorWrapper: {
     flex: 1,
     backgroundColor: "#FFFFFF",
   },
-  editorHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: scale(24),
-    paddingTop: verticalScale(16),
-    paddingBottom: verticalScale(12),
-    backgroundColor: "#FFFFFF",
-    borderBottomWidth: scale(1),
-    borderBottomColor: "#F1F5F9",
-  },
-  editorTitle: {
-    fontSize: moderateScale(16),
-    fontWeight: "600",
-    color: "#0A1E42",
-  },
-  charCountBadge: {
+  // Toolbar fixe juste sous le header
+  richToolbar: {
     backgroundColor: "#F1F5F9",
-    paddingHorizontal: scale(12),
-    paddingVertical: verticalScale(6),
-    borderRadius: scale(12),
-  },
-  charCountText: {
-    fontSize: moderateScale(12),
-    fontWeight: "500",
-    color: "#64748B",
+    paddingHorizontal: scale(4),
+    paddingVertical: verticalScale(4),
+    borderBottomWidth: scale(1),
+    borderBottomColor: "#E2E8F0",
+    minHeight: verticalScale(44),
   },
   inputContainer: {
-    paddingHorizontal: scale(24),
-    paddingTop: verticalScale(12),
+    paddingHorizontal: scale(20),
+    backgroundColor: "#FFFFFF",
+    paddingTop: verticalScale(10),
+    paddingBottom: verticalScale(2),
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: verticalScale(10),
   },
   titleInput: {
+    flex: 1,
     fontSize: moderateScale(18),
     fontWeight: "700",
     color: "#0A1E42",
-    marginBottom: verticalScale(12),
+  },
+  charCount: {
+    fontSize: moderateScale(11),
+    color: "#94A3B8",
+    marginLeft: scale(8),
   },
   separator: {
     height: scale(1),
     backgroundColor: "#E2E8F0",
-  },
-  richToolbar: {
-    backgroundColor: "#F8FAFC",
-    paddingHorizontal: scale(4),
-    paddingVertical: verticalScale(6),
-    borderTopWidth: scale(1),
-    borderTopColor: "#E2E8F0",
-    minHeight: verticalScale(90),
   },
   richEditorContainer: {
     flex: 1,
@@ -669,46 +731,8 @@ const styles = ScaledSheet.create({
     color: "#334155",
     lineHeight: moderateScale(24),
     minHeight: verticalScale(300),
-    padding: scale(24),
+    padding: scale(20),
     textAlignVertical: "top",
-  },
-  editorFooter: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: scale(24),
-    paddingVertical: verticalScale(16),
-    backgroundColor: "#FFFFFF",
-    borderTopWidth: scale(1),
-    borderTopColor: "#F1F5F9",
-    gap: scale(12),
-  },
-  footerButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: scale(20),
-    paddingVertical: verticalScale(14),
-    borderRadius: scale(12),
-    gap: scale(8),
-    flex: 1,
-  },
-  cancelButton: {
-    backgroundColor: "#F8FAFC",
-    borderWidth: scale(1),
-    borderColor: "#E2E8F0",
-  },
-  saveButton: {
-    backgroundColor: "#0A1E42",
-  },
-  cancelButtonText: {
-    color: "#64748B",
-    fontWeight: "600",
-    fontSize: moderateScale(16),
-  },
-  saveButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "600",
-    fontSize: moderateScale(16),
   },
   notesContainer: {
     flex: 1,
@@ -827,6 +851,33 @@ const styles = ScaledSheet.create({
     minWidth: scale(20),
     alignItems: "center",
     justifyContent: "center",
+  },
+  toastContainer: {
+    position: "absolute",
+    top: verticalScale(400),
+    alignSelf: "center",
+    backgroundColor: "#0A1E42",
+    paddingHorizontal: scale(16),
+    paddingVertical: verticalScale(10),
+    borderRadius: scale(25),
+    flexDirection: "row",
+    alignItems: "center",
+    zIndex: 1000,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: verticalScale(4) },
+    shadowOpacity: 0.25,
+    shadowRadius: scale(8),
+    elevation: 8,
+  },
+  toastLogo: {
+    width: scale(28),
+    height: scale(28),
+    marginRight: scale(10),
+  },
+  toastText: {
+    color: "#FFFFFF",
+    fontSize: moderateScale(14),
+    fontWeight: "600",
   },
 });
 

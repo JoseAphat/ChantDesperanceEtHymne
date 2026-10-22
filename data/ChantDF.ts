@@ -14,6 +14,7 @@ const rawChants = [
     Gloire à Christ le Rédempteur !
     Gloire à l’Esprit Consolateur !
     Louange et gloire au Dieu Sauveur !`,
+    writer:"Thomas Ken"
   },
   {
     id: "2",
@@ -51,6 +52,7 @@ const rawChants = [
     Son immense charité
     Dure à perpétuité.
       (bis, 2 lignes)`,
+    writer:"Ignaz Franz"
   },
   {
     id: "3",
@@ -2683,6 +2685,7 @@ Suivons donc l’étroite voie
 En comptant sur son secours.
 Bientôt nous aurons la joie
 De vivre avec lui toujours!`,
+writter:"Joseph Medlicott Scriven"
   },
   {
     id: "81",
@@ -5658,7 +5661,8 @@ Oui, que les désert fleurissent
 Sous tes bienfaisantes aux;
 Que les lieux secs reverdissent
 Et portant des fruits nouveaux.
-[Refrain]`,
+`,
+writer:"Daniel Whittle"
   },
   {
     id: "162",
@@ -6433,6 +6437,7 @@ Auprès de Toi, j'aurai ma place,
 Après les travaux,
 Les combats, la douleur,
 A jamais je pourrai voir ta face!`,
+writer:"Horatio Spafford"
   },
   {
     id: "182",
@@ -6949,6 +6954,7 @@ La paix dans la souffrance,
 Et la vie à jamais.
 
 `,
+writter:"Charlotte Elliott"
   },
   {
     id: "196",
@@ -7585,6 +7591,7 @@ Bientôt, jetant nos armes
 Aux pieds du Roi des rois,
 Les chants après les larmes,
 Le trône après la croix!`,
+writer:"George Duffield Jr.",
   },
   {
     id: "213",
@@ -10745,6 +10752,7 @@ Dans la détresse, - Sois mon berger,
 Ma forteresse – Dans le danger.
 Et qu'à toute heure, - Que chaque jour
 Mon coeur demeure – En ton amour.`,
+writer:"Auguste Toplady"
   },
   {
     id: "300",
@@ -11883,7 +11891,7 @@ Marchez au sentier des vertus. (bis)`,
   },
   {
     id: "333",
-    title: "333- Je suis libreAh! Rentrons au bercail",
+    title: "333- Je suis libre",
     lyrics: `1.
 Ah! Rentrons au bercail
 Dans le sein du Seingneur,

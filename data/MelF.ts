@@ -2051,7 +2051,7 @@ Puisqu'à la barre est mon Sauveur.
 A Dieu soit la Gloire,
 Par Son grand amour
 Dans mon âme noire
-C'est levé le jour
+S'est levé le jour
 Jésus à ma place,
 Mourut sur la croix,
 Il m'offre Sa grâce
