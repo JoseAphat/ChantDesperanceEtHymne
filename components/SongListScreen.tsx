@@ -56,6 +56,19 @@ interface Props {
   normalizeMode?: NormalizeMode;
 }
 
+// Nombre de caractères retirés au début du titre dans la liste
+const TITLE_PREFIX_LENGTH = 4;
+
+// Compare la catégorie sans accents, majuscules ni "_" : "Ailes_de_la_foi",
+// "Ailes de la foi" et "Aile de la Foi" sont tous reconnus.
+const isAilesDeLaFoi = (category: string): boolean =>
+  (category || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .includes("aile");
+
 const SongListScreen: React.FC<Props> = ({
   data,
   headerTitle,
@@ -94,6 +107,19 @@ const SongListScreen: React.FC<Props> = ({
 
   const MULTISPACE_RE =
     /\s{2,}/g;
+
+  // =========================================================
+  // AFFICHAGE DU TITRE
+  // (4 premiers caractères retirés, sauf pour "Ailes de la foi")
+  // =========================================================
+
+  const stripTitlePrefix = !isAilesDeLaFoi(category);
+
+  const displayTitle = (title: string): string => {
+    if (!stripTitlePrefix) return title;
+    const shortened = (title || "").slice(TITLE_PREFIX_LENGTH).trim();
+    return shortened || title; // si le titre est trop court, on garde l'original
+  };
 
   // =========================================================
   // HEADER
@@ -218,6 +244,7 @@ const SongListScreen: React.FC<Props> = ({
 
   // =========================================================
   // FILTRAGE
+  // (la recherche s'applique toujours au titre complet)
   // =========================================================
 
   const filteredData = useMemo(() => {
@@ -301,6 +328,7 @@ const SongListScreen: React.FC<Props> = ({
 
     // -------------------------------------------------------
     // Ouvrir les détails du chant
+    // (le titre original, complet, est transmis)
     // -------------------------------------------------------
 
     router.push({
@@ -385,47 +413,47 @@ const SongListScreen: React.FC<Props> = ({
       {/* ---------- Barre de recherche ---------- */}
 
       <View style={styles.searchWrapper}>
-  <Ionicons
-    name="search"
-    size={20}
-    color="#666"
-    style={styles.searchIcon}
-  />
+        <Ionicons
+          name="search"
+          size={20}
+          color="#666"
+          style={styles.searchIcon}
+        />
 
-  <TextInput
-    placeholder="Numéro ou paroles"
-    placeholderTextColor="#8a8f99"
-    keyboardType={isNumericInput ? "numeric" : "default"}
-    value={searchInput}
-    onChangeText={setSearchInput}
-    style={styles.searchInput}
-    autoCapitalize="sentences"
-    returnKeyType="search"
-    onSubmitEditing={() =>
-      filteredData.length && scrollToTop()
-    }
-  />
+        <TextInput
+          placeholder="Numéro ou paroles"
+          placeholderTextColor="#8a8f99"
+          keyboardType={isNumericInput ? "numeric" : "default"}
+          value={searchInput}
+          onChangeText={setSearchInput}
+          style={styles.searchInput}
+          autoCapitalize="sentences"
+          returnKeyType="search"
+          onSubmitEditing={() =>
+            filteredData.length && scrollToTop()
+          }
+        />
 
-  {searchInput.length > 0 && (
-    <TouchableOpacity
-      onPress={() => setSearchInput("")}
-      style={styles.clearButton}
-      hitSlop={{
-        top: 10,
-        bottom: 10,
-        left: 10,
-        right: 10,
-      }}
-      accessibilityLabel="Effacer la recherche"
-    >
-      <Ionicons
-        name="close-circle"
-        size={20}
-        color="#8a8f99"
-      />
-    </TouchableOpacity>
-  )}
-</View>
+        {searchInput.length > 0 && (
+          <TouchableOpacity
+            onPress={() => setSearchInput("")}
+            style={styles.clearButton}
+            hitSlop={{
+              top: 10,
+              bottom: 10,
+              left: 10,
+              right: 10,
+            }}
+            accessibilityLabel="Effacer la recherche"
+          >
+            <Ionicons
+              name="close-circle"
+              size={20}
+              color="#8a8f99"
+            />
+          </TouchableOpacity>
+        )}
+      </View>
 
       {/* ---------- Liste des chants ---------- */}
 
@@ -472,7 +500,7 @@ const SongListScreen: React.FC<Props> = ({
                       style={styles.title}
                       numberOfLines={1}
                     >
-                      {item.title}
+                      {displayTitle(item.title)}
                     </Text>
 
                     {/* Icône histoire */}
@@ -792,11 +820,12 @@ const styles = StyleSheet.create({
     fontSize: scale(14),
     fontStyle: "italic",
   },
+
   clearButton: {
-  position: "absolute",
-  right: 14,
-  zIndex: 1,
-  alignItems: "center",
-  justifyContent: "center",
-},
+    position: "absolute",
+    right: 14,
+    zIndex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

@@ -1,41 +1,31 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useRouter } from "expo-router";
-import React, { useLayoutEffect, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  ActivityIndicator,
+  Alert,
   Dimensions,
   FlatList,
   Image,
+  Keyboard,
   Platform,
-  StatusBar,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
-  ScrollView
 } from "react-native";
-import { moderateScale, scale, verticalScale } from "react-native-size-matters";
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import chantsC from "@/data/ChantDC";
-import englishSongs from "@/data/ChantDE";
-import chantsF from "@/data/ChantDF";
-import frenchSongs from "@/data/ChoeurFr";
-import echo from "@/data/Echo";
-import GloA from "@/data/Gloire";
-import HaitiC from "@/data/Hait";
-import CreoleSongs from "@/data/KeKreyol";
-import VoixC from "@/data/LaVoixCreole";
-import VoixF from "@/data/LaVoixFrancais";
-import MelodieC from "@/data/MelC";
-import MelodieF from "@/data/MelF";
-import OmbreF from "@/data/OmbreReveil";
-import ReveNC from "@/data/ReveillonsCreole";
-import ReveNF from "@/data/ReveillonsFrancais";
-import RevNC from "@/data/ReveillonsNous";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { moderateScale, scale, verticalScale } from "react-native-size-matters";
 
-const SEARCH_HISTORY_KEY = '@search_history';
+import { setSearchResults } from "@/utils/searchResultsStore";
+import { searchSongs, warmupSearchCache } from "@/utils/searchSongs";
+
+const SEARCH_HISTORY_KEY = "@search_history";
 const MAX_HISTORY_ITEMS = 10;
+const NAVIGATION_LOCK_MS = 800;
 
 const options = [
   {
@@ -105,8 +95,6 @@ const options = [
   },
 ];
 
-const { width } = Dimensions.get("window");
-const itemWidth = (width - 50) / 2;
 type OptionTitle = (typeof options)[number]["title"];
 
 const optionRoutes: Record<OptionTitle, string> = {
@@ -125,7 +113,24 @@ const optionRoutes: Record<OptionTitle, string> = {
   "Écho des Élus": "EchoDesElus",
 };
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+// ---------------------------------------------------------------------------
+// Catégories autorisées pour la recherche de CETTE page :
+// uniquement les 13 recueils affichés dans la liste "options".
+// La comparaison ignore accents, majuscules, apostrophes et tirets, donc
+// "Chant d'Esperance Francais" == "Chant d'Espérance Français".
+// ---------------------------------------------------------------------------
+const normalizeCategory = (s: string): string =>
+  (s || "")
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+const ALLOWED_CATEGORIES = new Set(options.map((o) => normalizeCategory(o.title)));
+
+const { width: screenWidth } = Dimensions.get("window");
 const isSmallScreen = screenWidth < 400;
 const isMediumScreen = screenWidth >= 400 && screenWidth < 768;
 const isLargeScreen = screenWidth >= 768;
@@ -148,71 +153,108 @@ const responsiveModerateScale = (size: number) => {
   return moderateScale(size * 1.1);
 };
 
+// ---------------------------------------------------------------------------
+// Historique : lecture validée
+// ---------------------------------------------------------------------------
+const readHistory = async (): Promise<string[]> => {
+  try {
+    const raw = await AsyncStorage.getItem(SEARCH_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((x): x is string => typeof x === "string")
+      .slice(0, MAX_HISTORY_ITEMS);
+  } catch (error) {
+    console.error("Erreur lors de la lecture de l'historique:", error);
+    return [];
+  }
+};
+
 const ChantDesperance: React.FC = () => {
   const navigation = useNavigation();
   const router = useRouter();
   const [inputValue, setInputValue] = useState<string>("");
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
   const insets = useSafeAreaInsets();
-  
-  const DASHES_RE = /[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE58\uFE63\uFF0D]/g;
-  const DIACRITICS_RE = /[\u0300-\u036f]/g;
+
+  const isSearchingRef = useRef(false);
+  const isNavigating = useRef(false);
+  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useLayoutEffect(() => {
-  navigation.setOptions({
-  headerTitle: "Chant d'Espérance",
-  headerTitleStyle: {
-    color: "#0A1E42",
-    fontSize: moderateScale(16),
-  },
-  headerStyle: {
-    height: verticalScale(110),
-    backgroundColor: "#dfdedcf7",
-  },
-  headerTitleAlign: "center",
-  headerLeft: () => (
-    <View
-      style={{
-        width: scale(40),
-        height: verticalScale(40),
-        marginLeft: scale(20),
-        justifyContent: "center",
-      }}
-    >
-      <TouchableOpacity onPress={() => navigation.goBack()}>
-        <Ionicons name="arrow-back" size={responsiveModerateScale(20)} color="#0A1E42" />
-      </TouchableOpacity>
-    </View>
-  ),
-}); 
-    loadSearchHistory();
+    navigation.setOptions({
+      headerTitle: "Chant d'Espérance",
+      headerTitleStyle: {
+        color: "#0A1E42",
+        fontSize: moderateScale(16),
+      },
+      headerStyle: {
+        height: verticalScale(110),
+        backgroundColor: "#dfdedcf7",
+      },
+      headerTitleAlign: "center",
+      headerLeft: () => (
+        <View
+          style={{
+            width: scale(40),
+            height: verticalScale(40),
+            marginLeft: scale(20),
+            justifyContent: "center",
+          }}
+        >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Ionicons
+              name="arrow-back"
+              size={responsiveModerateScale(20)}
+              color="#0A1E42"
+            />
+          </TouchableOpacity>
+        </View>
+      ),
+    });
   }, [navigation]);
 
-  const loadSearchHistory = async () => {
-    try {
-      const history = await AsyncStorage.getItem(SEARCH_HISTORY_KEY);
-      if (history) {
-        setSearchHistory(JSON.parse(history));
-      }
-    } catch (error) {
-      console.error('Erreur lors du chargement de l\'historique:', error);
-    }
-  };
+  useEffect(() => {
+    readHistory().then(setSearchHistory);
 
+    // Préchauffe le cache de recherche en arrière-plan : la 1ère recherche
+    // n'a plus à tout normaliser d'un coup.
+    warmupSearchCache();
+
+    return () => {
+      if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    };
+  }, []);
+
+  // Déverrouille la navigation quand on revient sur l'écran
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("focus", () => {
+      isNavigating.current = false;
+    });
+    return unsubscribe;
+  }, [navigation]);
+
+  // -------------------------------------------------------------------------
+  // Historique
+  // -------------------------------------------------------------------------
   const saveToHistory = async (searchTerm: string) => {
     try {
       const trimmedTerm = searchTerm.trim();
       if (!trimmedTerm) return;
 
-      let updatedHistory = [trimmedTerm];
-      const filteredHistory = searchHistory.filter(item => item !== trimmedTerm);
-      updatedHistory = [...updatedHistory, ...filteredHistory].slice(0, MAX_HISTORY_ITEMS);
+      const currentHistory = await readHistory();
+      const updatedHistory = [
+        trimmedTerm,
+        ...currentHistory.filter((item) => item !== trimmedTerm),
+      ].slice(0, MAX_HISTORY_ITEMS);
 
       await AsyncStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updatedHistory));
       setSearchHistory(updatedHistory);
     } catch (error) {
-      console.error('Erreur lors de la sauvegarde de l\'historique:', error);
+      console.error("Erreur lors de la sauvegarde de l'historique:", error);
     }
   };
 
@@ -221,581 +263,115 @@ const ChantDesperance: React.FC = () => {
       await AsyncStorage.removeItem(SEARCH_HISTORY_KEY);
       setSearchHistory([]);
     } catch (error) {
-      console.error('Erreur lors de la suppression de l\'historique:', error);
+      console.error("Erreur lors de la suppression de l'historique:", error);
     }
   };
 
   const removeHistoryItem = async (itemToRemove: string) => {
     try {
-      const updatedHistory = searchHistory.filter(item => item !== itemToRemove);
+      const currentHistory = await readHistory();
+      const updatedHistory = currentHistory.filter((item) => item !== itemToRemove);
       await AsyncStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updatedHistory));
       setSearchHistory(updatedHistory);
     } catch (error) {
-      console.error('Erreur lors de la suppression de l\'élément:', error);
+      console.error("Erreur lors de la suppression de l'élément:", error);
     }
   };
 
-  const normalizeText = (text: string): string =>
-    text
-      .toLowerCase()
-      .replace(/œ/g, "oe").replace(/æ/g, "ae")
-      .normalize("NFD").replace(DIACRITICS_RE, "")
-      .replace(DASHES_RE, " ")
-      .replace(/[^\p{L}\p{N}\s]/gu, "")
-      .replace(/\s+/g, " ")
-      .trim();
+  // -------------------------------------------------------------------------
+  // Navigation sécurisée (évite les doubles empilements d'écrans)
+  // -------------------------------------------------------------------------
+  const safePush = useCallback(
+    (to: Parameters<typeof router.push>[0]) => {
+      if (isNavigating.current) return;
+      isNavigating.current = true;
+      router.push(to);
 
-  const performSearch = (searchTerm: string) => {
-    const isNumber = !isNaN(Number(searchTerm));
-    let results: {
-      id: string | number;
-      type: string;
-      title: string;
-      lyrics: string;
-      category: string;
-    }[] = [];
-    
-    const normalizedInput = normalizeText(searchTerm);
+      if (navigationTimer.current) clearTimeout(navigationTimer.current);
+      navigationTimer.current = setTimeout(() => {
+        isNavigating.current = false;
+      }, NAVIGATION_LOCK_MS);
+    },
+    [router]
+  );
 
-    if (isNumber) {
-      // Recherche par numéro
-      const chantResults = chantsF.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...chantResults.map((song) => ({
-          id: song.id,
-          type: "Chant d'Esperance Francais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chant d'Esperance Francais",
-        }))
-      );
-      const chantCResults = chantsC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...chantCResults.map((song) => ({
-          id: song.id,
-          type: "ChantDesperanceCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chant d'Esperance Créole",
-        }))
+  // -------------------------------------------------------------------------
+  // Recherche (rapide : searchSongs + store en mémoire)
+  // -------------------------------------------------------------------------
+  const runSearch = async (rawTerm: string, opts: { saveHistory: boolean }) => {
+    const term = rawTerm.trim();
+    if (!term) return;
+    if (isSearchingRef.current || isNavigating.current) return;
+
+    isSearchingRef.current = true;
+    Keyboard.dismiss();
+    setShowHistory(false);
+    setIsSearching(true);
+
+    try {
+      // Laisse React afficher l'indicateur avant que la recherche ne
+      // monopolise le thread JS.
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+      // On ne garde que les chants des 13 catégories de cette page
+      const results = searchSongs(term).filter((r) =>
+        ALLOWED_CATEGORIES.has(normalizeCategory(r.category))
       );
 
-      const melodieFResults = MelodieF.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...melodieFResults.map((song) => ({
-          id: song.id,
-          type: "MelodieFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Mélodies Joyeuses Français",
-        }))
-      );
-
-      const melodieCResults = MelodieC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...melodieCResults.map((song) => ({
-          id: song.id,
-          type: "MelodieJoyeuseCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Mélodies Joyeuses Créole",
-        }))
-      );
-
-      const ReveCResults = RevNC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...ReveCResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousChretiens",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Chrétiens",
-        }))
-      );
-
-      const ReveNFResults = ReveNF.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...ReveNFResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Français",
-        }))
-      );
-
-      const ReveNCResults = ReveNC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...ReveNCResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Créole",
-        }))
-      );
-
-      const VoixFResults = VoixF.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...VoixFResults.map((song) => ({
-          id: song.id,
-          type: "LaVoixDuReveilFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "La Voix du Réveil Français",
-        }))
-      );
-
-      const VoixCResults = VoixC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...VoixCResults.map((song) => ({
-          id: song.id,
-          type: "LaVoixDuReveilCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "La Voix du Réveil Créole",
-        }))
-      );
-
-      const ombreResults = OmbreF.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...ombreResults.map((song) => ({
-          id: song.id,
-          type: "LombreDuReveil",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "L'ombre du Réveil",
-        }))
-      );
-
-      const HaiResults = HaitiC.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...HaiResults.map((song) => ({
-          id: song.id,
-          type: "HaitiChante",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Haïti Chante avec Radio Lumière",
-        }))
-      );
-
-      const GResults = GloA.filter((song) => song.id.toString() === searchTerm);
-      results.push(
-        ...GResults.map((song) => ({
-          id: song.id,
-          type: "GloieAGneau",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Gloire à l'Agneau",
-        }))
-      );
-
-      const EResults = echo.filter((song) => song.id.toString() === searchTerm);
-      results.push(
-        ...EResults.map((song) => ({
-          id: song.id,
-          type: "EchoDesElus",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Écho des Élus",
-        }))
-      );
-
-      const KResults = CreoleSongs.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...KResults.map((song) => ({
-          id: song.id,
-          type: "kreyol",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chœurs Créole",
-        }))
-      );
-
-      const AngResults = englishSongs.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...AngResults.map((song) => ({
-          id: song.id,
-          type: "English",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Choeurs Anglais",
-        }))
-      );
-
-      const FranResults = frenchSongs.filter(
-        (song) => song.id.toString() === searchTerm
-      );
-      results.push(
-        ...FranResults.map((song) => ({
-          id: song.id,
-          type: "Franc",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Choeurs Français",
-        }))
-      );
-    } else {
-      const chantLyricsResults = chantsF.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...chantLyricsResults.map((song) => ({
-          id: song.id,
-          type: "ChantDesperanceFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chant d'Esperance Francais",
-        }))
-      );
-
-      const chantCLyricsResults = chantsC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...chantCLyricsResults.map((song) => ({
-          id: song.id,
-          type: "ChantDesperanceCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chant d'Esperance Créole",
-        }))
-      );
-
-      const MelodieResults = MelodieF.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...MelodieResults.map((song) => ({
-          id: song.id,
-          type: "MelodieJoyeusesFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Mélodies Joyeuses Français",
-        }))
-      );
-
-      const MelodieCResults = MelodieC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...MelodieCResults.map((song) => ({
-          id: song.id,
-          type: "MelodieJoyeusesCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Mélodies Joyeuses Créole",
-        }))
-      );
-
-      const RevResults = RevNC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...RevResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousChretiens",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Chrétiens",
-        }))
-      );
-
-      const RevNFResults = ReveNF.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...RevNFResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousFrancais",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Français",
-        }))
-      );
-
-      const RevNCResults = ReveNC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...RevNCResults.map((song) => ({
-          id: song.id,
-          type: "ReveillonsNousCreole",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Réveillons-Nous Créole",
-        }))
-      );
-
-      const VoiFResults = VoixF.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...VoiFResults.map((song) => ({
-          id: song.id,
-          type: "VoixRevF",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "La Voix du Réveil Français",
-        }))
-      );
-
-      const VoiCResults = VoixC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...VoiCResults.map((song) => ({
-          id: song.id,
-          type: "VoixRevC",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "La Voix du Réveil Créole",
-        }))
-      );
-
-      const OmbreResults = OmbreF.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...OmbreResults.map((song) => ({
-          id: song.id,
-          type: "LombreDuReveil",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "L'ombre du Réveil",
-        }))
-      );
-
-      const HaiResults = HaitiC.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...HaiResults.map((song) => ({
-          id: song.id,
-          type: "HaitiChante",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Haïti Chante avec Radio Lumière",
-        }))
-      );
-
-      const GloResults = GloA.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...GloResults.map((song) => ({
-          id: song.id,
-          type: "GloireAGneau",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Gloire à l'Agneau",
-        }))
-      );
-
-      const EcResults = echo.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...EcResults.map((song) => ({
-          id: song.id,
-          type: "EchoE",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Écho des Élus",
-        }))
-      );
-
-      const KcResults = CreoleSongs.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...KcResults.map((song) => ({
-          id: song.id,
-          type: "Kreyol",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Chœurs Créole",
-        }))
-      );
-
-      const AngResults = englishSongs.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...AngResults.map((song) => ({
-          id: song.id,
-          type: "English",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Choeurs Anglais",
-        }))
-      );
-
-      const FranResults = frenchSongs.filter((song) => {
-        const songTitle = song.title ? normalizeText(song.title) : "";
-        const songLyrics = song.lyrics ? normalizeText(song.lyrics) : "";
-        return (
-          songTitle.includes(normalizedInput) ||
-          songLyrics.includes(normalizedInput)
-        );
-      });
-      results.push(
-        ...FranResults.map((song) => ({
-          id: song.id,
-          type: "Franc",
-          title: song.title,
-          lyrics: song.lyrics,
-          category: "Choeurs Français",
-        }))
-      );
-    }
-
-    return results;
-  };
-
-  const handleSearch = async () => {
-    if (!inputValue.trim()) return;
-
-    const results = performSearch(inputValue);
-
-    if (results.length > 0) {
-      await saveToHistory(inputValue);
-      setShowHistory(false);
-      router.push({
-        pathname: "./SearchResults",
-        params: { results: JSON.stringify(results) },
-      });
-    } else {
-      alert("Aucun résultat trouvé");
+      if (results.length > 0) {
+        if (opts.saveHistory) {
+          await saveToHistory(term);
+        }
+        // Store en mémoire : pas de JSON.stringify géant dans les params.
+        setSearchResults(results);
+        safePush({
+          pathname: "./SearchResults",
+          params: { fromStore: "true" },
+        });
+      } else {
+        Alert.alert("Recherche", "Aucun résultat trouvé");
+      }
+    } catch (error) {
+      console.error("Erreur lors de la recherche:", error);
+      Alert.alert("Erreur", "Impossible d'effectuer la recherche. Réessayez.");
+    } finally {
+      isSearchingRef.current = false;
+      setIsSearching(false);
     }
   };
+
+  const handleSearch = () => runSearch(inputValue, { saveHistory: true });
 
   const handleHistoryItemPress = (item: string) => {
     setInputValue(item);
-    setShowHistory(false);
-    const results = performSearch(item);
-    
-    if (results.length > 0) {
-      router.push({
-        pathname: "./SearchResults",
-        params: { results: JSON.stringify(results) },
-      });
-    }
-  };
-
-  const handleInputChange = (text: string) => {
-    setInputValue(text);
+    runSearch(item, { saveHistory: false });
   };
 
   const handleOptionPress = (optionId: string, optionTitle: string) => {
-    const routeName = optionRoutes[optionTitle as OptionTitle]; 
+    const routeName = optionRoutes[optionTitle as OptionTitle];
     if (routeName) {
-      router.push(routeName as any);
+      safePush(routeName as any);
     } else {
       console.warn(`Route non définie pour l'option: ${optionTitle}`);
     }
   };
+
+  // Si le nombre d'options est impair, la dernière est centrée sur sa propre ligne
+  const hasOrphan = options.length % 2 === 1;
+  const gridOptions = hasOrphan ? options.slice(0, -1) : options;
+  const orphanOption = hasOrphan ? options[options.length - 1] : null;
+
+  const renderOption = (item: (typeof options)[number]) => (
+    <TouchableOpacity
+      onPress={() => handleOptionPress(item.id, item.title)}
+      style={styles.chantItem}
+    >
+      <View style={styles.imageShadow}>
+        <Image source={item.image} style={styles.chantImage} />
+      </View>
+      <Text style={styles.chantTitle}>{item.title}</Text>
+    </TouchableOpacity>
+  );
 
   return (
     <View style={styles.container}>
@@ -809,18 +385,31 @@ const ChantDesperance: React.FC = () => {
             autoCapitalize="sentences"
             style={styles.textInput}
             value={inputValue}
-            onChangeText={handleInputChange}
+            onChangeText={setInputValue}
             onSubmitEditing={handleSearch}
             onFocus={() => setShowHistory(true)}
           />
 
-          {inputValue.length > 0 && (
-            <TouchableOpacity
-              onPress={() => setInputValue("")}
-              style={styles.clearButton}
-            >
-              <MaterialIcons name="clear" size={responsiveModerateScale(20)} style={styles.clearIcon} />
-            </TouchableOpacity>
+          {isSearching ? (
+            <ActivityIndicator
+              size="small"
+              color="#dfdedcf7"
+              style={styles.searchSpinner}
+            />
+          ) : (
+            inputValue.length > 0 && (
+              <TouchableOpacity
+                onPress={() => setInputValue("")}
+                style={styles.clearButton}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              >
+                <MaterialIcons
+                  name="clear"
+                  size={responsiveModerateScale(16)}
+                  style={styles.clearIcon}
+                />
+              </TouchableOpacity>
+            )
           )}
         </View>
 
@@ -833,17 +422,21 @@ const ChantDesperance: React.FC = () => {
                 <Text style={styles.clearHistoryText}>Effacer tout</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={styles.historyList} nestedScrollEnabled={true}>
-              {searchHistory.map((item, index) => (
-                <View key={index} style={styles.historyItem}>
+            <ScrollView
+              style={styles.historyList}
+              nestedScrollEnabled={true}
+              keyboardShouldPersistTaps="handled"
+            >
+              {searchHistory.map((item) => (
+                <View key={item} style={styles.historyItem}>
                   <TouchableOpacity
                     style={styles.historyItemButton}
                     onPress={() => handleHistoryItemPress(item)}
                   >
-                    <Ionicons 
-                      name="time-outline" 
-                      size={responsiveModerateScale(18)} 
-                      color="#dfdedcf7" 
+                    <Ionicons
+                      name="time-outline"
+                      size={responsiveModerateScale(18)}
+                      color="#dfdedcf7"
                       style={styles.historyIcon}
                     />
                     <Text style={styles.historyItemText}>{item}</Text>
@@ -852,10 +445,10 @@ const ChantDesperance: React.FC = () => {
                     onPress={() => removeHistoryItem(item)}
                     style={styles.removeButton}
                   >
-                    <Ionicons 
-                      name="close" 
-                      size={responsiveModerateScale(18)} 
-                      color="#dfdedcf7" 
+                    <Ionicons
+                      name="close"
+                      size={responsiveModerateScale(18)}
+                      color="#dfdedcf7"
                     />
                   </TouchableOpacity>
                 </View>
@@ -867,23 +460,21 @@ const ChantDesperance: React.FC = () => {
 
       {/* Liste des options */}
       <FlatList
-       data={options}
+        data={gridOptions}
         keyExtractor={(item) => item.id}
         numColumns={2}
         columnWrapperStyle={styles.row}
-        contentContainerStyle={{ paddingBottom: insets.bottom + responsiveVerticalScale(20) }}
+        contentContainerStyle={{
+          paddingBottom: insets.bottom + responsiveVerticalScale(20),
+        }}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-  onPress={() => handleOptionPress(item.id, item.title)}
-  style={styles.chantItem}
->
-  <View style={styles.imageShadow}>
-    <Image source={item.image} style={styles.chantImage} />
-  </View>
-  <Text style={styles.chantTitle}>{item.title}</Text>
-</TouchableOpacity>
-        )}
+        keyboardShouldPersistTaps="handled"
+        renderItem={({ item }) => renderOption(item)}
+        ListFooterComponent={
+          orphanOption ? (
+            <View style={styles.lastRowWrapper}>{renderOption(orphanOption)}</View>
+          ) : null
+        }
       />
     </View>
   );
@@ -897,7 +488,7 @@ const styles = StyleSheet.create({
     paddingTop: responsiveVerticalScale(0),
   },
   searchWrapper: {
-    position: 'relative',
+    position: "relative",
     zIndex: 1000,
   },
   searchContainer: {
@@ -907,9 +498,9 @@ const styles = StyleSheet.create({
     marginTop: responsiveVerticalScale(10),
     marginBottom: responsiveVerticalScale(20),
     marginHorizontal: responsiveScale(10),
-    position: 'relative',
-    maxWidth: isLargeScreen ? responsiveScale(400) : '100%',
-    alignSelf: 'center',
+    position: "relative",
+    maxWidth: isLargeScreen ? responsiveScale(400) : "100%",
+    alignSelf: "center",
   },
   textInput: {
     flex: 1,
@@ -923,29 +514,33 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     minWidth: responsiveScale(250),
     maxWidth: responsiveScale(350),
-    ...(Platform.OS === 'android' && {
-      borderStyle: 'solid',
-      borderBottomColor: '#FFFFFF',
+    ...(Platform.OS === "android" && {
+      borderStyle: "solid",
+      borderBottomColor: "#FFFFFF",
       borderBottomWidth: 1,
-      underlineColorAndroid: '#dfdedcf7',
+      underlineColorAndroid: "#dfdedcf7",
     }),
-    ...(Platform.OS === 'ios' && {
+    ...(Platform.OS === "ios" && {
       borderBottomColor: "#dfdedcf7",
       borderBottomWidth: moderateScale(1),
     }),
   },
   clearButton: {
     position: "absolute",
-    right: responsiveScale(8),
+    right: responsiveScale(10),
     backgroundColor: "#ddd",
     borderRadius: responsiveScale(15),
-    width: responsiveScale(20),
-    height: responsiveScale(20),
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: responsiveScale(15),
+    height: responsiveScale(15),
+    justifyContent: "center",
+    alignItems: "center",
   },
   clearIcon: {
-    color: "red",
+    color: "#4846468a",
+  },
+  searchSpinner: {
+    position: "absolute",
+    right: responsiveScale(8),
   },
   historyContainer: {
     backgroundColor: "#1a2d52",
@@ -959,50 +554,50 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowRadius: 6,
     elevation: 8,
-    maxWidth: isLargeScreen ? responsiveScale(400) : '100%',
-    alignSelf: 'center',
-    width: '100%',
+    maxWidth: isLargeScreen ? responsiveScale(400) : "100%",
+    alignSelf: "center",
+    width: "100%",
   },
   historyHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: responsiveVerticalScale(10),
     paddingBottom: responsiveVerticalScale(8),
     borderBottomWidth: 1,
-    borderBottomColor: '#dfdedcf7',
+    borderBottomColor: "#dfdedcf7",
   },
   historyTitle: {
-    color: '#dfdedcf7',
+    color: "#dfdedcf7",
     fontSize: responsiveModerateScale(14),
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   clearHistoryText: {
-    color: '#ff6b6b',
+    color: "#ff6b6b",
     fontSize: responsiveModerateScale(12),
-    fontWeight: '600',
+    fontWeight: "600",
   },
   historyList: {
     maxHeight: responsiveVerticalScale(180),
   },
   historyItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingVertical: responsiveVerticalScale(10),
     borderBottomWidth: 0.5,
-    borderBottomColor: '#dfdedcf750',
+    borderBottomColor: "#dfdedc50",
   },
   historyItemButton: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   historyIcon: {
     marginRight: responsiveScale(10),
   },
   historyItemText: {
-    color: '#dfdedcf7',
+    color: "#dfdedcf7",
     fontSize: responsiveModerateScale(13),
     flex: 1,
   },
@@ -1012,34 +607,37 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-  //  marginBottom: responsiveVerticalScale(16),
-   // gap: responsiveScale(10),
+  },
+  // Conteneur du dernier bouton quand le nombre d'options est impair
+  lastRowWrapper: {
+    width: "100%",
+    alignItems: "center",
   },
   chantItem: {
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#dfdedcf7",
-        borderRadius: responsiveModerateScale(12),
-        width: "43%",
-        minHeight: responsiveVerticalScale(80), // minHeight : s'adapte aux grandes polices
-        marginBottom: responsiveVerticalScale(12), // espacement entre rangées
-        shadowColor: "#000",
-        shadowOpacity: 0.2,
-        shadowOffset: { width: 0, height: 3 },
-        shadowRadius: responsiveModerateScale(6),
-        elevation: 5,
-        borderColor: "#eb410e",
-        borderLeftWidth: responsiveModerateScale(2),
-        borderRightWidth: responsiveModerateScale(2),
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#dfdedcf7",
+    borderRadius: responsiveModerateScale(12),
+    width: "43%",
+    minHeight: responsiveVerticalScale(80),
+    marginBottom: responsiveVerticalScale(12),
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 3 },
+    shadowRadius: responsiveModerateScale(6),
+    elevation: 5,
+    borderColor: "#eb410e",
+    borderLeftWidth: responsiveModerateScale(2),
+    borderRightWidth: responsiveModerateScale(2),
   },
-    imageShadow: {
+  imageShadow: {
     borderRadius: responsiveModerateScale(25),
-      backgroundColor: "transparent",
-      shadowColor: "#13060249",
-      shadowOpacity: 0.35,
-      shadowOffset: { width: 0, height: 2 },
-      shadowRadius: responsiveModerateScale(4),
-      elevation: 4,                // ombre sur Android
+    backgroundColor: "transparent",
+    shadowColor: "#13060249",
+    shadowOpacity: 0.35,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: responsiveModerateScale(4),
+    elevation: 4,
   },
   chantImage: {
     borderRadius: responsiveModerateScale(25),

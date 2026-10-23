@@ -1588,18 +1588,22 @@ Nous voulons désormais employer notre vie
   },
   {
     id: "36",
-    title: "",
+    title: "Hosanna! Béni soit le Sauveur",
     lyrics: `Verse 1
 Hosanna! Béni soit le Sauveur débonnaire
-Qui vers nous, plein d'amour, descend du sein du Père!
-Béni soit le Seigneur, qui vient des plus hauts cieux
-Apporter aux humains, un salut glorieux! un salut glorieux!
+Qui vers nous, plein d'amour, 
+Descend du sein du Père!
+Béni soit le Seigneur, 
+Qui vient des plus hauts cieux
+Apporter aux humains, 
+Un salut glorieux! un salut glorieux!
 
 Verse 2
 Hosanna! Béni soit le Prince de la vie!
 Que de joie, en son nom, notre âme soit ravie!
 Qu'en des accents nouveaux elle éclate aujourd'hui;
-Que tout enfant de Dieu tressaille devant Lui, tressaille devant Lui.
+Que tout enfant de Dieu tressaille devant Lui, 
+Tressaille devant Lui.
 
 Verse 3
 Hosanna! Béni soit cet ami charitable
@@ -1611,19 +1615,21 @@ Verse 4
 Hosanna! Béni soit Jésus notre justice!
 Pour nous, pauvres pécheurs, il s'offre en sacrifice;
 Ce Fils du Dieu très-haut, ce puissant Roi des rois,
-Pour nous ouvrir le ciel vient mourir sur la Croix, vient mourir sur la Croix.
+Pour nous ouvrir le ciel 
+Vient mourir sur la Croix, vient mourir sur la Croix.
 
 Verse 5
 Hosanna! Rachetés, peuple libre et fidèle,
 Répétez Hosanna! pleins d'une ardeur nouvelle;
 C'est votre hymne d'amour, c'est votre chant de paix:
-Que ce chant parmi vous retentisse à jamais! retentisse à jamais!
+Que ce chant parmi vous 
+Retentisse à jamais! retentisse à jamais!
 
 `,
   },
   {
     id: "37",
-    title: "",
+    title: "Les cieux et la terre",
     lyrics: `Verse 1
 Les cieux et la terre
 Célèbrent en chœur
@@ -1668,7 +1674,7 @@ Te loue à jamais.
   },
   {
     id: "38",
-    title: "",
+    title: "Je chanterai, Seigneur",
     lyrics: `Verse 1
 Je chanterai, Seigneur, tes œuvres magnifiques,
 Ton auguste pouvoir, ta suprême grandeur;
@@ -1694,9 +1700,10 @@ Subsisteront dans tous les temps.
   },
   {
     id: "39",
-    title: "",
+    title: "Est-il bien vrai, Seigneur",
     lyrics: `Verse 1
-Est-il bien vrai, Seigneur, qu'un fils de la poussière
+Est-il bien vrai, Seigneur, 
+Qu'un fils de la poussière
 À ton festin d'amour par toi soit invité?
 Pour titre à tes faveurs je n'ai que ma misère:
 Mon seul droit, c'est ta charité!
@@ -1734,7 +1741,7 @@ Et dans ton sein tiens-moi caché.
   },
   {
     id: "40",
-    title: "",
+    title: "Jésus, Jésus, Jésus, Jésus",
     lyrics: `Verse 1
 Jésus, Jésus, Jésus, Jésus,
 Seul nom que mon cœur aime,
@@ -1757,7 +1764,7 @@ En qui la terre espère.
   },
   {
     id: "41",
-    title: "",
+    title: "Oui, pour son peuple Jésus prie",
     lyrics: `Verse 1
 Oui, pour son peuple Jésus prie:
 Prêtons l'oreille à ses soupirs;
@@ -1792,7 +1799,7 @@ S'élève à Toi, puissant Sauveur!
   },
   {
     id: "42",
-    title: "",
+    title: "Seigneur, grand Dieu",
     lyrics: `Verse 1
 Seigneur, grand Dieu! Ton pouvoir est immense.
 Tu dis: du néant surgit l'univers.
@@ -1827,7 +1834,7 @@ Ton sacrifice immense, ô Rédempteur!
   },
   {
     id: "43",
-    title: "",
+    title: "Oui, je veux te bénir ",
     lyrics: `Verse 1
 Oui, je veux te bénir et chanter ta clémence!
 Hélas! Seigneur, je t'avais irrité;
@@ -1867,7 +1874,7 @@ Gloire à jamais, gloire à Toi, Jésus-Christ!
   },
   {
     id: "44",
-    title: "",
+    title: "Ma richesse, ma gloire",
     lyrics: `Verse 1
 Ma richesse, ma gloire
 Et ma félicité,
@@ -1902,7 +1909,7 @@ Un salut éternel.
   },
   {
     id: "45",
-    title: "",
+    title: "Quand le vol de la tempête",
     lyrics: `Verse 1
 Quand le vol de la tempête
 Vient assombrir ton ciel bleu,
@@ -1955,7 +1962,7 @@ Combien le nombre en est grand.
   },
   {
     id: "46",
-    title: "",
+    title: "Par tous les saints glorifié",
     lyrics: `Verse 1
 Par tous les saints glorifié,
 Jésus inspire leurs louanges,
@@ -2000,7 +2007,7 @@ Gloire à l'Agneau sacrifié!
   },
   {
     id: "47",
-    title: "",
+    title: "À Celui qui nous a lavés",
     lyrics: `Verse 1
 À Celui qui nous a lavés,
 Qui nous a tant aimés,
@@ -2033,9 +2040,10 @@ Louange à jamais!
   },
   {
     id: "48",
-    title: "",
+    title: "Que ne puis-je, ô mon Dieu",
     lyrics: `Verse 1
-Que ne puis-je, ô mon Dieu, Dieu de ma délivrance,
+Que ne puis-je, ô mon Dieu, 
+Dieu de ma délivrance,
 Remplir de ta louange et la terre et les cieux,
 Les prendre pour témoins de ma reconnaissance.
 Et dire au monde entier combien je suis heureux.
@@ -2062,7 +2070,7 @@ Que peut ôter l'enfer, que peut donner la terre
   },
   {
     id: "49",
-    title: "",
+    title: "Christ est ressuscité !",
     lyrics: `Verse 1
 Christ est ressuscité! c'est le cri de victoire
 Qui de la terre aux cieux franchit l'immensité.
@@ -2096,7 +2104,7 @@ En attendant les cieux: Christ est ressuscité!
   },
   {
     id: "50",
-    title: "",
+    title: "Saint, saint, saint est l'Éternel",
     lyrics: `Verse 1
 Saint, saint, saint est l'Éternel,
 Le Seigneur, Dieu des armées!
@@ -2133,7 +2141,7 @@ Jusqu'au céleste séjour.
   },
   {
     id: "51",
-    title: "",
+    title: "Seigneur que n'ai-je mille voix",
     lyrics: `Verse 1
 Seigneur que n'ai-je mille voix
 Pour chanter tes louanges,
@@ -2174,7 +2182,7 @@ Ton sang coula pour moi!
   },
    {
     id: "52",
-    title: "",
+    title: "Toi qui disposes",
     lyrics: `Verse 1
 Toi qui disposes
 De toutes choses
@@ -2201,7 +2209,7 @@ Nos cœurs s'élèvent par la foi!
    },
   {
     id: "53",
-    title: "",
+    title: "Vers Toi monte notre hommage",
     lyrics: `Verse 1
 Vers Toi monte notre hommage,
 Fils de Dieu, puissant Sauveur,
@@ -2266,7 +2274,7 @@ Ton Nom, ta gloire et tes bienfaits!
   },
   {
     id: "54",
-    title: "",
+    title: "Que ton fidèle amour est une grande",
     lyrics: `Verse 1
 Que ton fidèle amour est une grande chose,
 Ô Dieu mon Rédempteur, mon rocher, mon gardien!
@@ -2299,7 +2307,7 @@ Ton amour près de Toi me réserve une place.
   },
   {
     id: "55",
-    title: "",
+    title: "De Dieu l'amour éternel",
     lyrics: `Verse 1
 De Dieu l'amour éternel,
 À mon cœur s'est fait connaître,
@@ -2352,7 +2360,7 @@ Il est à moi, je suis à Lui!
   },
   {
     id: "56",
-    title: "",
+    title: "Ô tendresse infinie",
     lyrics: `Verse 1
 Ô tendresse infinie, amour mystérieux,
 Plus profond que la mer, plus vaste que les cieux!
@@ -2392,7 +2400,7 @@ La vertu souveraine, ô Christ, de ton amour!
   },
   {
     id: "57",
-    title: "",
+    title: "Oui, ton amour est un amour sublime",
     lyrics: `Verse 1
 Oui, ton amour est un amour sublime;
 Il est plus haut que la plus haute cime
@@ -2439,7 +2447,7 @@ S'élèvera!
   },
   {
     id: "58",
-    title: "",
+    title: "Tu m'as aimé, Seigneur",
     lyrics: `Verse 1
 Tu m'as aimé, Seigneur, avant que la lumière
 Brillât sur l'univers que ta voix a formé,
@@ -2476,7 +2484,7 @@ Toi qui m'aimes toujours.
   },
   {
     id: "59",
-    title: "",
+    title: "Ô Seigneur, ô Sauveur",
     lyrics: `Verse 1
 Ô Seigneur, ô Sauveur, que nos lèvres te louent,
 Mais qu'avec nos accents nos œuvres soient d'accord!
@@ -2509,7 +2517,7 @@ Travaillons: le loisir n'appartient qu'aux ingrats.
   },
   {
     id: "60",
-    title: "",
+    title: "Un nouveau combattant vient",
     lyrics: `Verse 1
 Un nouveau combattant vient d'entrer dans la lice;
 Un nouvel ouvrier se joint à nos travaux;
@@ -2549,7 +2557,7 @@ Et le port du salut est ouvert devant toi.
   },
   {
     id: "61",
-    title: "",
+    title: "Oh! quel bonheur de le connaître",
     lyrics: `Verse 1
 Oh! quel bonheur de le connaître,
 L'Ami qui ne saurait changer.
@@ -2602,7 +2610,7 @@ Et nous sauva du destructeur!
   },
   {
     id: "62",
-    title: "",
+    title: "À l'Agneau sur son trône",
     lyrics: `Verse 1
 À l'Agneau sur son trône,
 Apportons la couronne!
@@ -2657,7 +2665,7 @@ Pour nous ouvrir les cieux!
   },
   {
     id: "63",
-    title: "",
+    title: "Amour sublime",
     lyrics: `Verse 1
 Amour sublime,
 Immense charité,
@@ -2722,7 +2730,7 @@ Ton racheté.
   },
   {
     id: "64",
-    title: "",
+    title: "Dans les cieux et sur la terre",
     lyrics: `Verse 1
 Dans les cieux et sur la terre,
 Il n'est aucun nom plus doux,
@@ -2769,7 +2777,7 @@ Que celui d'Emmanuel!
   },
   {
     id: "65",
-    title: "",
+    title: "En Christ seul est mon espérance",
     lyrics: `Verse 1
 En Christ seul est mon espérance;
 Sa justice est mon assurance.
@@ -2814,7 +2822,7 @@ Le Rocher en qui je m'assure.
   },
   {
     id: "66",
-    title: "",
+    title: "Dieu lui-même, ô mystère",
     lyrics: `Verse 1
 Dieu lui-même, ô mystère!
 Descendant sur la terre,
@@ -2873,7 +2881,7 @@ Nous dirons son amour pendant l'éternité.
   },
   {
     id: "67",
-    title: "",
+    title: "Jésus, au nom saint et doux",
     lyrics: `Verse 1
 Jésus, au nom saint et doux,
 Qui voulus porter pour nous
@@ -2920,7 +2928,7 @@ Nos âmes t'implorent.
   },
   {
     id: "68",
-    title: "",
+    title: "Jésus-Christ est ma sagesse",
     lyrics: `Verse 1
 Jésus-Christ est ma sagesse,
 Il éclaire mon chemin,
@@ -2965,7 +2973,7 @@ Au ciel, pour l'éternité.
   },
   {
     id: "69",
-    title: "",
+    title: "Jésus est notre Ami suprême",
     lyrics: `Verse 1
 Jésus est notre Ami suprême:
 Oh! quel amour!
@@ -3000,7 +3008,7 @@ En ton amour!
   },
   {
     id: "70",
-    title: "",
+    title: "Jésus, ô nom qui surpasse",
     lyrics: `Verse 1
 Jésus, ô nom qui surpasse
 Tout nom qu'on puisse exalter!
@@ -3065,7 +3073,7 @@ Chante ce beau nom: Jésus!
   },
   {
     id: "71",
-    title: "",
+    title: "La croix reste debout",
     lyrics: `Verse 1
 La croix reste debout,
 Alléluia! Alléluia!
@@ -3118,7 +3126,7 @@ La croix ne recule pas!
   },
   {
     id: "72",
-    title: "",
+    title: "Ah! si ton sang",
     lyrics: `Verse 1
 Ah! si ton sang, si ta mort, si ta vie
 Ne me disaient ta clémence infinie,
@@ -3141,7 +3149,7 @@ Mon âme heureuse!
   },
   {
     id: "73",
-    title: "",
+    title: "Pour Toi seul, en qui j'espère",
     lyrics: `Verse 1
 Pour Toi seul, en qui j'espère,
 Pour Toi seul, d'un cœur joyeux,
@@ -3170,7 +3178,7 @@ Oui, mon Sauveur, à Toi seul.
   },
   {
     id: "74",
-    title: "",
+    title: "Le Maître est là qui t'appelle",
     lyrics: `Verse 1
 Le Maître est là qui t'appelle;
 Lève-toi donc, ô pécheur!
@@ -3225,7 +3233,7 @@ Viens à Jésus aujourd'hui!
   },
   {
     id: "75",
-    title: "",
+    title: "T'aimer, ô Sauveur charitable",
     lyrics: `Verse 1
 T'aimer, ô Sauveur charitable,
 C'est de mon cœur l'ardent désir;
@@ -3278,7 +3286,7 @@ Fidèle hier, aujourd'hui, demain.
   },
   {
     id: "76",
-    title: "",
+    title: "Quand le Sauveur naquit",
     lyrics: `Verse 1
 Quand le Sauveur naquit dans une étable,
 Un doux accord dans la nuit s'éleva:
@@ -3353,7 +3361,7 @@ Pour les fils de la nuit!
   },
   {
     id: "77",
-    title: "",
+    title: "Jésus est au milieu de nous",
     lyrics: `Verse 1
 Jésus est au milieu de nous,
 Son regard s'abaisse sur nous,
@@ -3385,7 +3393,7 @@ Oh! Je vous aime tous!
   },
   {
     id: "78",
-    title: "",
+    title: "Quel ami fidèle et tendre",
     lyrics: `Verse 1
 Quel ami fidèle et tendre
 Nous avons en Jésus-Christ,
@@ -3440,7 +3448,7 @@ De vivre avec lui toujours!
   },
   {
     id: "79",
-    title: "",
+    title: "Tant qu'il vit, tant qu'il règne",
     lyrics: `Verse 1
 Tant qu'il vit, tant qu'il règne,
 Mon tout puissant ami,
@@ -3475,7 +3483,7 @@ Voilà mon paradis.
   },
   {
     id: "80",
-    title: "",
+    title: "Qui me relève dans mes chutes",
     lyrics: `Verse 1
 Qui me relève dans mes chutes?
 C'est Jésus-Christ,
@@ -3510,7 +3518,7 @@ Vers Jésus-Christ!
   },
   {
     id: "81",
-    title: "",
+    title: "Voici Noël, ô douce nuit",
     lyrics: `Verse 1
 Voici Noël, ô douce nuit!
 L'étoile est là qui nous conduit.
@@ -3547,7 +3555,7 @@ Le Fils nous est donné!
   },
   {
     id: "82",
-    title: "",
+    title: "Brillante étoile du matin",
     lyrics: `Verse 1
 Brillante étoile du matin,
 Que fait lever l'amour divin,
@@ -3612,7 +3620,7 @@ Nous conduit et nous éclaire.
   },
   {
     id: "83",
-    title: "",
+    title: "Sur ces époux, Père éternel",
     lyrics: `Strophe 1
 Sur ces époux, Père éternel,
 Jette en cet instant solennel,
@@ -3645,7 +3653,7 @@ Chacun des jours de leur vie.
   },
   {
     id: "84",
-    title: "",
+    title: "Dans la nuit, voyez ces mages",
     lyrics: `Strophe 1
 Dans la nuit, voyez ces mages
 Qui, d'un pays éloigné,
@@ -3706,7 +3714,7 @@ Mages, dans ce nouveau-né!
   },
   {
     id: "85",
-    title: "",
+    title: "Dans le silence de la nuit",
     lyrics: `Strophe 1
 Dans le silence de la nuit
 Approchons de l'hôtellerie.
@@ -3746,7 +3754,7 @@ Jésus est né!
   },
   {
     id: "86",
-    title: "",
+    title: "Dans les champs le berger veille",
     lyrics: `Strophe 1
 Dans les champs le berger veille
 Aux approches du matin,
@@ -3805,7 +3813,7 @@ Gloire à Dieu dans les hauts cieux!
   },
   {
     id: "87",
-    title: "",
+    title: "Écoutez! un saint cantique",
     lyrics: `Strophe 1
 Écoutez! un saint cantique
 Vient d'éclater dans les cieux:
@@ -3850,7 +3858,7 @@ Jésus, sois notre Sauveur!
   },
   {
     id: "88",
-    title: "",
+    title: "Il est né le Roi du monde",
     lyrics: `Strophe 1
 Il est né le Roi du monde
 Le Christ, le Libérateur!
@@ -3897,7 +3905,7 @@ Dieu Lui-même s'est donné!
   },
   {
     id: "89",
-    title: "",
+    title: "Il est un jour où le doux nom",
     lyrics: `Strophe 1
 Il est un jour où le doux nom
 De Jésus est plus doux encore,
@@ -3958,7 +3966,7 @@ C'est toi, Noël!
   },
   {
     id: "90",
-    title: "",
+    title: "Il est un jour où le doux nom",
     lyrics: `Strophe 1
 Il est un jour où le doux nom
 De Jésus est plus doux encore,
@@ -4019,7 +4027,7 @@ C'est toi, Noël!
   },
   {
     id: "91",
-    title: "",
+    title: "Jésus est né; venez",
     lyrics: `Strophe 1
 Jésus est né; venez, bergers et mages,
 Prosternez-vous devant sa majesté!
@@ -4072,7 +4080,7 @@ Tout notre orgueil ici s'anéantit…
   },
   {
     id: "92",
-    title: "",
+    title: "Ô poussière de la terre",
     lyrics: `Strophe 1
 Ô poussière de la terre!
 Ô souffrante humanité!
@@ -4127,7 +4135,7 @@ Parmi son peuple en tout lieu!
   },
   {
     id: "93",
-    title: "",
+    title: "Salut, blanche étoile",
     lyrics: `Strophe 1
 Salut, blanche étoile,
 Au plus haut du ciel!
@@ -4180,7 +4188,7 @@ Du jour éternel.
   },
   {
     id: "94",
-    title: "",
+    title: "Terre, chante de joie",
     lyrics: `Strophe 1
 Terre, chante de joie!
 Celui que Dieu t'envoie,
@@ -4217,7 +4225,7 @@ J'apprenne le secret du vrai bonheur!
   },
   {
     id: "95",
-    title: "",
+    title: "C'est à la croix que le chemin commence",
     lyrics: `Strophe 1
 C'est à la croix que le chemin commence,
 C'est à la croix qu'on trouve le salut;
@@ -4252,7 +4260,7 @@ Qui de la croix le mène vers son Dieu.
   },
   {
     id: "96",
-    title: "",
+    title: "Étoile d'or, céleste messagère",
     lyrics: `Strophe 1
 Étoile d'or, céleste messagère,
 Reine parmi les astres du matin,
@@ -4277,7 +4285,7 @@ Et que l'Enfant nous courbe sous sa loi.
   },
   {
     id: "97",
-    title: "",
+    title: "Oh! qui voudra croire cette merveille!",
     lyrics: `Strophe 1
 Oh! qui voudra croire cette merveille!
 Le ciel s'émeut et l'enfer a frémi.
@@ -4312,7 +4320,7 @@ Du Fils de Dieu mort et ressuscité.
   },
   {
     id: "98",
-    title: "",
+    title: "Ô Christ! quelle immense douleur",
     lyrics: `Strophe 1
 Ô Christ! quelle immense douleur,
 Quelle angoisse t'accable!
@@ -4349,7 +4357,7 @@ Viens à Lui dès ce jour!
   },
   {
     id: "99",
-    title: "",
+    title: "Ô Jésus! Ta croix domine",
     lyrics: `Strophe 1
 Ô Jésus! Ta croix domine
 Les temps, les peuples, les lieux;
@@ -4384,7 +4392,7 @@ Bientôt Tu viendras des cieux!
   },
   {
     id: "100",
-    title: "",
+    title: "Chef couvert de blessures",
     lyrics: `Strophe 1
 Chef couvert de blessures,
 Meurtri par nous pécheurs,
@@ -4429,7 +4437,7 @@ Me ravir de ta main.
   },
   {
     id: "101",
-    title: "",
+    title: "Agneau de Dieu, par tes langueurs",
     lyrics: `Strophe 1
 Agneau de Dieu, par tes langueurs
 Tu pris sur toi notre misère,
@@ -4445,7 +4453,7 @@ Amen! Amen! Seigneur, Amen!
   },
   {
     id: "102",
-    title: "",
+    title: "Rédempteur adorable",
     lyrics: `Strophe 1
 Rédempteur adorable,
 Sur la croix attaché,
@@ -4490,7 +4498,7 @@ Que vivre de ta vie,
   },
   {
     id: "103",
-    title: "",
+    title: "Au combat de la vie",
     lyrics: `Strophe 1
 Au combat de la vie,
 Conscrits et vétérans,
@@ -4535,7 +4543,7 @@ De l'immortalité!
   },
   {
     id: "104",
-    title: "",
+    title: "Seigneur, dans ma souffrance",
     lyrics: `Strophe 1
 Seigneur, dans ma souffrance,
 À toi seul j'ai recours.
@@ -4580,7 +4588,7 @@ Que j'attends par la foi.
   },
   {
     id: "105",
-    title: "",
+    title: "Divin Sauveur, toi qui vins",
     lyrics: `Strophe 1
 Divin Sauveur, toi qui vins sur la terre
 Pour y mourir sur un infâme bois,
@@ -4645,7 +4653,7 @@ Remplis-moi chaque jour!
   },
   {
     id: "106",
-    title: "",
+    title: "Un regard sur ta croix sanglante",
     lyrics: `Strophe 1
 Un regard sur ta croix sanglante,
 Jésus, fait déborder mon cœur
@@ -4673,7 +4681,7 @@ Tu seras mon trésor, Jésus!
   },
   {
     id: "107",
-    title: "",
+    title: "Golgotha, Mont de la Victoire",
     lyrics: `Strophe 1
 Golgotha, Mont de la Victoire,
 Plus rayonnant que le Thabor!
@@ -4708,7 +4716,7 @@ Et qu'en mourant Il racheta!
   },
   {
     id: "108",
-    title: "",
+    title: "Quand je contemple cette croix",
     lyrics: `Strophe 1
 Quand je contemple cette croix
 Où tu mourus, Prince de gloire,
@@ -4737,7 +4745,7 @@ C'est ce qu'un tel amour demande!
   },
   {
     id: "109",
-    title: "",
+    title: "Ô Saint-Esprit! Descends, descends",
     lyrics: `Strophe 1
 Ô Saint-Esprit! Descends, descends
 Sur cette assemblée en prière;
@@ -4766,7 +4774,7 @@ Verse, en eux toutes tes richesses.
   },
   {
     id: "110",
-    title: "",
+    title: "Jésus, Jésus mon Sauveur",
     lyrics: `Strophe 1
 Jésus, Jésus mon Sauveur,
 À l'ombre de Ta croix,
@@ -4801,7 +4809,7 @@ Jusqu'à mon dernier jour!
   },
   {
     id: "111",
-    title: "",
+    title: "Viens, mon âme! et contemple",
     lyrics: `Strophe 1
 Viens, mon âme! et contemple
 Un objet sans exemple:
@@ -4846,7 +4854,7 @@ C'est le droit que tu t'es acquis.
   },
   {
     id: "112",
-    title: "",
+    title: "Il est une verte colline",
     lyrics: `Strophe 1
 Il est une verte colline,
 Qu'un jour, portant sa croix,
@@ -4886,7 +4894,7 @@ Et pratiquer ta loi.
   },
   {
     id: "113",
-    title: "",
+    title: "Ô Christ! j'ai vu ton agonie",
     lyrics: `Strophe 1
 Ô Christ! j'ai vu ton agonie
 Et mon âme a frémi d'horreur!
@@ -4915,7 +4923,7 @@ Toi seul es notre Dieu Sauveur!
   },
   {
     id: "114",
-    title: "",
+    title: "Mortels, voulez-vous savoir",
     lyrics: `Strophe 1
 Mortels, voulez-vous savoir
 Quel est mon unique espoir,
@@ -4960,7 +4968,7 @@ C'est Jésus glorifié.
   },
   {
     id: "115",
-    title: "",
+    title: "Obscur et pauvre au monde présenté",
     lyrics: `Strophe 1
 Obscur et pauvre au monde présenté,
 Nous le voyons sans éclat, sans beauté,
@@ -4998,7 +5006,7 @@ Et sur la croix a porté nos douleurs.
   },
   {
     id: "116",
-    title: "",
+    title: "Sous ton voile d'ignominie",
     lyrics: `Strophe 1
 Sous ton voile d'ignominie,
 Sous ta couronne de douleur,
@@ -5053,7 +5061,7 @@ Fleurir sous le regard de Dieu!
   },
   {
     id: "117",
-    title: "",
+    title: "Écoutez le cri d'agonie",
     lyrics: `Strophe 1
 Écoutez le cri d'agonie
 Du Christ à la croix attaché;
@@ -5088,7 +5096,7 @@ Et crois que tout est accompli!
   },
   {
     id: "118",
-    title: "",
+    title: "À toi la gloire",
     lyrics: `Strophe 1
 À toi la gloire,
 Ô Ressuscité!
@@ -5141,7 +5149,7 @@ Pour l'éternité!
   },
   {
     id: "119",
-    title: "",
+    title: "Brisant les liens funèbres",
     lyrics: `Strophe 1
 Brisant les liens funèbres,
 Alléluia!
@@ -5186,7 +5194,7 @@ Alléluia!
   },
   {
     id: "120",
-    title: "",
+    title: "Tu dors dans ce tombeau",
     lyrics: `Strophe 1
 Tu dors dans ce tombeau,
 Jésus, mon frère!…
@@ -5233,7 +5241,7 @@ Alléluia! Gloire à Dieu!
   },
   {
     id: "121",
-    title: "",
+    title: "Dans le morne et froid tombeau",
     lyrics: `Strophe 1
 Dans le morne et froid tombeau
 Descend le Prince de vie;
@@ -5274,7 +5282,7 @@ Elle a retrouvé la vie!
   },
   {
     id: "122",
-    title: "",
+    title: "Dépouille enfin tes chaînes",
     lyrics: `Strophe 1
 Dépouille enfin tes chaînes,
 Mon cœur, reprends ta foi!
@@ -5309,7 +5317,7 @@ Je suis le Racheté.
   },
   {
     id: "123",
-    title: "",
+    title: "Jésus vit! Voici ton Roi",
     lyrics: `Strophe 1
 Jésus vit! Voici ton Roi,
 Ô Mort dont j'étais l'esclave!
@@ -5349,7 +5357,7 @@ Alléluia!
   },
   {
     id: "124",
-    title: "",
+    title: "Le Sauveur est ressuscité",
     lyrics: `Strophe 1
 Le Sauveur est ressuscité!
 Le Sauveur est ressuscité!
@@ -5375,7 +5383,7 @@ Pour t'adorer au ciel s'unisse.
   },
   {
     id: "125",
-    title: "",
+    title: "Jésus sort de la tombe",
     lyrics: `Strophe 1
 Jésus sort de la tombe,
 Il vit, Il est vainqueur!
@@ -5410,7 +5418,7 @@ Pour régner avec Lui!
   },
   {
     id: "126",
-    title: "",
+    title: "Non, rien en ma personne",
     lyrics: `Strophe 1
 Non, rien en ma personne
 N'est digne d'être aimé,
@@ -5445,7 +5453,7 @@ Je ne le quitte pas.
   },
   {
     id: "127",
-    title: "",
+    title: "Mon Rédempteur est vivant",
     lyrics: `Strophe 1
 Mon Rédempteur est vivant,
 Et c'est en lui que j'espère!
@@ -5482,7 +5490,7 @@ Jusque dans l'éternité.
   },
   {
     id: "128",
-    title: "",
+    title: "Ô cieux! unissez-vous",
     lyrics: `Strophe 1
 Ô cieux! unissez-vous aux transports de la terre;
 Église du Seigneur, renouvelle tes chants;
@@ -5529,7 +5537,7 @@ Pleins du vivant espoir d'une cité meilleure.
   },
   {
     id: "129",
-    title: "",
+    title: "Nous attendons le Sauveur glorieux",
     lyrics: `Strophe 1
 Nous attendons le Sauveur glorieux
 D'un cœur joyeux, remplis de confiance.
@@ -5582,7 +5590,7 @@ Oh! quel parfait bonheur.
   },
   {
     id: "130",
-    title: "",
+    title: "Demeure par ta grâce",
     lyrics: `Strophe 1
 Demeure par ta grâce
 Avec nous, Dieu Sauveur!
@@ -5611,7 +5619,7 @@ Répands sur nous la paix.
   },
   {
     id: "131",
-    title: "",
+    title: "Oh! quand sera-ce, Fils de Dieu",
     lyrics: `Strophe 1
 Oh! quand sera-ce, Fils de Dieu,
 Que ton Église émue
@@ -5664,7 +5672,7 @@ Tu viens, Seigneur Jésus!
   },
   {
     id: "132",
-    title: "",
+    title: "Ô mon âme captive",
     lyrics: `Strophe 1
 Ô mon âme captive,
 Vers la céleste rive,
@@ -5701,7 +5709,7 @@ Et bientôt sur la nue apparaîtra ton Roi!
   },
   {
     id: "133",
-    title: "",
+    title: "Sur les collines éternelles",
     lyrics: `Strophe 1
 Sur les collines éternelles
 J'ai vu blanchir l'aube du jour.
@@ -5756,7 +5764,7 @@ Veillons, car Jésus vient bientôt!
   },
   {
     id: "134",
-    title: "",
+    title: "La moisson du monde est si grande",
     lyrics: `Strophe 1
 La moisson du monde est si grande,
 Suscite donc des moissonneurs.
@@ -5801,7 +5809,7 @@ Dira que Christ est le Seigneur
   },
   {
     id: "135",
-    title: "",
+    title: "Dans sa gloire notre Maître",
     lyrics: `Strophe 1
 Dans sa gloire notre Maître,
 Bientôt va paraître.
@@ -5842,7 +5850,7 @@ Les joyaux précieux.
   },
   {
     id: "136",
-    title: "",
+    title: "Tenons nos lampes prêtes",
     lyrics: `Strophe 1
 Tenons nos lampes prêtes,
 Chrétiens, préparons-nous
@@ -5899,7 +5907,7 @@ On chante: Alléluia!
   },
   {
     id: "137",
-    title: "",
+    title: "Viens, ô Jésus, ton Église t'appelle",
     lyrics: `Strophe 1
 Viens, ô Jésus, ton Église t'appelle;
 Viens établir ton règne glorieux!
@@ -5939,7 +5947,7 @@ Anéanti par l'éclat de ta gloire!
   },
   {
     id: "138",
-    title: "",
+    title: "Voyez le Christ sur la nue",
     lyrics: `Strophe 1
 Voyez le Christ sur la nue
 Descendre en triomphateur.
@@ -5968,7 +5976,7 @@ Tu vas régner avec Lui!
   },
   {
     id: "139",
-    title: "",
+    title: "Descends, Esprit du Dieu vivant",
     lyrics: `Strophe 1
 Descends, Esprit du Dieu vivant,
 Sur notre pauvre race
@@ -6015,7 +6023,7 @@ Aura conquis la terre!
   },
   {
     id: "140",
-    title: "",
+    title: "Esprit divin, Esprit de flamme",
     lyrics: `Strophe 1
 Esprit divin, Esprit de flamme,
 Viens des cieux embraser notre âme!
@@ -6044,7 +6052,7 @@ T'adorent, ô Trinité Sainte!
   },
   {
     id: "141",
-    title: "",
+    title: "Esprit saint, Dieu puissant",
     lyrics: `Strophe 1
 Esprit saint, Dieu puissant, que méconnaît le monde,
 Ton pouvoir sur les cœurs est un secret pour lui.
@@ -6079,7 +6087,7 @@ Au nombre des vainqueurs par ta main couronnés.
   },
   {
     id: "142",
-    title: "",
+    title: "En expirant, le Rédempteur",
     lyrics: `Strophe 1
 En expirant, le Rédempteur
 Laissa, don suprême,
@@ -6114,7 +6122,7 @@ Ta demeure!
   },
   {
     id: "143",
-    title: "",
+    title: "Rends-toi maître de nos âmes",
     lyrics: `Strophe 1
 Rends-toi maître de nos âmes,
 Esprit-saint, Esprit d'amour!
@@ -6171,7 +6179,7 @@ Esprit de Dieu! baptise-nous de feu!
   },
   {
     id: "144",
-    title: "",
+    title: "Viens, ô Créateur de nos âmes",
     lyrics: `Strophe 1
 Viens, ô Créateur de nos âmes,
 Esprit-Saint, Dieu de vérité!
@@ -6194,7 +6202,7 @@ Que nos triomphes soient suivis!
   },
   {
     id: "145",
-    title: "",
+    title: "Comme une terre altérée",
     lyrics: `Strophe 1
 Comme une terre altérée
 Soupire après l'eau du ciel,
@@ -6259,7 +6267,7 @@ Venez, arrosez-nous!
   },
   {
     id: "146",
-    title: "",
+    title: "La Parole du Seigneur",
     lyrics: `Strophe 1
 La Parole du Seigneur
 Est la source jaillissante,
@@ -6294,7 +6302,7 @@ Fructifie en abondance!
   },
   {
     id: "147",
-    title: "",
+    title: "Divine Parole",
     lyrics: `Strophe 1
 Divine Parole
 Qui soutiens ma foi,
@@ -6347,7 +6355,7 @@ Viens briller en moi.
   },
   {
     id: "148",
-    title: "",
+    title: "Romps-nous le pain de vie!",
     lyrics: `Strophe 1
 Romps-nous le pain de vie!
 Que ta bonté,
@@ -6392,7 +6400,7 @@ Qui meurt sans Toi!
   },
   {
     id: "149",
-    title: "",
+    title: "Ta gloire, ô notre Dieu",
     lyrics: `Strophe 1
 Ta gloire, ô notre Dieu, brille dans ta Parole;
 Elle est, pour tes enfants, un trésor précieux;
@@ -6415,7 +6423,7 @@ Que donnent l'Évangile et l'éternel amour.
   },
   {
     id: "150",
-    title: "",
+    title: "Tandis que dans le ciel",
     lyrics: `Strophe 1
 Tandis que dans le ciel tu prépares la place
 Que les tiens avec Toi vont occuper un jour,
@@ -6438,7 +6446,7 @@ Tes souffrances, ta mort, et ton prochain retour.
   },
   {
     id: "151",
-    title: "",
+    title: "Pour triompher dans les combats",
     lyrics: `Strophe 1
 Pour triompher dans les combats,
 Quelle est notre force ici-bas?
@@ -6483,7 +6491,7 @@ Sainte Parole du Seigneur!
   },
   {
     id: "152",
-    title: "",
+    title: "Ta Parole est un beau jardin",
     lyrics: `Strophe 1
 Ta Parole est un beau jardin.
 En gerbes embaumées,
@@ -6560,7 +6568,7 @@ Et victoire éternelle!
   },
   {
     id: "153",
-    title: "",
+    title: "Ô, mon Sauveur, ô source intarissable",
     lyrics: `Strophe 1
 Ô, mon Sauveur, ô source intarissable
 De tout vrai bien, de douceur, de bonté!
@@ -6583,7 +6591,7 @@ Mon seul partage et le tout de mon cœur.
   },
   {
     id: "154",
-    title: "",
+    title: "Ta Parole, Seigneur, est ma force",
     lyrics: `Strophe 1
 Ta Parole, Seigneur, est ma force et ma vie,
 À mes obscurs sentiers elle sert de flambeau;
@@ -6612,7 +6620,7 @@ S'est assis humblement aux pieds de Jésus-Christ!
   },
   {
     id: "155",
-    title: "",
+    title: "Ô Dieu, dont la tendresse égal",
     lyrics: `Strophe 1
 Ô Dieu, dont la tendresse égale la puissance,
 Toi qui daignas veiller sur eux dès leur naissance,
@@ -6641,7 +6649,7 @@ Ce soit de ton regard qu'ils vivent toujours.
   },
   {
     id: "156",
-    title: "",
+    title: "Ah! qu'il est beau de voir des frères",
     lyrics: `Strophe 1
 Ah! qu'il est beau de voir des frères
 D'un même amour unis entre eux.
@@ -6686,7 +6694,7 @@ Nous unisse en toi pour jamais.
   },
   {
     id: "157",
-    title: "",
+    title: "L'amour de Jésus-Christ nous presse",
     lyrics: `Strophe 1
 L'amour de Jésus-Christ nous presse:
 Il s'est livré pour son troupeau;
@@ -6715,7 +6723,7 @@ Et que l'Esprit nous renouvelle!
   },
   {
     id: "158",
-    title: "",
+    title: "Il est une race immortelle",
     lyrics: `Strophe 1
 Il est une race immortelle,
 Marquée au front du sceau de Dieu;
@@ -6770,28 +6778,34 @@ Réjouis-toi, réjouis-toi!
   },
   {
     id: "159",
-    title: "",
+    title: "J'ai faim, j'ai soif",
     lyrics: `Strophe 1
-J'ai faim, j'ai soif, Jésus; sois la manne pour moi!
-Eaux vives, jaillissez du Rocher du Calvaire!
+J'ai faim, j'ai soif, 
+Jésus; sois la manne pour moi!
+Eaux vives, 
+Jaillissez du Rocher du Calvaire!
 
 Strophe 2
-Ô Pain rompu pour nous, que je vive de Toi!
-Je meurs, si tu ne viens secourir ma misère!
+Ô Pain rompu pour nous, 
+Que je vive de Toi!
+Je meurs, 
+Si tu ne viens secourir ma misère!
 
 Strophe 3
 Vendange que foula le Vigneron divin,
 Enivre-moi d'amour, d'espoir et de courage!
 
 Strophe 4
-Ta chair, ton sang, Jésus, sont le pain et le vin
-Qui seuls me soutiendront jusqu'au bout du voyage!
+Ta chair, ton sang, 
+Jésus, sont le pain et le vin
+Qui seuls me soutiendront 
+Jusqu'au bout du voyage!
 
 `,
   },
   {
     id: "160",
-    title: "",
+    title: "Jésus, Fils Unique du Père",
     lyrics: `Strophe 1
 Jésus, Fils Unique du Père!
 Que ton nom saint et glorieux
@@ -6856,7 +6870,7 @@ Et ton amour la garde et la soutient.
   },
   {
     id: "161",
-    title: "",
+    title: "Agneau, victime expiatoire",
     lyrics: `Strophe 1
 Agneau, victime expiatoire,
 Nous contemplons ta charité,
@@ -6897,9 +6911,9 @@ Nous attendons ton glorieux retour.
   },
   {
     id: "162",
-    title: "",
+    title: "En avant! En avant",
     lyrics: `Strophe 1
-En avant! En avant!
+En avant! En avant !
 Que ton drapeau flotte au vent,
 Ô Sion, reine immortelle!
 À ton Maître, en le suivant,
@@ -6956,7 +6970,7 @@ De la foi! De la foi!
   },
   {
     id: "163",
-    title: "",
+    title: "Serrons nos rangs autour du Maître",
     lyrics: `Strophe 1
 Serrons nos rangs autour du Maître.
 Soyons unis, la victoire est à nous;
@@ -6991,7 +7005,7 @@ Frères, frères, aimons-nous toujours.
   },
   {
     id: "164",
-    title: "",
+    title: "Salut, montagnes bien-aimées",
     lyrics: `Strophe 1
 Salut, montagnes bien-aimées,
 Pays sacré de nos aïeux!
@@ -7076,9 +7090,10 @@ Pour qu'ils sachent les suivre!
   },
   {
     id: "165",
-    title: "",
+    title: "Tu nous aimes, Seigneur",
     lyrics: `Strophe 1
-Tu nous aimes, Seigneur, comme Dieu, comme Père;
+Tu nous aimes, Seigneur, 
+Comme Dieu, comme Père;
 Ton amour tout-puissant couvre notre misère
 Et soutient notre faible cœur
 Tu l'as offert, Seigneur, le sang qui purifie;
@@ -7089,7 +7104,8 @@ Strophe 2
 Et près de la quitter, à cette heure suprême,
 Tu nous dis: «Aimez-vous comme Moi je vous aime.»
 Et qui peut aimer plus que Toi?
-«Aimez-vous! c'est la loi qu'en partant je vous laisse;
+«Aimez-vous! 
+C'est la loi qu'en partant je vous laisse;
 Aimez-vous! qu'à ceci le monde reconnaisse
 Que vraiment vous êtes à Moi!»
 
@@ -7114,7 +7130,7 @@ Où tu diriges et bénis!
   },
   {
     id: "166",
-    title: "",
+    title: "Béni soit le lien",
     lyrics: `Strophe 1
 Béni soit le lien
 Qui nous unit en Christ,
@@ -7143,7 +7159,7 @@ Pour toujours réunis.
   },
   {
     id: "167",
-    title: "",
+    title: "Voici de tes enfants",
     lyrics: `Strophe 1
 Voici de tes enfants, Seigneur, une poignée.
 Seuls, nous ne pouvons rien contre tes ennemis,
@@ -7183,7 +7199,7 @@ Et, soutenu par Toi, le faible devient fort!
   },
   {
     id: "168",
-    title: "",
+    title: "Jour du Seigneur",
     lyrics: `Strophe 1
 Jour du Seigneur,
 J'ouvre mon cœur
@@ -7228,7 +7244,7 @@ L'embrase de sa flamme!
   },
   {
     id: "169",
-    title: "",
+    title: "Qu'aujourd'hui toute la terre",
     lyrics: `Strophe 1
 Qu'aujourd'hui toute la terre
 S'égaie au nom du Seigneur;
@@ -7257,7 +7273,7 @@ Leurs hymnes reconnaissants!
   },
   {
     id: "170",
-    title: "",
+    title: "Ta Parole est la richesse",
     lyrics: `Strophe 1
 Ta Parole est la richesse
 Unie à l'éternité,
@@ -7286,7 +7302,7 @@ Ton Saint-Esprit, ô mon Dieu.
   },
   {
     id: "171",
-    title: "",
+    title: "Unissons nos cœurs et nos voix",
     lyrics: `Strophe 1
 Unissons nos cœurs et nos voix
 Pour célébrer le Roi des rois
@@ -7339,7 +7355,7 @@ Un hymne de victoire!
   },
   {
     id: "172",
-    title: "",
+    title: "Peuple chrétien",
     lyrics: `Strophe 1
 Peuple chrétien, c'est le jour du Seigneur:
 Lève les yeux, laisse là ton labeur;
@@ -7374,7 +7390,7 @@ Gloire à Dieu! Gloire à Dieu!
   },
   {
     id: "173",
-    title: "",
+    title: "Il vient, Il vient",
     lyrics: `Strophe 1
 Il vient, Il vient, c'est notre Rédempteur:
 Hausse la voix pour chanter ton Sauveur!
@@ -7409,7 +7425,7 @@ De la paix. De la paix.
   },
   {
     id: "174",
-    title: "",
+    title: "Que la grâce de notre Seigneur",
     lyrics: `Strophe 1
 Que la grâce de notre Seigneur Jésus-Christ,
 Et l'amour de Dieu le Père,
@@ -7421,7 +7437,7 @@ Avec nous tous, Amen!
   },
   {
     id: "175",
-    title: "",
+    title: "Moment si doux de la prière",
     lyrics: `Strophe 1
 Moment si doux de la prière,
 Où Dieu, m'élevant jusqu'à Lui,
@@ -7450,7 +7466,7 @@ Jamais il n'est de ciel trop noir.
   },
   {
     id: "176",
-    title: "",
+    title: "Dieu, mon Rocher",
     lyrics: `Strophe 1
 Dieu, mon Rocher! j'élève à toi mes cris.
 Ne sois pas sourd à mon humble prière:
@@ -7473,7 +7489,7 @@ Aussi, Seigneur! mon cœur est réjoui.
   },
   {
     id: "177",
-    title: "",
+    title: "Le temps est court",
     lyrics: `Strophe 1
 Le temps est court: hâtons-nous: l'heure avance
 Où l'Éternel viendra juger les cœurs.
@@ -7502,7 +7518,7 @@ Ton Maître vient, sois prêt pour son retour.
   },
   {
     id: "178",
-    title: "",
+    title: "Oh! qui soutiendra ma faiblesse",
     lyrics: `Strophe 1
 Oh! qui soutiendra ma faiblesse,
 Dans l'épreuve et dans le danger,
@@ -7530,7 +7546,7 @@ Seigneur Jésus, entre tes bras.
   },
   {
     id: "179",
-    title: "",
+    title: "Je m'approche de Toi",
     lyrics: `Strophe 1
 Je m'approche de Toi,
 Je m'approche de Toi,
@@ -7570,7 +7586,7 @@ Tu me retrouveras!
   },
   {
     id: "180",
-    title: "",
+    title: "Jésus, tu passais naguère",
     lyrics: `Strophe 1
 Jésus, tu passais naguère
 Bien des heures à genoux.
@@ -7625,7 +7641,7 @@ Gloire à toi! nous t'adorons.
   },
   {
     id: "181",
-    title: "",
+    title: "Mon Dieu, mon Père",
     lyrics: `Strophe 1
 Mon Dieu, mon Père,
 Écoute-moi,
@@ -7686,7 +7702,7 @@ Je t'appartiens.
   },
   {
     id: "182",
-    title: "",
+    title: "Mon Dieu, plus près de Toi",
     lyrics: `Strophe 1
 Mon Dieu, plus près de Toi,
 Plus près de Toi!
@@ -7731,7 +7747,7 @@ Plus près de Toi.
   },
   {
     id: "183",
-    title: "",
+    title: "Nous t'adorons",
     lyrics: `Strophe 1
 Nous t'adorons,
 Toi que notre cœur aime,
@@ -7787,7 +7803,7 @@ Rien, ici-bas, n'égale ta beauté!
   },
   {
     id: "184",
-    title: "",
+    title: "J'ai soif de ta Présence",
     lyrics: `Strophe 1
 J'ai soif de ta Présence,
 Divin chef de ma foi;
@@ -7840,7 +7856,7 @@ Auprès de moi.
   },
   {
     id: "185",
-    title: "",
+    title: "Jéhova, vers toi je crie",
     lyrics: `Strophe 1
 Jéhova, vers toi je crie,
 Dans ce désert, guide-moi!
@@ -7878,7 +7894,7 @@ Vers toi toujours montera.
   },
   {
     id: "186",
-    title: "",
+    title: "Ô Dieu de vérité",
     lyrics: `Strophe 1
 Ô Dieu de vérité, pour qui seul je soupire,
 Unis mon cœur à Toi par de forts et doux nœuds!
@@ -7919,7 +7935,7 @@ Contempler ta beauté!
   },
   {
     id: "187",
-    title: "",
+    title: "Par la flamme et la nuée",
     lyrics: `Strophe 1
 Par la flamme et la nuée,
 Guide-moi dans le chemin!
@@ -7951,7 +7967,7 @@ Tu me conduiras au port!
   },
   {
     id: "188",
-    title: "",
+    title: "Parle, parle, Seigneur",
     lyrics: `Strophe 1
 Parle, parle, Seigneur, ton serviteur écoute:
 Je dis ton serviteur, car enfin je le suis;
@@ -7988,7 +8004,7 @@ Croisse éternellement!
   },
   {
     id: "189",
-    title: "",
+    title: "Reste avec moi",
     lyrics: `Strophe 1
 Reste avec moi! C'est l'heure où le jour baisse.
 L'ombre grandit… Seigneur, attarde-Toi!
@@ -8035,7 +8051,7 @@ Dans la vie et la mort, reste avec moi!
   },
   {
     id: "190",
-    title: "",
+    title: "Reste avec nous, Seigneur",
     lyrics: `Strophe 1
 Reste avec nous, Seigneur, le jour décline,
 La nuit s'approche et nous menace tous;
@@ -8070,7 +8086,7 @@ Reste avec nous, Seigneur, reste avec nous!
   },
   {
     id: "191",
-    title: "",
+    title: "Daigne bénir, fidèle et tendre Père",
     lyrics: `Strophe 1
 Daigne bénir, fidèle et tendre Père,
 Ce cher enfant, gage de ton amour;
@@ -8099,7 +8115,7 @@ Et que son nom dans les cieux soit écrit.
   },
   {
     id: "192",
-    title: "",
+    title: "Saint des saints, tout mon cœur",
     lyrics: `Strophe 1
 Saint des saints, tout mon cœur veut s'élever à Toi,
 Veut s'élever à Toi;
@@ -8152,7 +8168,7 @@ Béni sois-tu! Ta paix rentre en mon cœur.
   },
   {
     id: "193",
-    title: "",
+    title: "Ô Dieu! toute ma prière",
     lyrics: `Strophe 1
 Ô Dieu! toute ma prière
 Et mon vœu le plus ardent,
@@ -8181,7 +8197,7 @@ Seigneur, à ta sainte loi!
   },
   {
     id: "194",
-    title: "",
+    title: "Seigneur, tu donnes ta grâce",
     lyrics: `Strophe 1
 Seigneur, tu donnes ta grâce
 Au cœur qui regarde à Toi:
@@ -8226,7 +8242,7 @@ Dieu trois fois saint, sauve-moi!
   },
   {
     id: "195",
-    title: "",
+    title: "Souvent, Seigneur, en sa détresse",
     lyrics: `Strophe 1
 Souvent, Seigneur, en sa détresse,
 Un pauvre pécheur ne t'adresse
@@ -8263,7 +8279,7 @@ Pour qu'elle y puisse remonter.
   },
   {
     id: "196",
-    title: "",
+    title: "C'est toi, Jésus!",
     lyrics: `Strophe 1
 C'est toi, Jésus! que recherche mon âme;
 À te trouver se bornent mes souhaits;
@@ -8292,7 +8308,7 @@ Je compte ô Dieu! sur ta fidélité.
   },
   {
     id: "197",
-    title: "",
+    title: "Dans l'abîme de misères",
     lyrics: `Strophe 1
 Dans l'abîme de misères
 Où j'expirais loin de toi,
@@ -8327,7 +8343,7 @@ Fais-moi vivre, ô Dieu de paix!
   },
   {
     id: "198",
-    title: "",
+    title: "Le cri de mon âme",
     lyrics: `Strophe 1
 Le cri de mon âme
 S'élève vers Toi.
@@ -11186,7 +11202,7 @@ Accorde un plein pardon.
   },
   {
     id: "258",
-    title: "el que je suis, sans rien à moi",
+    title: "Tel que je suis, sans rien à moi",
     lyrics: `Strophe 1
 Tel que je suis, sans rien à moi,
 Sinon ton sang versé pour moi
@@ -19388,7 +19404,7 @@ Abreuvons tous notre cœur.
   },
   {
     id: "440",
-    title: "ainte Sion, ô patrie éternelle",
+    title: "Sainte Sion, ô patrie éternelle",
     lyrics: `Strophe 1
 Sainte Sion, ô patrie éternelle !
 Palais sacré qu'habite le grand Roi!
@@ -19423,7 +19439,7 @@ Vers ta Sion j'élève en paix mes vœux.
   },
   {
     id: "441",
-    title: "l est là-haut",
+    title: "Il est là-haut",
     lyrics: `Strophe 1
 Il est là-haut!
 Nous nous courbons, ô Père!
@@ -20197,7 +20213,7 @@ La paix et la liberté!
   },
   {
     id: "461",
-    title: "",
+    title: "Du Christ Sauveur glorieuse",
     lyrics: `Strophe 1
 Du Christ Sauveur glorieuse phalange,
 Rangeons-nous, rangeons-nous sous la croix!
@@ -21471,7 +21487,7 @@ Quel bonheur! Quel bonheur!
   },
   {
     id: "488",
-    title: "",
+    title: "Une belle patrie",
     lyrics: `Strophe 1
 Une belle patrie,
 Dans les hauts cieux,
@@ -21526,7 +21542,7 @@ Gloire au Sauveur!
   },
   {
     id: "489",
-    title: "",
+    title: "Le vieux Noël est revenu",
     lyrics: `Strophe 1
 Le vieux Noël est revenu,
 Vêtu de son manteau de neige;
@@ -21579,7 +21595,7 @@ Dans la nuit, le froid, la souffrance,
   },
   {
     id: "490",
-    title: "",
+    title: "Quand dans la nuit le Fils de Dieu",
     lyrics: `Strophe 1
 Quand dans la nuit le Fils de Dieu
 Vint naître sur la terre,
@@ -21632,7 +21648,7 @@ Jésus-Christ va paraître!
   },
   {
     id: "491",
-    title: "",
+    title: "Sur la paille fraîche",
     lyrics: `Strophe 1
 Sur la paille fraîche
 Dort l'enfant si beau.
@@ -21667,7 +21683,7 @@ Dans ton paradis.
   },
   {
     id: "492",
-    title: "",
+    title: "Noël! Jésus est né",
     lyrics: `Strophe 1
 Noël! Jésus est né
 La lumière a resplendi.
@@ -21694,7 +21710,7 @@ De nos péchés.
   },
   {
     id: "493",
-    title: "",
+    title: "Au tribunal Jésus se tient",
     lyrics: `Strophe 1
 Au tribunal Jésus se tient,
 Méprisé, seul et sans soutien,
@@ -21747,7 +21763,7 @@ Un jour tu diras, plein d'effroi,
   },
   {
     id: "494",
-    title: "",
+    title: "Fils de Marie",
     lyrics: `Strophe 1
 Fils de Marie,
 Ô Divin Roi!
@@ -21788,7 +21804,7 @@ Fils de Marie!
   },
   {
     id: "495",
-    title: "",
+    title: "J'ai découvert dans la vallée",
     lyrics: `Strophe 1
 J'ai découvert dans la vallée
 Où je marchais le front penché,
@@ -21833,7 +21849,7 @@ Tu donnes l'immortalité!
   },
   {
     id: "496",
-    title: "",
+    title: "Jésus, mon Sauveur, pourquoi tarder encore",
     lyrics: `Strophe 1
 Jésus, mon Sauveur, pourquoi tarder encore?
 De ton retour, j'attends la douce aurore…
@@ -21864,7 +21880,7 @@ L'aurore!
   },
   {
     id: "497",
-    title: "",
+    title: "La nuit couvre de ses voiles",
     lyrics: `Strophe 1
 La nuit couvre de ses voiles
 Hameaux, campagnes, vergers;
@@ -21933,7 +21949,7 @@ Et gloire au Dieu du ciel!»
   },
   {
     id: "498",
-    title: "",
+    title: "L'heureux troupeau reposait sûrement",
     lyrics: `Strophe 1
 L'heureux troupeau reposait sûrement
 Dans un gras pâturage;
@@ -21983,7 +21999,7 @@ La ramenait à l'abri du danger.
   },
   {
     id: "499",
-    title: "",
+    title: "Quand j'atteindrai le terme du voyage",
     lyrics: `Strophe 1
 Quand j'atteindrai le terme du voyage
 Quand de la mort je franchirai le flot,
@@ -22033,7 +22049,7 @@ Là-haut, Jésus m'accueillera… bientôt!
   },
   {
     id: "500",
-    title: "",
+    title: "Tous unis sous la bannière",
     lyrics: `Strophe 1
 Tous unis sous la bannière
 Qui ne recule jamais,
@@ -22098,7 +22114,7 @@ Car il est mort pour toi!
   },
   {
     id: "501",
-    title: "",
+    title: "Quand je vois mon Sauveur",
     lyrics: `Strophe 1
 Quand je vois mon Sauveur sur le bois d'infamie
 Souffrant pour mon péché Sa terrible agonie
@@ -22124,7 +22140,7 @@ Mais Sa mort m'a sauvé, Jésus est mort pour moi!
   },
   {
     id: "502",
-    title: "",
+    title: "Oh, quel parfait bonheur",
     lyrics: `Strophe 1
 Oh, quel parfait bonheur!
 Mon bien-aimé Sauveur
@@ -22136,7 +22152,7 @@ Il a tout mon cœur.
   },
   {
     id: "503",
-    title: "",
+    title: "Jésus, Jésus, viens à moi",
     lyrics: `Strophe 1
 Jésus, Jésus, viens à moi!
 Mon cœur soupire après Toi.
@@ -22171,7 +22187,7 @@ Où tu reviendras à moi!
   },
   {
     id: "504",
-    title: "",
+    title: "Le ciel était voilé",
     lyrics: `Strophe 1
 Le ciel était voilé,
 La route était obscure;
@@ -22220,7 +22236,7 @@ C'est Moi qui Suis la Grâce!»
   },
   {
     id: "505",
-    title: "",
+    title: "Un jour, comme un fil qui se brise",
     lyrics: `Strophe 1
 Un jour, comme un fil qui se brise
 Ma vie en ces lieux finira;
@@ -22274,7 +22290,7 @@ Puis, je te verrai face à face,
   },
   {
     id: "506",
-    title: "",
+    title: "La mort n'est plus qu'un chemin",
     lyrics: `Strophe 1
 La mort n'est plus qu'un chemin vers la gloire,
 Quand nous vivons en Jésus-Christ;
@@ -22301,7 +22317,7 @@ Me séparer de ton amour.
   },
   {
     id: "507",
-    title: "",
+    title: "Le Fils de Dieu vint sur la terre",
     lyrics: `Strophe 1
 Le Fils de Dieu vint sur la terre
 Mourir pour moi, car Il m'aimait;
@@ -22354,7 +22370,7 @@ Jésus m'a tant aimé.
   },
   {
     id: "508",
-    title: "",
+    title: "Écoutez la bonne nouvelle",
     lyrics: `Strophe 1
 Écoutez la bonne nouvelle,
 Vous qui n'espérez plus!
@@ -22411,7 +22427,7 @@ et mourut sur la croix.
   },
   {
     id: "509",
-    title: "",
+    title: "Est-il bien vrai que Tu pardonnes",
     lyrics: `Strophe 1
 Est-il bien vrai que Tu pardonnes,
 Seigneur, un pécheur tel que moi?
@@ -22452,7 +22468,7 @@ Le regard fixé sur ta croix!
   },
   {
     id: "510",
-    title: "",
+    title: "Des pays de l'aurore",
     lyrics: `Strophe 1
 Des pays de l'aurore
 Aux plaines du couchant,
@@ -22496,7 +22512,7 @@ Par Christ, le seul chemin!
   },
   {
     id: "511",
-    title: "",
+    title: "Gloire au Seigneur",
     lyrics: `Strophe 1
 Gloire au Seigneur, dont l'amour se révèle
 À qui le cherche avec sincérité!
@@ -22541,7 +22557,7 @@ Ceux qui sont morts pour défendre ses lois.
   },
   {
     id: "512",
-    title: "",
+    title: "Dieu vit toujours",
     lyrics: `Strophe 1
 Dieu vit toujours!
 Mon cœur, attends son secours!
@@ -22570,7 +22586,7 @@ Dieu, ton Dieu, ne meurt jamais.
   },
   {
     id: "513",
-    title: "",
+    title: "Ici-bas ma carrière",
     lyrics: `Strophe 1
 Ici-bas ma carrière
 Va finir pour jamais,
@@ -22606,9 +22622,10 @@ Efface, Efface, Efface mes péchés.
   },
   {
     id: "514",
-    title: "",
-    lyrics: `Strophe 1
-Ils ne sont plus, ô Dieu, ces sombres jours d'orage,
+    title: "Ils ne sont plus",
+    lyrics: `1.
+Ils ne sont plus, ô Dieu, 
+Ces sombres jours d'orage,
 Où portant ses soupirs de rivage en rivage,
 Ta plaintive Sion t'invoquait au désert;
 N'ayant pour pavillon que la voûte azurée,
@@ -22617,7 +22634,8 @@ Que le bruit des torrents et le souffle des airs,
 Que le bruit des torrents et le souffle des airs,
 Que le bruit des torrents et le souffle des airs.
  
-2. La voix de la prière et le chant des cantiques
+2. 
+La voix de la prière et le chant des cantiques
 Font retentir enfin de paisibles portiques:
 Gloire soit à jamais à notre Rédempteur!
 Dans sa miséricorde Il a séché nos larmes;
@@ -22626,7 +22644,7 @@ Il a fait succéder le calme et le bonheur.
 Il a fait succéder le calme et le bonheur.
 Il a fait succéder le calme et le bonheur.
 
-Strophe 3
+3.
 Bénis, ô notre Dieu, ce nouveau sanctuaire
 Qui désormais nous offre un abri tutélaire!
 Que notre culte y soit esprit et vérité,
@@ -22636,7 +22654,7 @@ Viendra puiser la vie et l'immortalité.
 Viendra puiser la vie et l'immortalité.
 Viendra puiser la vie et l'immortalité.
 
-Strophe 4
+4.
 Fais-toi connaître à nous dans cette maison sainte;
 Que nos enfants, Seigneur, élevés dans ta crainte,
 Te servent avec nous, peuple libre et joyeux!
@@ -22650,7 +22668,7 @@ Qui, dans les jours d'épreuve, animait nos aïeux.
   },
   {
     id: "515",
-    title: "",
+    title: "Proclamez par tout le monde",
     lyrics: `Refrain
 Proclamez par tout le monde
 Que Jésus est Roi,
@@ -22717,7 +22735,7 @@ Il est Roi, Il est Roi.
   },
   {
     id: "516",
-    title: "",
+    title: "Pécheurs, voyez l'Agneau du Père",
     lyrics: `Strophe 1
 Pécheurs, voyez l'Agneau du Père
 Sur le bois,
@@ -22766,7 +22784,7 @@ Pour moi fut ta peine infinie!
   },
   {
     id: "517",
-    title: "",
+    title: "C'est Golgotha",
     lyrics: `Strophe 1
 C'est Golgotha, c'est le Calvaire,
 C'est le jardin des Oliviers,
@@ -22788,7 +22806,7 @@ D'intercéder pour moi.
   },
   {
     id: "518",
-    title: "",
+    title: "Ô Toi qui donnes la vie",
     lyrics: `Strophe 1
 Ô Toi qui donnes la vie,
 À tes pieds je veux m'asseoir,
@@ -22817,7 +22835,7 @@ Répands en moi ton amour!
   },
   {
     id: "519",
-    title: "",
+    title: "Sois fidèle, tu seras fort",
     lyrics: `Strophe 1
 Sois fidèle, tu seras fort,
 Sois fidèle jusqu'à la mort!
@@ -22870,7 +22888,7 @@ Sois fidèle jusqu'à la mort!
   },
   {
     id: "520",
-    title: "",
+    title: "Dieu règne en juste roi",
     lyrics: `Strophe 1
 Dieu règne en juste roi:
 Terre, réjouis-toi:
@@ -22919,7 +22937,7 @@ De son nom glorieux!
   },
   {
     id: "521",
-    title: "",
+    title: "Réveille-toi, peuple fidèle",
     lyrics: `Strophe 1
 Réveille-toi, peuple fidèle,
 Pour louer Dieu tout d'une voix!
@@ -22972,7 +22990,7 @@ N'espère qu'en toi.
   },
   {
     id: "522",
-    title: "",
+    title: "Entonnons un nouveau cantique",
     lyrics: `Strophe 1
 Entonnons un nouveau cantique
 À la gloire du Dieu des cieux;
@@ -23007,7 +23025,7 @@ Les peuples avec équité.
   },
   {
     id: "523",
-    title: "",
+    title: "Vous, saints ministres du Seigneur",
     lyrics: `Strophe 1
 Vous, saints ministres du Seigneur,
 Qui, dévoués à son honneur,
@@ -23030,7 +23048,7 @@ Sa sainte bénédiction!
   },
   {
     id: "524",
-    title: "",
+    title: "Miséricorde et grâce",
     lyrics: `Strophe 1
 Miséricorde et grâce, ô Dieu des cieux!
 Un grand pécheur implore ta clémence:
@@ -23085,7 +23103,7 @@ Un cœur brisé qui tremble à ta parole.
   },
   {
     id: "525",
-    title: "",
+    title: "Vous qui sur la terre habitez",
     lyrics: `Strophe 1
 Vous qui sur la terre habitez,
 Chantez à haute voix, chantez!
@@ -23114,7 +23132,7 @@ Et sa grâce dure à jamais.
   },
   {
     id: "526",
-    title: "",
+    title: "Anges du Très-haut",
     lyrics: `Strophe 1
 Anges du Très-haut, louez le Seigneur,
 Et du Saint des saints chantez la grandeur!
@@ -23137,7 +23155,7 @@ Et répondre aux voix des cieux triomphants.
   },
   {
     id: "527",
-    title: "",
+    title: "Trois fois Saint Jéhovah",
     lyrics: `Strophe 1
 Trois fois Saint Jéhovah!
 Trois fois Saint Jéhovah!
@@ -23198,7 +23216,7 @@ Amen! Alléluia!
   },
   {
     id: "528",
-    title: "",
+    title: "Gloire soit au Père",
     lyrics: `Strophe 1
 Gloire soit au Père, au Fils, au Saint-Esprit,
 Comme dès le commencement, aujourd'hui, toujours,
@@ -23208,38 +23226,47 @@ Et dans tous les siècles des siècles. Amen!
   },
   {
     id: "529",
-    title: "",
+    title: "Loué soit Dieu le Seigneur",
     lyrics: `Strophe 1
-Loué soit Dieu le Seigneur, le puissant Roi de gloire.
-Mon âme, il faut l'acclamer par un chant de victoire.
+Loué soit Dieu le Seigneur, 
+Le puissant Roi de gloire.
+Mon âme, il faut l'acclamer 
+Par un chant de victoire.
 Réveille-toi.
 Viens au-devant de ton Roi.
 Pour célébrer sa mémoire.
 
 Strophe 2
-Loué soit Dieu, le Créateur le souverain Maître.
-À tous il donne le mouvement, la vie et l'être.
+Loué soit Dieu, 
+Le Créateur le souverain Maître.
+À tous il donne le mouvement, 
+La vie et l'être.
 Tout ce qu'il fait
 Est agréable et parfait.
 Ah! sache le reconnaître.
 
 Strophe 3
-Loué soit Dieu! Sa bonté chaque jour se révèle,
-Il t'a donné la santé, t'a gardé sous Son aile,
+Loué soit Dieu! 
+Sa bonté chaque jour se révèle,
+Il t'a donné la santé, 
+T'a gardé sous Son aile,
 Ses tendres soins
 pourvoient à tous tes besoins.
 Vois combien il est fidèle.
 
 Strophe 4
-Loué soit Dieu pour sa miséricorde insondable.
+Loué soit Dieu 
+Pour sa miséricorde insondable.
 Qui se répand sur le pécheur le plus misérable.
 Ah! souviens-toi
 De ce que Jésus, ton Roi,
 A souffert, pour toi, coupable.
 
 Strophe 5
-Loué soit Dieu! que les anges lui rendent hommage,
-Que sa louange sur terre en tout lieu se propage.
+Loué soit Dieu! 
+Que les anges lui rendent hommage,
+Que sa louange 
+Sur terre en tout lieu se propage.
 Qu'à l'unisson
 Tout en moi chante son nom.
 Alléluia d'âge en âge!
@@ -23248,7 +23275,7 @@ Alléluia d'âge en âge!
   },
   {
     id: "530",
-    title: "",
+    title: "C'est Toi, Jésus, Pain de vie",
     lyrics: `Strophe 1
 C'est Toi, Jésus, Pain de vie,
 Qui me nourris jour par jour,
@@ -23289,7 +23316,7 @@ Je te bénis, Pain d'En-Haut!
   },
   {
     id: "531",
-    title: "",
+    title: "Ô Toi, dont les bienfaits",
     lyrics: `Strophe 1
 Ô Toi, dont les bienfaits
 Ne tarissent jamais,
@@ -23321,7 +23348,7 @@ Toujours joyeux.
   },
   {
     id: "532",
-    title: "",
+    title: "Ô Jésus! Soleil de l'âme",
     lyrics: `Strophe 1
 Ô Jésus! Soleil de l'âme,
 Qui répands toute clarté,
@@ -23359,9 +23386,9 @@ Le bon fruit.
   },
   {
     id: "533",
-    title: "",
+    title: "Le nom de Jésus est si doux",
     lyrics: `Strophe 1
-Le nom de Jésus est si doux!
+Le nom de Jésus est si doux !
 De Dieu désarmant le courroux,
 Il nous appelle au rendez-vous,
 Précieux nom de Jésus!
@@ -23424,7 +23451,7 @@ Sois adoré pour toujours.
   },
   {
     id: "534",
-    title: "",
+    title: "Oh! que toute la terre entonne",
     lyrics: `Strophe 1
 Oh! que toute la terre entonne
 Un hymne à ton honneur!
@@ -23489,7 +23516,7 @@ Et sauve les perdus.
   },
   {
     id: "535",
-    title: "",
+    title: "Mon Sauveur m'aime",
     lyrics: `Strophe 1
 Mon Sauveur m'aime,
 Quel ferme appui pour ma foi!
@@ -23542,7 +23569,7 @@ Je t'aime en retour.
   },
   {
     id: "536",
-    title: "",
+    title: "Pour toi qu'un tourment oppresse",
     lyrics: `Strophe 1
 Pour toi qu'un tourment oppresse,
 Ô cœur abattu!
@@ -23583,7 +23610,7 @@ L'un des tiens.
   },
   {
     id: "537",
-    title: "",
+    title: "Rien n'est comparable",
     lyrics: `Strophe 1
 Rien n'est comparable
 À Toi, mon Sauveur!
@@ -23628,7 +23655,7 @@ Rien n'est comparable
   },
   {
     id: "538",
-    title: "",
+    title: "Bienheureux qui t'aime",
     lyrics: `Strophe 1
 Bienheureux qui t'aime,
 Jésus, bien suprême,
@@ -23675,7 +23702,7 @@ C'est ma délivrance.
   },
   {
     id: "539",
-    title: "",
+    title: "De Jésus la souvenance",
     lyrics: `Strophe 1
 De Jésus la souvenance
 Donne à l'âme un vrai bonheur
@@ -23720,7 +23747,7 @@ Dans ton royaume éternel.
   },
   {
     id: "540",
-    title: "",
+    title: "Oh! viens bientôt, Emmanuel",
     lyrics: `Strophe 1
 Oh! viens bientôt, Emmanuel,
 Nous délivrer du joug cruel.
@@ -23765,7 +23792,7 @@ Voici venir Emmanuel!
   },
   {
     id: "541",
-    title: "",
+    title: "Humble et doux Jésus",
     lyrics: `Strophe 1
 Humble et doux Jésus, ô Jésus enfant,
 Du ciel où règne un Dieu clément,
@@ -23791,7 +23818,7 @@ Humble et doux Jésus, ô Jésus enfant!
   },
   {
     id: "542",
-    title: "",
+    title: "Laisse-moi, désormais",
     lyrics: `Strophe 1
 Laisse-moi, désormais,
 Seigneur, aller en paix;
@@ -23812,7 +23839,7 @@ Et d'Israël la gloire.
   },
   {
     id: "543",
-    title: "",
+    title: "Béni soit à jamais",
     lyrics: `Strophe 1
 Béni soit à jamais le grand Dieu d'Israël
 L'auteur de tous les biens, tout-puissant, éternel,
@@ -23847,7 +23874,7 @@ Et nous vivrons heureux à l'ombre de ses ailes.
   },
   {
     id: "544",
-    title: "",
+    title: "Mon cœur, rempli des biens",
     lyrics: `Strophe 1
 Mon cœur, rempli des biens que Dieu m'envoie,
 Ne peut cacher les transports de sa joie;
@@ -23888,7 +23915,7 @@ Et donne enfin le Rédempteur promis.
   },
   {
     id: "545",
-    title: "",
+    title: "Le peuple qui marchait",
     lyrics: `Strophe 1
 Le peuple qui marchait dans d'épaisses ténèbres
 Voit resplendir enfin la lumière des cieux.
@@ -23917,7 +23944,7 @@ Et qu'enfin, sous ses pieds, tombe tout ennemi.
   },
   {
     id: "546",
-    title: "",
+    title: "Dieu, le tout-puissant Créateur",
     lyrics: `Strophe 1
 Dieu, le tout-puissant Créateur,
 S'abaisse au rang d'un serviteur
@@ -23940,7 +23967,7 @@ Il vient pour être ton Sauveur.
   },
   {
     id: "547",
-    title: "",
+    title: "Voici l'enfant nous est né",
     lyrics: `Strophe 1
 Voici l'enfant nous est né
 Et le Fils nous est donné!
@@ -23969,7 +23996,7 @@ Prépare tous tes élus
   },
   {
     id: "548",
-    title: "",
+    title: "Ô peuple fidèle",
     lyrics: `Strophe 1
 Ô peuple fidèle,
 Jésus vous appelle.
@@ -23982,7 +24009,8 @@ Que votre foi l'adore
 Et quelle chante encore
 Ce don précieux!
  
-2. Quoi! dans l'humble étable,
+2. 
+Quoi! dans l'humble étable,
 Froide et misérable,
 Des bergers le grand amour
 Lui forme une cour!
@@ -23993,7 +24021,7 @@ Que votre foi l'adore
 Et quelle chante encore
 Sa gloire en ce jour!
 
-Strophe 3
+3.
 C'est le Roi des anges,
 Captif dans les langes,
 Splendeur pure et sans déclin
@@ -24005,7 +24033,7 @@ Que votre foi l'adore
 Et quelle chante encore
 Son règne sans fin!
 
-Strophe 4
+4.
 Il vient sur la terre
 Fléchir la colère
 De Dieu, notre Créateur,
@@ -24021,7 +24049,7 @@ Jésus, le Sauveur!
   },
   {
     id: "549",
-    title: "",
+    title: "Devant ta crèche, tu me vois",
     lyrics: `Strophe 1
 Devant ta crèche, tu me vois,
 Penché sur ton visage.
@@ -24053,7 +24081,7 @@ Reviens y prendre place.
   },
   {
     id: "550",
-    title: "",
+    title: "Ton Roi vient, pauvre et débonnaire",
     lyrics: `Strophe 1
 Ton Roi vient, pauvre et débonnaire,
 Plus grand que les rois de la terre,
@@ -24090,7 +24118,7 @@ Soumets les peuples à ta loi.
   },
   {
     id: "551",
-    title: "",
+    title: "Sur la croix où tu meurs pour moi",
     lyrics: `Strophe 1
 Sur la croix où tu meurs pour moi,
 Je te contemple par la foi
@@ -24119,7 +24147,7 @@ Conforme à toi par ton Esprit.
   },
   {
     id: "552",
-    title: "",
+    title: "Quelle douleur",
     lyrics: `Strophe 1
 Quelle douleur
 Saisit mon cœur!
@@ -24152,7 +24180,7 @@ Mon cœur te bénisse!
   },
   {
     id: "553",
-    title: "",
+    title: "Je t'ai suivi sur le Calvaire",
     lyrics: `Strophe 1
 Je t'ai suivi sur le Calvaire,
 Agneau de Dieu, meurtri pour moi;
@@ -24175,7 +24203,7 @@ Moi-même je me donne à toi.
   },
   {
     id: "554",
-    title: "",
+    title: "Pour quel péché",
     lyrics: `Strophe 1
 Pour quel péché, Jésus, pour quelle offense
 A-t-on sur toi prononcé la sentence?
@@ -24204,7 +24232,7 @@ Ma confiance.
   },
   {
     id: "555",
-    title: "",
+    title: "Alléluia! Alléluia! Alléluia!",
     lyrics: `Strophe 1
 Alléluia! Alléluia! Alléluia!
 Dans sa divine humanité,
@@ -24237,7 +24265,7 @@ Alléluia!
   },
   {
     id: "556",
-    title: "",
+    title: "Frères, glorifions cette grande",
     lyrics: `Strophe 1
 Frères, glorifions cette grande journée
 Où notre Rédempteur
@@ -24246,14 +24274,16 @@ Sort en triomphateur.
 Sort en triomphateur.
 
 Strophe 2
-Il sort après trois jours, tout rayonnant de gloire,
+Il sort après trois jours, 
+Tout rayonnant de gloire,
 Nous ayant mérité,
 Comme prix de sa mort et fruit de sa victoire,
 Son immortalité.
 Son immortalité.
 
 Strophe 3
-Il est allé, là-haut, nous préparer la place,
+Il est allé, là-haut, 
+Nous préparer la place,
 Pour nous prendre avec Lui,
 Nous laissant ici-bas le secours de sa grâce,
 Et sa Croix pour appui.
@@ -24270,7 +24300,7 @@ Pour toujours avec toi.
   },
   {
     id: "557",
-    title: "",
+    title: "Le Sauveur est ressuscité",
     lyrics: `Strophe 1
 Le Sauveur est ressuscité;
 Alléluia! l'enfer succombe.
@@ -24307,7 +24337,7 @@ Alléluia! Alléluia! Alléluia!
   },
   {
     id: "558",
-    title: "",
+    title: "Jésus seul est notre vie",
     lyrics: `Strophe 1
 Jésus seul est notre vie,
 Par la mort qu'il a subie
@@ -24348,7 +24378,7 @@ Alléluia! Alléluia!
   },
   {
     id: "559",
-    title: "",
+    title: "Ouvrez-vous, portes du tombeau",
     lyrics: `Strophe 1
 Ouvrez-vous, portes du tombeau!
 Jésus paraît. Oh! qu'il est beau!
@@ -24395,9 +24425,10 @@ Je sais que mon Rédempteur vit!
   },
   {
     id: "560",
-    title: "",
+    title: "Du lieu très Saint ",
     lyrics: `Strophe 1
-Du lieu très Saint le Christ ayant franchi le voile.
+Du lieu très Saint 
+Le Christ ayant franchi le voile.
 Vrai Sacrificateur et grand-prêtre immortel,
 Plus haut que le nuage et plus haut que l'étoile
 Se présente pour nous devant Dieu dans le ciel!
@@ -24417,7 +24448,7 @@ Reste toujours vivant pour sauver et bénir.
   },
   {
     id: "561",
-    title: "",
+    title: "Jésus, ton règne sans pareil",
     lyrics: `Strophe 1
 Jésus, ton règne sans pareil,
 S'étendra sur la terre
@@ -24458,7 +24489,7 @@ Que notre amour réponde!
   },
   {
     id: "562",
-    title: "",
+    title: "Ô Dieu des grâces éternelles",
     lyrics: `Strophe 1
 Ô Dieu des grâces éternelles!
 Le temps est proche où ton amour
@@ -24495,7 +24526,7 @@ Et que la foi se change en vue!
   },
   {
     id: "563",
-    title: "",
+    title: "Viens, ô Jésus, régner sur cette terre",
     lyrics: `Strophe 1
 Viens, ô Jésus, régner sur cette terre;
 Viens te montrer puissant et glorieux;
@@ -24528,7 +24559,7 @@ Et, plein d'amour, célèbre ta victoire!
   },
   {
     id: "564",
-    title: "",
+    title: "Esprit de Dieu, rends-moi l'espérance",
     lyrics: `Strophe 1
 Esprit de Dieu, rends-moi l'espérance et la vie,
 Rallume dans mon cœur l'amour avec la foi!
@@ -24563,7 +24594,7 @@ Je m'avance, joyeux, au-devant du trépas!
   },
   {
     id: "565",
-    title: "",
+    title: "Ô Dieu! ta loi est sainte",
     lyrics: `Strophe 1
 Ô Dieu! ta loi est sainte,
 Et ton commandement
@@ -24576,7 +24607,7 @@ Devant toi?
   },
   {
     id: "566",
-    title: "",
+    title: "Sur ton Église universelle",
     lyrics: `Strophe 1
 Sur ton Église universelle,
 Objet constant de ton amour,
@@ -24611,7 +24642,7 @@ Et que tous rendent leurs hommages
   },
   {
     id: "567",
-    title: "",
+    title: "Ô Jésus, tu nous appelles",
     lyrics: `Strophe 1
 Ô Jésus, tu nous appelles
 À former un même corps;
@@ -24656,7 +24687,7 @@ Que nous sommes ton troupeau.
   },
   {
     id: "568",
-    title: "",
+    title: "Ô Seigneur, bénis la parole",
     lyrics: `Strophe 1
 Ô Seigneur, bénis la parole
 Que nous venons d'ouïr:
@@ -24691,7 +24722,7 @@ Ces quelques grains en donnent mille,
   },
   {
     id: "569",
-    title: "",
+    title: "Céleste voix qui nous convies",
     lyrics: `Strophe 1
 Céleste voix qui nous convies
 Au festin de la charité,
@@ -24736,7 +24767,7 @@ Qui nous a sauvés par ta mort.
   },
   {
     id: "570",
-    title: "",
+    title: "Pour t'invoquer, ô Seigneur",
     lyrics: `Strophe 1
 Pour t'invoquer, ô Seigneur,
 Je viens dans ton sanctuaire.
@@ -24765,7 +24796,7 @@ Et mon cœur t'adore et t'aime.
   },
   {
     id: "571",
-    title: "",
+    title: "Chantons avec reconnaissance",
     lyrics: `Strophe 1
 Chantons avec reconnaissance
 Un saint cantique à notre Dieu.
@@ -24820,7 +24851,7 @@ Nous franchirons tes portes d'or.
   },
   {
     id: "572",
-    title: "",
+    title: "Ô Jésus, Prince généreux",
     lyrics: `Strophe 1
 Ô Jésus, Prince généreux,
 Fils éternel du Dieu des cieux,
@@ -24849,7 +24880,7 @@ Pour ta grâce.
   },
   {
     id: "573",
-    title: "",
+    title: "Le Seigneur nous bénisse",
     lyrics: `Strophe 1
 Le Seigneur nous bénisse et nous garde;
 Le Seigneur nous bénisse et nous garde;
@@ -24865,7 +24896,7 @@ Au Nom de Jésus, Amen!
   },
   {
     id: "574",
-    title: "",
+    title: "Je viens, Seigneur",
     lyrics: `Strophe 1
 Je viens, Seigneur, à ce baptême,
 Où tu descendis avant moi,
@@ -24900,7 +24931,7 @@ La douceur de ton grand amour!
   },
   {
     id: "575",
-    title: "",
+    title: "Au sortir de ton sanctuaire",
     lyrics: `Strophe 1
 Au sortir de ton sanctuaire,
 Dans la louange et la prière,
@@ -24940,7 +24971,7 @@ Nous dirons ta gloire à jamais.
   },
   {
     id: "576",
-    title: "",
+    title: "Le Seigneur s'incline",
     lyrics: `Strophe 1
 Le Seigneur s'incline,
 Il nous illumine
@@ -24993,7 +25024,7 @@ Te servir sans cesse.
   },
   {
     id: "577",
-    title: "",
+    title: "Une bonne nouvelle",
     lyrics: `Strophe 1
 Une bonne nouvelle
 Descend des cieux:
@@ -25038,7 +25069,7 @@ Gloire à Jésus!
   },
   {
     id: "578",
-    title: "",
+    title: "Mon âme en silence",
     lyrics: `Strophe 1
 Mon âme en silence
 Se tient devant toi,
@@ -25073,7 +25104,7 @@ Je m'attends à toi.
   },
   {
     id: "579",
-    title: "",
+    title: "Vous tous dont l'âme est envahie",
     lyrics: `Strophe 1
 Vous tous dont l'âme est envahie
 Par le dégoût de la vie,
@@ -25096,7 +25127,7 @@ Venez, venez, venez à Jésus!
   },
   {
     id: "580",
-    title: "",
+    title: "Venez, car Jésus est la vie",
     lyrics: `Strophe 1
 Venez, car Jésus est la vie!
 C'est pour vous qu'il voulut mourir;
@@ -25130,7 +25161,7 @@ Approchez-vous à votre tour!
   },
   {
     id: "581",
-    title: "",
+    title: "De la croix la grâce coule",
     lyrics: `Strophe 1
 De la croix la grâce coule,
 Comme un fleuve constamment.
@@ -25159,7 +25190,7 @@ Pour toi, la grâce déborde,
   },
   {
     id: "582",
-    title: "",
+    title: "Viens à Jésus, toi dont l'âme",
     lyrics: `Strophe 1
 Viens à Jésus, toi dont l'âme est coupable,
 Toi qui t'en vas courbant le front;
@@ -25182,7 +25213,7 @@ Tu marcheras comme un vainqueur.
   },
   {
     id: "583",
-    title: "",
+    title: "Pauvre pécheur, Jésus t'appelle",
     lyrics: `Strophe 1
 Pauvre pécheur, Jésus t'appelle;
 Accours, Il veut te recevoir;
@@ -25211,7 +25242,7 @@ Sois sauvé… pourquoi pas ce soir?
   },
   {
     id: "584",
-    title: "",
+    title: "Venez au Prince de la vie",
     lyrics: `Strophe 1
 Venez au Prince de la vie,
 Pécheurs, venez à Jésus-Christ!
@@ -25240,7 +25271,7 @@ De toi jamais n'est rejeté.
   },
   {
     id: "585",
-    title: "",
+    title: "Reviens à ton Père",
     lyrics: `Strophe 1
 Reviens à ton Père,
 Enfant égaré!
@@ -25285,7 +25316,7 @@ Enfin sur son cœur!
   },
   {
     id: "586",
-    title: "",
+    title: "Précieux Jésus je t'aime",
     lyrics: `Strophe 1
 Précieux Jésus je t'aime
 Conquis par ton grand amour
@@ -25338,7 +25369,7 @@ Sois le trésor de mon cœur!
   },
   {
     id: "587",
-    title: "",
+    title: "Vers toi s'élève mon âme",
     lyrics: `Strophe 1
 Vers toi s'élève mon âme,
 Éternel, mon Dieu, mon Roi!
@@ -25379,7 +25410,7 @@ Dans les cieux et sur la terre!
   },
   {
     id: "588",
-    title: "",
+    title: "Source pure, intarissable",
     lyrics: `Strophe 1
 Source pure, intarissable,
 Source de l'amour divin,
@@ -25402,7 +25433,7 @@ Je me plonge en ton sein!
   },
   {
     id: "589",
-    title: "",
+    title: "Ah! laissez-moi, terrestres joies",
     lyrics: `Strophe 1
 Ah! laissez-moi, terrestres joies
 C'est en Jésus qu'est mon plaisir:
@@ -25431,7 +25462,7 @@ Que le repos qui vient de toi.
   },
   {
     id: "590",
-    title: "",
+    title: "Seigneur, aie pitié de nous",
     lyrics: `Strophe 1
 Seigneur, aie pitié de nous;
 Christ, aie pitié de nous;
@@ -25441,7 +25472,7 @@ Seigneur, aie pitié de nous!
   },
   {
     id: "591",
-    title: "",
+    title: "Seigneur, mon Dieu dans mon âme",
     lyrics: `Strophe 1
 Seigneur, mon Dieu dans mon âme angoissée
 Répands enfin la vie et le bonheur;
@@ -25476,7 +25507,7 @@ C'est de les vaincre à force de bienfaits.
   },
   {
     id: "592",
-    title: "",
+    title: "Je veux répondre, ô Dieu !",
     lyrics: `Strophe 1
 Je veux répondre, ô Dieu! c'est ta voix qui m'appelle;
 Je veux t'appartenir et te donner mon cœur;
@@ -25511,7 +25542,7 @@ Et, vainqueur, en Jésus, je vivrai pour les cieux!
   },
   {
     id: "593",
-    title: "",
+    title: "Toi qui, sur le bois infâme",
     lyrics: `Strophe 1
 Toi qui, sur le bois infâme,
 As voulu mourir pour moi,
@@ -25532,7 +25563,7 @@ Garde-moi dans ton amour.
   },
   {
     id: "594",
-    title: "",
+    title: "Oh! qu'heureux est celui",
     lyrics: `Strophe 1
 Oh! qu'heureux est celui
 Dont la transgression est remise
@@ -25547,7 +25578,7 @@ Et n'oublie aucun de ses bienfaits.
   },
   {
     id: "595",
-    title: "",
+    title: "Si tu veux avoir la vie",
     lyrics: `Strophe 1
 Si tu veux avoir la vie,
 Si tu veux être sauvé,
@@ -25600,7 +25631,7 @@ Pour aller là-haut!
   },
   {
     id: "596",
-    title: "",
+    title: "Non, nous n'offrirons",
     lyrics: `Strophe 1
 Non, nous n'offrirons point à ce Dieu qui nous aime,
 Qui ne se lasse pas de nous faire du bien,
@@ -25635,7 +25666,7 @@ Commence par donner ton cœur!
   },
   {
     id: "597",
-    title: "",
+    title: "Seigneur, dirige et sanctifie",
     lyrics: `Strophe 1
 Seigneur, dirige et sanctifie
 Toute la vie
@@ -25662,7 +25693,7 @@ Le même cœur!
   },
   {
     id: "598",
-    title: "",
+    title: "La voix du Seigneur m'appelle",
     lyrics: `Strophe 1
 La voix du Seigneur m'appelle:
 Prends ta croix et viens, suis-moi!
@@ -25727,7 +25758,7 @@ Dans les bons, les mauvais jours,
   },
   {
     id: "599",
-    title: "",
+    title: "J'entends ta douce voix",
     lyrics: `Strophe 1
 J'entends ta douce voix,
 Jésus, je viens à Toi.
@@ -25773,7 +25804,7 @@ Avec Toi sur la Croix.
   },
   {
     id: "600",
-    title: "",
+    title: "Ma vie enfin je te donne",
     lyrics: `Strophe 1
 Ma vie enfin je te donne,
 Ô Jésus, Agneau de Dieu!
@@ -25818,7 +25849,7 @@ Me tenir debout, Jésus!
   },
   {
     id: "601",
-    title: "",
+    title: "Quand ma route est obscure",
     lyrics: `Strophe 1
 Quand ma route est obscure,
 Qu'à peine une lueur!
@@ -25847,7 +25878,7 @@ Regardons au Sauveur!
   },
   {
     id: "602",
-    title: "",
+    title: "D'un saint désir emplis mon âme",
     lyrics: `Strophe 1
 D'un saint désir emplis mon âme:
 Te glorifier, ô Seigneur!
@@ -25888,7 +25919,7 @@ L'hommage de mon pur amour!
   },
   {
     id: "603",
-    title: "",
+    title: "Mon Jésus, je t'aime",
     lyrics: `Strophe 1
 Mon Jésus, je t'aime,
 Je te sais à moi.
@@ -25933,7 +25964,7 @@ L'hymne d'allégresse:
   },
   {
     id: "604",
-    title: "",
+    title: "À mon Dieu j'abandonne",
     lyrics: `Strophe 1
 À mon Dieu j'abandonne
 Ma vie et ma personne,
@@ -25970,7 +26001,7 @@ D'un bonheur sans borne et sans fin.
   },
   {
     id: "605",
-    title: "",
+    title: "Dans les jours où tout est joie",
     lyrics: `Strophe 1
 Dans les jours où tout est joie,
 Lumière et félicité,
@@ -26035,7 +26066,7 @@ Oui, tu peux compter sur moi.
   },
   {
     id: "606",
-    title: "",
+    title: "Tendre Sauveur, je viens à Toi",
     lyrics: `Strophe 1
 Tendre Sauveur, je viens à Toi,
 Je voudrais te servir
@@ -26068,7 +26099,7 @@ Au royaume des cieux…
   },
   {
     id: "607",
-    title: "",
+    title: "La parfaite victoire",
     lyrics: `Strophe 1
 La parfaite victoire
 Que désire mon cœur,
@@ -26121,7 +26152,7 @@ Donne-moi ton Esprit.
   },
   {
     id: "608",
-    title: "",
+    title: "Chaque matin je répète",
     lyrics: `Strophe 1
 Chaque matin je répète,
 En invoquant l'Éternel:
@@ -26166,10 +26197,10 @@ Et qui fait ta volonté.
   },
   {
     id: "609",
-    title: "",
+    title: "Veux-tu briser du péché le pouvoir",
     lyrics: `Strophe 1
-Veux-tu briser du péché le pouvoir?
-La force est en Christ, la force est en Christ!
+Veux-tu briser du péché le pouvoir ?
+La force est en Christ, la force est en Christ !
 Si dans ton cœur tu veux le recevoir:
 La force est dans le sang de Christ!
 
@@ -26219,7 +26250,7 @@ Par le sang de Jésus, mon Sauveur!
   },
   {
     id: "610",
-    title: "",
+    title: "Il faut, pour te suivre",
     lyrics: `Strophe 1
 Il faut, pour te suivre,
 Tout perdre d'abord:
@@ -26263,9 +26294,10 @@ Pour sauver leurs âmes,
   },
   {
     id: "611",
-    title: "",
+    title: "Viens m'apprendre à t'aimer",
     lyrics: `Strophe 1
-Viens m'apprendre à t'aimer, c'est en toi qu'est la vie
+Viens m'apprendre à t'aimer, 
+C'est en toi qu'est la vie
 En toi qu'est le bonheur et la félicité.
 Jésus, étends sur moi ta main, ta main meurtrie,
 Et dis-moi: j'ai souffert, J'ai porté ton péché.
@@ -26292,7 +26324,7 @@ Au ciel je t'aimerai d'un amour éternel.
   },
   {
     id: "612",
-    title: "",
+    title: "Quoi! Le sang de l'Agneau sans tache",
     lyrics: `Strophe 1
 Quoi! Le sang de l'Agneau sans tache,
 Pour moi, sur la croix a coulé?
@@ -26337,7 +26369,7 @@ Tout mon être, toute ma vie!
   },
   {
     id: "613",
-    title: "",
+    title: "Oh! pendant que pour lui",
     lyrics: `Strophe 1
 Oh! pendant que pour lui l'Église est en prière,
 Divin Chef de l'Église intercède pour lui!
@@ -26376,7 +26408,7 @@ C'est la grâce de Dieu qui te rendra vainqueur.
   },
   {
     id: "614",
-    title: "",
+    title: "Jésus te confie",
     lyrics: `Strophe 1
 Jésus te confie
 Une œuvre d'amour,
@@ -26445,7 +26477,7 @@ Et le Maître rendra ton travail puissant.
   },
   {
     id: "615",
-    title: "",
+    title: "Semons dès l'aurore",
     lyrics: `Strophe 1
 Semons dès l'aurore,
 Semons dès l'aurore,
@@ -26499,9 +26531,9 @@ Cueillir les épis.
   },
   {
     id: "616",
-    title: "",
+    title: "Entends-tu l'appel du Maître",
     lyrics: `Strophe 1
-Entends-tu l'appel du Maître?
+Entends-tu l'appel du Maître ?
 Il te veut pour moissonneur;
 Réponds-lui: «Oui, je veux être,
 Ô Jésus, ton serviteur!»
@@ -26552,7 +26584,7 @@ Réponds-Lui: «Oui, je veux être,
   },
   {
     id: "617",
-    title: "",
+    title: "Sur le Congo solitaire",
     lyrics: `Strophe 1
 Sur le Congo solitaire
 Je vais chantant;
@@ -26605,7 +26637,7 @@ Et je suis frère du Roi.
   },
   {
     id: "618",
-    title: "",
+    title: "Écoutez, écoutez comme un soupir",
     lyrics: `Strophe 1
 Écoutez, écoutez comme un soupir immense
 Qui traverse l'espace et qui franchit les mers…
@@ -26634,7 +26666,7 @@ Ouvre aux enfants perdus et ton cœur et tes bras!
   },
   {
     id: "619",
-    title: "",
+    title: "C'est trop chanter la paix de l'âme",
     lyrics: `Strophe 1
 C'est trop chanter la paix de l'âme
 Et l'espérance, et le repos,
@@ -26689,10 +26721,12 @@ En eux fais vivre ton amour!
   },
   {
     id: "620",
-    title: "",
+    title: "Non point à nous",
     lyrics: `Strophe 1
-Non point à nous, Seigneur, non point à nous la gloire.
-Gloire au nom trois fois saint qu'on adore à genoux!
+Non point à nous, Seigneur, 
+Non point à nous la gloire.
+Gloire au nom 
+Trois fois saint qu'on adore à genoux!
 De tes bienfaits passés tu couronnes l'histoire
 Par les bienfaits nouveaux que tu répands sur nous.
 
@@ -26718,7 +26752,7 @@ Avec toi commencé, se poursuive avec toi!
   },
   {
     id: "621",
-    title: "",
+    title: "Ici-bas où le mal abonde",
     lyrics: `Strophe 1
 Ici-bas où le mal abonde,
 Chrétiens, à toute heure, en tout lieu,
@@ -26795,7 +26829,7 @@ Les vainqueurs recevront la couronne de vie!
   },
   {
     id: "622",
-    title: "",
+    title: "Ô chrétien voyageur",
     lyrics: `Strophe 1
 Ô chrétien voyageur! ne crains pas la tempête;
 Ne crains pas du midi les pesantes ardeurs:
@@ -26824,9 +26858,10 @@ Lorsqu'ici tu te plains, de fatigue oppressé.
   },
   {
     id: "623",
-    title: "",
+    title: "Dieu tout-puissant",
     lyrics: `Strophe 1
-Dieu tout-puissant, Dieu de ma délivrance
+Dieu tout-puissant, 
+Dieu de ma délivrance
 Je mets en toi toute mon espérance;
 Les grosses eaux débordent en fureur!
 Veille sur moi, soutiens mon faible cœur,
@@ -26853,7 +26888,7 @@ Vous reviendrez guéris et soulagés.
   },
   {
     id: "624",
-    title: "",
+    title: "Notre barque est en danger",
     lyrics: `Strophe 1
 Notre barque est en danger:
 Prends, Seigneur, la barre en mains.
@@ -26876,7 +26911,7 @@ Vers le port tu veux nous diriger.
   },
   {
     id: "625",
-    title: "",
+    title: "Mon Dieu, j'espère en toi",
     lyrics: `Strophe 1
 Mon Dieu, j'espère en toi!
 De toutes parts si le danger me presse,
@@ -26909,7 +26944,7 @@ Mon Dieu, j'espère en toi!
   },
   {
     id: "626",
-    title: "",
+    title: "Flots mugissants, flots en furie",
     lyrics: `Strophe 1
 Flots mugissants, flots en furie,
 Entourez-moi, je n'ai pas peur
@@ -26962,7 +26997,7 @@ Avec Jésus, Oui, tout est bien.
   },
   {
     id: "627",
-    title: "",
+    title: "Par Toi, Jésus, la joie abonde",
     lyrics: `Strophe 1
 Par Toi, Jésus, la joie abonde,
 Pour ceux qui t'ont donné leur cœur.
@@ -26997,7 +27032,7 @@ Où ton amour me tient caché!
   },
   {
     id: "628",
-    title: "",
+    title: "Contre les affres de la mort",
     lyrics: `Strophe 1
 Contre les affres de la mort
 Je trouverai refuge.
@@ -27029,7 +27064,7 @@ Où rien n'est plus à craindre.
   },
   {
     id: "629",
-    title: "",
+    title: "C'est là-haut qu'est ma patrie",
     lyrics: `Strophe 1
 C'est là-haut qu'est ma patrie,
 D'où seront bannis les maux;
@@ -27070,7 +27105,7 @@ Mon Sauveur, mon seul trésor.
   },
   {
     id: "630",
-    title: "",
+    title: "L'horizon se colore",
     lyrics: `Strophe 1
 L'horizon se colore;
 À l'Orient, paraît
@@ -27115,7 +27150,7 @@ Pays d'EMMANUEL!
   },
   {
     id: "631",
-    title: "",
+    title: "De Canaan quand verrons-nous",
     lyrics: `Strophe 1
 De Canaan quand verrons-nous
 Le céleste rivage?
@@ -27180,7 +27215,7 @@ Gloire à toi, Jéhovah!
   },
   {
     id: "632",
-    title: "",
+    title: "Ô Dieu, que cette année",
     lyrics: `Strophe 1
 Ô Dieu, que cette année,
 Que tu nous as donnée,
@@ -27209,7 +27244,7 @@ Bénis tes enfants à jamais!
   },
   {
     id: "633",
-    title: "",
+    title: "Quel bonheur d'être en famille",
     lyrics: `Strophe 1
 Quel bonheur d'être en famille,
 D'être aimé, surtout d'aimer!
@@ -27244,7 +27279,7 @@ Se transporte mon foyer!
   },
   {
     id: "634",
-    title: "",
+    title: "Ô Toi qui t'es donné",
     lyrics: `Strophe 1
 Ô Toi qui t'es donné le nom sacré de Père,
 Toi qui de la famille as formé les doux nœuds,
@@ -27273,7 +27308,7 @@ Quand l'heure sonnera des bonheurs infinis!
   },
   {
     id: "635",
-    title: "",
+    title: "Sur nos monts, quand le soleil",
     lyrics: `Strophe 1
 Sur nos monts, quand le soleil
 Annonce un brillant réveil,
@@ -27314,7 +27349,7 @@ Dieu nous bénira du haut des cieux.
   },
   {
     id: "636",
-    title: "",
+    title: "Seigneur, Dieu tout-puissant",
     lyrics: `Strophe 1
 Seigneur, Dieu tout-puissant, protège notre France!
 Tu la comblas de dons, tu fus sa délivrance;
@@ -27354,7 +27389,7 @@ Toujours sur nos chemins.
   },
   {
     id: "637",
-    title: "",
+    title: "Jeunesse ardente et généreuse",
     lyrics: `Strophe 1
 Jeunesse ardente et généreuse
 Que rien n'effraie et rien n'abat,
@@ -27407,7 +27442,7 @@ Lève-toi pour le bon combat!
   },
   {
     id: "638",
-    title: "",
+    title: "Ô Dieu! nous le plaçons",
     lyrics: `Strophe 1
 Ô Dieu! nous le plaçons sous ta main paternelle,
 Notre frêle trésor, notre enfant nouveau-né.
@@ -27442,7 +27477,7 @@ Viens toi-même essuyer les larmes de ses yeux.
   },
   {
     id: "639",
-    title: "",
+    title: "C'est vers la cime qui se dresse",
     lyrics: `Strophe 1
 C'est vers la cime qui se dresse
 Bien haut, dans le ciel bleu,
@@ -27487,7 +27522,7 @@ Tu monteras jusqu'au ciel même,
   },
   {
     id: "640",
-    title: "",
+    title: "Mon beau sapin, roi des forêts",
     lyrics: `Strophe 1
 Mon beau sapin, roi des forêts,
 Que j'aime ta verdure!
@@ -27516,7 +27551,7 @@ M'offrent la douce image.
   },
   {
     id: "641",
-    title: "",
+    title: "Venez voir la crèche",
     lyrics: `Strophe 1
 Venez voir la crèche
 Où Jésus est né.
@@ -27551,7 +27586,7 @@ Ah! Croyez en lui!
   },
   {
     id: "642",
-    title: "",
+    title: "Un ange sur la nue",
     lyrics: `Strophe 1
 Un ange sur la nue,
 Aux bergers endormis
@@ -27620,7 +27655,7 @@ Où Dieu vient jusqu'à nous.
   },
   {
     id: "643",
-    title: "",
+    title: "Sûr de la victoire",
     lyrics: `Strophe 1
 Sûr de la victoire,
 Soldat du Seigneur,
@@ -27685,7 +27720,7 @@ Tomber à terre
   },
   {
     id: "644",
-    title: "",
+    title: "Dans mon âme, un beau soleil brille",
     lyrics: `Strophe 1
 Dans mon âme, un beau soleil brille;
 Son rayon doux et joyeux
@@ -27738,7 +27773,7 @@ Et je vais chantant partout.
   },
   {
     id: "645",
-    title: "",
+    title: "Si le bruit trouble la rue",
     lyrics: `Strophe 1
 Si le bruit trouble la rue,
 Que la paix règne au logis;
@@ -27771,7 +27806,7 @@ Que nos cœurs soient tout amour.
   },
   {
     id: "646",
-    title: "",
+    title: "Toujours joyeux! telle est notre devise",
     lyrics: `Strophe 1
 Toujours joyeux! telle est notre devise,
 Joyeux d'avoir Jésus-Christ pour Sauveur.
@@ -27812,7 +27847,7 @@ Toujours joyeux, joyeux toujours.
   },
   {
     id: "647",
-    title: "",
+    title: "Mon enfant, redoute",
     lyrics: `Strophe 1
 Mon enfant, redoute
 La déloyauté;
@@ -27847,7 +27882,7 @@ Dans la vérité!
   },
   {
     id: "648",
-    title: "",
+    title: "Voici venir l'orage",
     lyrics: `Strophe 1
 Voici venir l'orage.
 L'horizon s'assombrit.
@@ -27882,7 +27917,7 @@ La brebis retrouvée!
   },
   {
     id: "649",
-    title: "",
+    title: "Servons tous, dès notre enfance",
     lyrics: `Strophe 1
 Servons tous, dès notre enfance,
 Notre adorable Sauveur;
@@ -27917,7 +27952,7 @@ Ni trop tôt, ni trop longtemps.
   },
   {
     id: "650",
-    title: "",
+    title: "l nait: et dans les cieux",
     lyrics: `Strophe 1
 Il nait: et dans les cieux
 Pleins de lumière
@@ -27951,7 +27986,7 @@ Alléluia! Amen.
   },
   {
     id: "651",
-    title: "",
+    title: "Je voudrais vous dire à genoux",
     lyrics: `Strophe 1
 Je voudrais vous dire à genoux
 Que l'amour de Jésus est doux.
@@ -27996,7 +28031,7 @@ Le tien, c'est la vie éternelle!»
   },
   {
     id: "652",
-    title: "",
+    title: "Ô nom divin, nom rédempteur",
     lyrics: `Strophe 1
 Ô nom divin, nom rédempteur,
 Jésus, puissant Sauveur!
@@ -28049,7 +28084,7 @@ C'est Toi que nous couronnons Roi.
   },
   {
     id: "653",
-    title: "",
+    title: "Quelle est pure et belle",
     lyrics: `Strophe 1
 Quelle est pure et belle,
 Au matin des ans,
@@ -28102,7 +28137,7 @@ Jusqu'au soir des ans!
   },
   {
     id: "654",
-    title: "",
+    title: "C'est un rempart que notre Dieu",
     lyrics: `Strophe 1
 C'est un rempart que notre Dieu:
 Si l'on nous fait injure,
@@ -28151,7 +28186,7 @@ Et ton royaume est pour les tiens.
   },
   {
     id: "655",
-    title: "",
+    title: "Mon cœur voudrait t'aimer",
     lyrics: `Strophe 1
 Mon cœur voudrait t'aimer,
 Assez t'aimer,

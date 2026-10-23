@@ -25,6 +25,26 @@ const LONG_LYRICS_THRESHOLD = 4000; // au-delà => on passe par AsyncStorage
 const LYRICS_SEARCH_SLICE = 800; // nombre de caractères de paroles indexés
 const NAVIGATION_LOCK_MS = 800;
 
+// Nombre de caractères retirés au début du titre dans la liste
+const TITLE_PREFIX_LENGTH = 4;
+
+// Compare la catégorie sans accents, majuscules ni "_" : "Ailes_de_la_foi",
+// "Ailes de la foi" et "Aile de la Foi" sont tous reconnus.
+const isAilesDeLaFoi = (category: string): boolean =>
+  (category || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .includes("aile");
+
+// Titre affiché : 4 premiers caractères retirés, sauf pour "Ailes de la foi"
+const displayTitle = (title: string, category: string): string => {
+  if (isAilesDeLaFoi(category)) return title;
+  const shortened = (title || "").slice(TITLE_PREFIX_LENGTH).trim();
+  return shortened || title; // si le titre est trop court, on garde l'original
+};
+
 /* ========= Normalisation robuste (accents, tirets, apostrophes, ligatures) ========= */
 const DASHES_RE =
   /[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE58\uFE63\uFF0D]/g;
@@ -97,8 +117,6 @@ const readInitialResults = (legacyParam: string | undefined): ResultItem[] => {
   }
   return [];
 };
-
-const ItemSeparator = () => <View style={{ height: verticalScale(8) }} />;
 
 const SearchResults: React.FC = () => {
   const navigation = useNavigation();
@@ -283,14 +301,31 @@ const SearchResults: React.FC = () => {
         onPress={() => goToDetails(item)}
         activeOpacity={0.7}
         accessibilityRole="button"
-        accessibilityLabel={`${item.title}, ${item.category}`}
+        accessibilityLabel={`${displayTitle(item.title, item.category)}, ${item.category}`}
       >
-        <Text style={styles.itemTitle} numberOfLines={1}>
-          {item.title}
-        </Text>
-        <Text style={styles.itemCategory} numberOfLines={1}>
-          {item.category}
-        </Text>
+        {/* Badge numéro (même style que dans SongListScreen) */}
+        <View style={styles.badge}>
+          <Text
+            style={styles.badgeText}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
+            {item.id}
+          </Text>
+        </View>
+
+        {/* Titre + catégorie (style des favoris) */}
+        <View style={styles.songDetails}>
+          <Text style={styles.itemTitle} numberOfLines={1}>
+            {displayTitle(item.title, item.category)}
+          </Text>
+          <View style={styles.categoryPill}>
+            <Text style={styles.categoryPillText} numberOfLines={1}>
+              {item.category}
+            </Text>
+          </View>
+        </View>
       </TouchableOpacity>
     ),
     [goToDetails]
@@ -327,7 +362,6 @@ const SearchResults: React.FC = () => {
         maxToRenderPerBatch={12}
         windowSize={10}
         initialNumToRender={12}
-        ItemSeparatorComponent={ItemSeparator}
         ListEmptyComponent={
           <View style={{ alignItems: "center", marginTop: 20 }}>
             <Text style={styles.emptyText}>Aucun résultat trouvé.</Text>
@@ -367,40 +401,66 @@ const styles = StyleSheet.create({
   listContainer: {
     paddingBottom: verticalScale(20),
   },
+  // ---- Ligne de résultat (style FavoritesScreen) ----
   itemContainer: {
     backgroundColor: "#ffffff",
-    padding: moderateScale(16),
-    marginVertical: verticalScale(8),
-    marginHorizontal: scale(12),
-    borderRadius: moderateScale(8),
-    elevation: 3,
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: verticalScale(2) },
-    shadowOpacity: 0.5,
-    shadowRadius: moderateScale(4),
-    borderColor: "red",
-    borderLeftWidth: scale(3),
-    borderRightWidth: scale(2),
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 2,
+    borderLeftWidth: scale(4),
+    borderLeftColor: "#0A1E42",
+  },
+  // ---- Badge numéro (style SongListScreen) ----
+  badge: {
+    width: scale(34),
+    height: scale(34),
+    borderRadius: scale(17),
+    backgroundColor: "#0A1E42",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: scale(12),
+  },
+  badgeText: {
+    color: "#fff",
+    fontSize: scale(12),
+    fontWeight: "700",
+    paddingHorizontal: 2,
+  },
+  songDetails: {
+    flex: 1,
   },
   itemTitle: {
-    fontSize: moderateScale(17),
-    fontWeight: "bold",
-    color: "#0A1E42",
-    bottom: verticalScale(2),
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1a1a2e",
+    marginBottom: 6,
+  },
+  categoryPill: {
+    alignSelf: "flex-start",
+    backgroundColor: "#eef0f7",
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  categoryPillText: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#5a5f6d",
+    textTransform: "uppercase",
+    letterSpacing: 0.3,
   },
   emptyText: {
     textAlign: "center",
     marginTop: verticalScale(20),
     fontSize: moderateScale(16),
     color: "#777",
-  },
-  itemCategory: {
-    fontSize: moderateScale(14),
-    color: "red",
-    marginTop: verticalScale(4),
-    fontStyle: "italic",
-    textAlign: "center",
-    top: verticalScale(4),
   },
   resetButton: {
     marginTop: verticalScale(10),

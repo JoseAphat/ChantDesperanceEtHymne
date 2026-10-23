@@ -70,13 +70,13 @@ export const styles = StyleSheet.create({
     right: responsiveScale(8),
     backgroundColor: "#ddd",
     borderRadius: responsiveScale(15),
-    width: responsiveScale(20),
-    height: responsiveScale(20),
+    width: responsiveScale(15),
+    height: responsiveScale(15),
     justifyContent: "center",
     alignItems: "center",
   },
   clearIcon: {
-    color: "red",
+    color: "#4846468a",
   },
   searchSpinner: {
     position: "absolute",

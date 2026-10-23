@@ -527,7 +527,7 @@ export default function App() {
             placeholder="Rechercher un chant (n°, titre, paroles)"
             placeholderTextColor="gray"
             returnKeyType="search"
-            autoCapitalize="none"
+            autoCapitalize="sentences"
             style={styles.textInput}
             value={inputValue}
             onChangeText={setInputValue}
@@ -554,7 +554,7 @@ export default function App() {
               >
                 <MaterialIcons
                   name="clear"
-                  size={responsiveModerateScale(20)}
+                  size={responsiveModerateScale(16)}
                   style={styles.clearIcon}
                 />
               </TouchableOpacity>
