@@ -970,7 +970,8 @@ Prends ma vie dans tes bras
 Oh Jésus tendre Ami
 Car de toi jaillira 
 La seule source de vie
-Porte-moi dans ma foi quand ton amour sera
+Porte-moi dans ma foi 
+Dans Ton amour tiens-moi
 Oh! Seigneur guide-moi par ta main.
 
 Refrain:
@@ -978,14 +979,15 @@ Oh, Jésus tendre ami
 Mon fidèle soutien
 Eternel infini roi divin
 Porte moi dans tes bras
-Quand ton amour sera
+Dans Ton amour tiens-moi
 Oh Seigneur guide-moi par la main
 
 2.
 Si parfois j'ai troublé, égaré et confus
 Des tourments et douleurs
 Qui assaillent mon coeur
-Tu demeures avec moi car Tu m'aimes Jésus
+Tu demeures avec moi 
+Car Tu m'aimes Jésus
 Grâce à Toi je triomphe sans peur.
 
 3.

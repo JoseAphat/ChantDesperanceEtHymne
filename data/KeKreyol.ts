@@ -6725,24 +6725,28 @@ writer:"Loutchina Décius"
   lyrics: `1.
 Mizè m konnen m pase 
 Nan mache chèche 
-Pyès trezò nan mond sa Pat janm satisfè m
-Malgre sa m posede Nanm mwen te swaf 
-Yon dlo k pap janm seche 
-Dlo ki bay lavi (Sa mwen t ap chèche) 
+Pyès trezò nan mond sa 
+Pa t janm satisfè m
+Malgre sa m posede 
+Nanm mwen te swaf 
+Yon dlo k p ap janm seche 
+Dlo ki bay lavi 
 
 Kè:
 Sa mwen t ap chèche depi lontan 
 Sa mwen te manke depi dantan 
-Mwen jwenn li Mwen jwenn li 
+Mwen jwenn li, mwen jwenn li 
 Kris sèl satisfè dezi kè mwen 
 
 2.
 Depi jou m fin kwè a 
-Mwen jwenn sali Sali nan Jezi Kris 
-Ki Libere m Nanpwen kondanasyon 
+Mwen jwenn sali 
+Sali nan Jezi Kris 
+Ki Libere m 
+Nanpwen kondanasyon 
 Pou moun ki nan Kris 
-Nanm mwen deja anpè M se Pitit li 
-(Sa mwen t ap Chèche a) 
+Nanm mwen deja anpè 
+M se Pitit li 
 
 Bridge 
 Pwisans li ka fè ou sa ou dwe ye 
@@ -7646,6 +7650,42 @@ writer: "Joy Clerf Derisier",
   Si Sovè m nan pa te la
   `,
   writer:"Les Débonnaires"
+},
+{
+  id: "264",
+  title: "264- Wi, Li fè l",
+  lyrics: `1.
+  Sa yo pa t vle wè a
+  Sa yo pa t panse a
+  Yo pa t menm imajine l
+  Men BonDye fè l
+  Tout plan k te fèt kont mwen
+  Pou mwen pa t reyisi
+  Men Letènèl kanpe pou mwen
+  Li leve tèt mwen
+  
+  Kè:
+  Wi, li fè l
+  BonDye fè l
+  Wi, li fè l pou mwen
+  BonDye m nan fè l
+
+  2.
+  Ou p ap ka konprann mwen
+  Paske w pa nan plas mwen
+  BonDye soti lwen avè m
+  Pou m rive la
+  Temwanyaj yo anpil
+  Soufrans yo pa t piti
+  Espwa te sanble fini
+  Men BonDye fè l
+
+  Bridge:
+  Alelouya, alelouya
+  Alelouya
+  BonDye m nan fè l
+  `,
+  writer:"Rosena Josselin Orys & Delly Benson"
 },
 ];
 export default CreoleSongs;

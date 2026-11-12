@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import { useFocusEffect, useNavigation, useRouter } from "expo-router";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   Platform,
   ScrollView,
@@ -12,11 +12,11 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { moderateScale, scale } from "react-native-size-matters";
 import useFavorites from "@/hooks/useFavorites";
 import AdBanner from '@/components/AdBanner';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
+
 interface FavoriteSong {
   id: string;
   title: string;
@@ -29,8 +29,8 @@ interface FavoriteSong {
 const FavoritesScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { id, title, lyrics, category, type } = useLocalSearchParams();
-  const { getFavorites } = useFavorites();
+  // removeFavorite vient du hook : même chemin de suppression que dans ChantDetails
+  const { getFavorites, removeFavorite } = useFavorites();
   const [favoritesFromChantsDetails, setFavoritesFromChantsDetails] = useState<FavoriteSong[]>([]);
   const [selectedSongs, setSelectedSongs] = useState<string[]>([]);
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -107,29 +107,7 @@ const FavoritesScreen: React.FC = () => {
         </View>
       ),
     });
-
-    if (id && title) {
-      if (category) {
-        const songId = Array.isArray(id) ? id[0] : id;
-        const songTitle = Array.isArray(title) ? title[0] : title;
-        const songLyrics = Array.isArray(lyrics) ? lyrics[0] : lyrics || '';
-        const songCategory = Array.isArray(category) ? category[0] : category;
-        const songType = Array.isArray(type) ? type[0] : type || '';
-
-        setFavoritesFromChantsDetails((prev) =>
-          prev.some((song) => song.id === songId)
-            ? prev
-            : [...prev, { 
-                id: songId, 
-                title: songTitle, 
-                lyrics: songLyrics, 
-                category: songCategory,
-                type: songType
-              }]
-        );
-      }
-    }
-  }, [id, title, category, lyrics, type, navigation, isSelectionMode]);
+  }, [navigation, isSelectionMode]);
 
   // ✅ Fonction pour récupérer les favoris
   const fetchFavorites = async () => {
@@ -142,34 +120,34 @@ const FavoritesScreen: React.FC = () => {
             !existingFavorites.some((fav) => fav.id === item.id && fav.type) 
         );
         setFavoritesFromChantsDetails(chantsDetails.reverse());
+      } else {
+        setFavoritesFromChantsDetails([]);
       }
     } catch (error) {
       console.error("Erreur lors de la récupération des favoris :", error);
     }
   };
 
-  // ✅ Appel initial de fetchFavorites
-  useEffect(() => {
-    fetchFavorites();
-  }, []);
+  // ✅ Recharge les favoris à chaque fois que l'écran reprend le focus
+  // (ex. retour depuis ChantDetails après avoir ajouté / retiré un favori)
+  useFocusEffect(
+    useCallback(() => {
+      fetchFavorites();
+    }, [])
+  );
 
   const handleRemoveSelected = async () => {
     try {
-      console.log("Chansons sélectionnées pour suppression:", selectedSongs);
-
-      for (const id of selectedSongs) {
-        await removeFavorite(id);
-        console.log(`Favori avec ID ${id} supprimé de la source persistante`);
+      // Même fonction de suppression que dans ChantDetails (hook useFavorites)
+      for (const songId of selectedSongs) {
+        await removeFavorite(songId);
       }
 
-      const updatedChantsList = favoritesFromChantsDetails.filter(
-        (song) => !selectedSongs.includes(song.id)
+      setFavoritesFromChantsDetails((prev) =>
+        prev.filter((song) => !selectedSongs.includes(song.id))
       );
-
-      setFavoritesFromChantsDetails([...updatedChantsList]);
       setSelectedSongs([]);
       setIsSelectionMode(false);
-      console.log("Sélection réinitialisée");
     } catch (error) {
       console.error("Erreur lors de la suppression des favoris :", error);
     }
@@ -184,19 +162,6 @@ const FavoritesScreen: React.FC = () => {
         ? prevSelected.filter((id) => id !== songId)
         : [...prevSelected, songId]
     );
-  };
-
-  const removeFavorite = async (id: string) => {
-    try {
-      const favorites = await AsyncStorage.getItem("favorites");
-      const parsedFavorites: FavoriteSong[] = favorites ? JSON.parse(favorites) : [];
-      const updatedFavorites = parsedFavorites.filter((item) => item.id !== id);
-
-      await AsyncStorage.setItem("favorites", JSON.stringify(updatedFavorites));
-      console.log(`Favori avec ID ${id} supprimé`);
-    } catch (error) {
-      console.error("Erreur lors de la suppression du favori :", error);
-    }
   };
 
   // ✅ Fonction de recherche
@@ -247,9 +212,9 @@ const FavoritesScreen: React.FC = () => {
 
     <ScrollView contentContainerStyle={staticStyles.scrollViewContent}>
       {filteredFavorites.length > 0 ? (
-        filteredFavorites.map((song, index) => (
+        filteredFavorites.map((song) => (
           <TouchableOpacity
-            key={index}
+            key={song.id}
             activeOpacity={0.7}
             onPress={() => {
               if (isSelectionMode) {
@@ -343,7 +308,8 @@ const FavoritesScreen: React.FC = () => {
   </LinearGradient>
 );
 };
- const staticStyles = StyleSheet.create({
+
+const staticStyles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -483,4 +449,5 @@ const FavoritesScreen: React.FC = () => {
     letterSpacing: 0.2,
   },
 });
+
 export default FavoritesScreen;

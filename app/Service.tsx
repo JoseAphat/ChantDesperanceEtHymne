@@ -20,7 +20,6 @@ import {
 } from "react-native";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
 import AddRewarded from '../components/AddRewarded';
-import RewardedButton from '../components/RewardedButton';
 import RewardedCreateButton from '../components/RewardedCreateButton';
 import { useAuth } from "@/hooks/useAuth";
 import { deleteUserDoc, getUserCollection, setUserDoc } from "@/services/firestoreSync";
@@ -297,36 +296,37 @@ const Culte: React.FC = () => {
   };
 
   const shareService = async (service: Service) => {
-  const fmt = (arr: Chant[]) =>
-  arr.length
-    ? arr
-        .map((c) => {
-          // Chant saisi à la main : le texte reste sur une seule ligne
-          if (c.custom) return `# ${c.title}`;
+    const fmt = (arr: Chant[]) =>
+      arr.length
+        ? arr
+            .map((c) => {
+              // Chant saisi à la main : le texte reste sur une seule ligne
+              if (c.custom) return `# ${c.title}`;
 
-          const head = c.title.substring(0, 4);
-          const rest = c.title.substring(4);
-          const cat = c.category ? `  ${c.category}` : "";
-          return `# ${head}${cat} \n ${rest}`;
-        })
-        .join("\n\n")
-    : "—";
-  // Parties dynamiques : on suit l'ordre et les noms choisis par l'utilisateur.
-  const body = sectionKeys(service)
-    .map((k) => `${labelFor(service, k)}:\n${fmt(service.sections[k] ?? [])}`)
-    .join("\n\n");
+              const head = c.title.substring(0, 4);
+              const rest = c.title.substring(4);
+              const cat = c.category ? `  ${c.category}` : "";
+              return `# ${head}${cat} \n ${rest}`;
+            })
+            .join("\n\n")
+        : "—";
 
-  const text =
-    `Service: ${service.name}\n` +
-    `Créé le: ${new Date(service.createdAt).toLocaleString()}\n\n` +
-    (body ? `${body}\n` : "Aucune partie.\n");
+    // Parties dynamiques : on suit l'ordre et les noms choisis par l'utilisateur.
+    const body = sectionKeys(service)
+      .map((k) => `${labelFor(service, k)}:\n${fmt(service.sections[k] ?? [])}`)
+      .join("\n\n");
 
-  try {
-    await Share.share({ message: text });
-  } catch (e) {
-    Alert.alert("Erreur", "Impossible de partager ce culte.");
-  }
-};
+    const text =
+      `Service: ${service.name}\n` +
+      `Créé le: ${new Date(service.createdAt).toLocaleString()}\n\n` +
+      (body ? `${body}\n` : "Aucune partie.\n");
+
+    try {
+      await Share.share({ message: text });
+    } catch (e) {
+      Alert.alert("Erreur", "Impossible de partager ce culte.");
+    }
+  };
 
   const getChantCount = (service: Service) => {
     return Object.values(service.sections ?? {}).reduce(
@@ -437,7 +437,7 @@ const Culte: React.FC = () => {
                 <Text style={styles.emptyText}>
                   Créez votre premier culte, organisez les chants.
                 </Text>
-                {/* Bouton avec annonce dans l'état vide */}
+                {/* Bouton avec annonce dans l'état vide (aucun culte) */}
                 <RewardedCreateButton
                   onAdWatched={handleOpenCreateModal}
                   style={styles.emptyButton}
@@ -533,21 +533,16 @@ const Culte: React.FC = () => {
         </Modal>
       </Animated.View>
       
-      {/* Bouton Mes Notes avec annonce rewarded */}
-      <View style={styles.notesFloatingWrapper}>
-        <RewardedButton 
-          targetRoute="/Notes"
-          style={styles.notesButton}
-          activeOpacity={0.85}
-        >
-          <View style={styles.notesButtonContent}>
-            <View style={styles.notesIconContainer}>
-              <Ionicons name="add" size={24} color="#FFFFFF" />
-            </View>
-            <Text style={styles.notesButtonText}>Mes Notes</Text>
-          </View>
-        </RewardedButton>
-      </View>
+      {/* Bouton flottant de création : uniquement s'il y a au moins un culte
+          (sinon, c'est le bouton de l'état vide qui s'affiche) */}
+      {services.length > 0 && (
+        <View style={styles.notesFloatingWrapper}>
+          <RewardedCreateButton
+            onAdWatched={handleOpenCreateModal}
+            style={styles.notesButton}
+          />
+        </View>
+      )}
     </View>
   );
 };
@@ -772,25 +767,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: scale(12),
     elevation: 8,
-  },
-  notesButtonContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  notesIconContainer: {
-    width: scale(32),
-    height: scale(32),
-    borderRadius: scale(16),
-    backgroundColor: "rgba(255,255,255,0.2)",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: scale(12),
-  },
-  notesButtonText: {
-    color: "#FFFFFF",
-    fontSize: moderateScale(13),
-    fontWeight: "800",
   },
 });
 

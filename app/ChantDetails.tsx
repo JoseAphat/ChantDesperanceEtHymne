@@ -64,7 +64,7 @@ const renderLyrics = (text: string) =>
     }
 
     // "Refrain" / "Refrain:" (et "Chorus" par sécurité)
-    if (/^\s*(Refrain|Chorus|Kè|Strophe 1|Strophe 2|Strophe 3|Strophe 4|Strophe 5|Strophe 6|Strophe 7|Strophe 8|)\s*:?\s*$/i.test(line)) {
+    if (/^\s*(Verse 1:|Verse 2:|Verse 3:|Verse 4:|Verse 5:|Refrain|Chorus|Kè|Kè 1|Kè 2|bridge|refren|pon|pont|Strophe 1|Strophe 2|Strophe 3|Strophe 4|Strophe 5|Strophe 6|Strophe 7|Strophe 8|1.|2.|3.)\s*:?\s*$/i.test(line)) {
       return (
         <Text key={i} style={BOLD}>
           {line}

@@ -410,16 +410,6 @@ Affranchissant mon pauvre cœur,
 Et me donnant la vie!
 
 3.
-Dans ton amour, tu m'as cherché,
-Errant bien loin du Père!
-Tu m'as sauvé de mon péché.
-Tu fis de moi ton frère:
-Et maintenant, et pour jamais,
-Sous ton joug je me plie:
-Je ne puis vivre désormais
-Jésus que de ta vie!
-
-4.
 Ah laissez-moi chanter mon Roi;
 Oui, qu’à genoux, je chante!
 Jésus n’est-il pas tout pour moi?
@@ -10063,7 +10053,7 @@ Car il a souffert le premier.
   },
   {
     id: "279",
-    title: "279- À genoux devant toiSi vous saviez quel Sauveur je possède!",
+    title: "279- Si vous saviez quel Sauveur !",
     lyrics: `1.
 Si vous saviez quel Sauveur je possède!
 Il est l'ami le plus tendre de tous;

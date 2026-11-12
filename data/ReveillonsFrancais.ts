@@ -810,7 +810,7 @@ Me rassurent de ta fidélité
     lyrics: `1.
 Par son grand amour divin
 Jésus invite au festin
-Tous les saint qu’il a racheté
+Tous les saint qu’il a rachetés
 Oh! venez
 Sa manne vous nourrira
 Et chaque jour suffira
@@ -832,7 +832,7 @@ Comme les saints autrefois
 Obéissaient à sa voix
 Soyez aussi bien disposés
 O venez!
-Voice le poisson le pain
+Voici le poisson le pain
 Mangez vous n’aurez plus faim
 Enfants du Seigneur
 Oh venez et mangez
