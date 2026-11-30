@@ -73,6 +73,15 @@ const sectionKeys = (svc: Service): SectionKey[] =>
 const labelFor = (svc: Service, key: SectionKey): string =>
   svc.sectionLabels?.[key] ?? DEFAULT_LABELS[key] ?? "Nouvelle partie";
 
+// Forme comparable d'un nom (casse, accents et espaces multiples ignorés)
+const normalizeName = (s: string): string =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 // 🔹 Couleurs modernes
 const COLORS = {
   primary: "#0A1E42",
@@ -230,10 +239,26 @@ const Culte: React.FC = () => {
     }
   };
 
+  // Un autre culte porte-t-il déjà ce nom ? (excludeId = culte en cours de modification)
+  const isNameTaken = (name: string, excludeId?: string) =>
+    services.some(
+      (s) => s.id !== excludeId && normalizeName(s.name) === normalizeName(name)
+    );
+
+  const showDuplicateAlert = () =>
+    Alert.alert(
+      "Nom déjà utilisé",
+      "Un culte porte déjà ce nom. Veuillez en choisir un autre."
+    );
+
   const createService = async () => {
     const name = newName.trim();
     if (!name) {
       Alert.alert("Nom requis", "Veuillez saisir un nom pour le culte.");
+      return;
+    }
+    if (isNameTaken(name)) {
+      showDuplicateAlert();
       return;
     }
     const now = new Date().toISOString();
@@ -257,6 +282,10 @@ const Culte: React.FC = () => {
   const editServiceName = async () => {
     if (!editingService || !editName.trim()) {
       Alert.alert("Nom requis", "Veuillez saisir un nom pour le culte.");
+      return;
+    }
+    if (isNameTaken(editName, editingService.id)) {
+      showDuplicateAlert();
       return;
     }
 
@@ -300,8 +329,8 @@ const Culte: React.FC = () => {
       arr.length
         ? arr
             .map((c) => {
-              // Chant saisi à la main : le texte reste sur une seule ligne
-              if (c.custom) return `# ${c.title}`;
+              // Chant saisi à la main : titre, puis paroles si elles existent
+              if (c.custom) return c.lyrics ? `# ${c.title}\n${c.lyrics}` : `# ${c.title}`;
 
               const head = c.title.substring(0, 4);
               const rest = c.title.substring(4);
@@ -450,7 +479,7 @@ const Culte: React.FC = () => {
         />
 
         {/* Modal ajout service */}
-        <Modal visible={showAdd} transparent animationType="fade" onRequestClose={() => setShowAdd(false)}>
+        <Modal visible={showAdd} transparent animationType="none" onRequestClose={() => setShowAdd(false)}>
           <Pressable style={styles.modalBackdrop} onPress={() => setShowAdd(false)}>
             <Pressable style={styles.modalCard}>
               <View style={styles.modalHeader}>
@@ -492,7 +521,7 @@ const Culte: React.FC = () => {
         </Modal>
 
         {/* Modal édition nom du culte */}
-        <Modal visible={!!editingService} transparent animationType="fade" onRequestClose={() => setEditingService(null)}>
+        <Modal visible={!!editingService} transparent animationType="none" onRequestClose={() => setEditingService(null)}>
           <Pressable style={styles.modalBackdrop} onPress={() => setEditingService(null)}>
             <Pressable style={styles.modalCard}>
               <View style={styles.modalHeader}>

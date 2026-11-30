@@ -7,6 +7,7 @@ import {
   Alert,
   Animated,
   FlatList,
+  Keyboard,
   KeyboardAvoidingView,
   LayoutAnimation,
   Modal,
@@ -17,6 +18,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { moderateScale, scale, verticalScale } from "react-native-size-matters";
@@ -98,6 +100,15 @@ const sectionKeys = (svc: Service): SectionKey[] =>
 const labelFor = (svc: Service, key: SectionKey): string =>
   svc.sectionLabels?.[key] ?? DEFAULT_LABELS[key] ?? "Nouvelle partie";
 
+// Forme comparable d'un nom de partie (casse, accents et espaces ignorés)
+const normalizeName = (s: string): string =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 // Nettoie la catégorie des chants saisis à la main (anciennes données)
 const normalizeServices = (list: Service[]): Service[] =>
   list.map((s) => ({
@@ -137,6 +148,31 @@ export default function ServiceDetails() {
     editingKey?: string;
   } | null>(null);
   const [manualTitle, setManualTitle] = useState("");
+  const [manualLyrics, setManualLyrics] = useState("");
+
+  // Hauteur du clavier : le modal de saisie s'adapte pour que le texte reste visible
+  const { height: windowHeight } = useWindowDimensions();
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  useEffect(() => {
+    const showEvt = Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
+    const hideEvt = Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
+    const showSub = Keyboard.addListener(showEvt, (e) =>
+      setKeyboardHeight(e.endCoordinates?.height ?? 0)
+    );
+    const hideSub = Keyboard.addListener(hideEvt, () => setKeyboardHeight(0));
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
+
+  // Espace réellement disponible au-dessus du clavier pour le modal de saisie
+  const manualCardMaxHeight = Math.max(240, windowHeight - keyboardHeight - 48);
+  const manualLyricsMaxHeight =
+    keyboardHeight > 0
+      ? Math.max(90, manualCardMaxHeight - 270)
+      : verticalScale(260);
 
   const load = async () => {
     // 1) Affichage immédiat depuis le cache local.
@@ -295,6 +331,20 @@ export default function ServiceDetails() {
       return;
     }
 
+    // Deux parties d'un même culte ne peuvent pas porter le même nom
+    // (en modification, on ignore la partie en cours d'édition).
+    const editingKey = sectionModal.mode === "edit" ? sectionModal.key : null;
+    const alreadyUsed = sectionKeys(service).some(
+      (k) => k !== editingKey && normalizeName(labelFor(service, k)) === normalizeName(name)
+    );
+    if (alreadyUsed) {
+      Alert.alert(
+        "Nom déjà utilisé",
+        "Une partie porte déjà ce nom dans ce culte. Veuillez en choisir un autre."
+      );
+      return;
+    }
+
     if (sectionModal.mode === "add") {
       const key = `section_${Date.now()}`;
       saveService({
@@ -361,6 +411,7 @@ export default function ServiceDetails() {
 
   const openManualModal = (section: SectionKey, chant?: Chant) => {
     setManualTitle(chant ? customText(chant) : "");
+    setManualLyrics(chant?.lyrics ?? "");
     setManualModal({
       section,
       editingKey: chant ? chant.uniqueKey ?? keyFor(chant) : undefined,
@@ -370,15 +421,18 @@ export default function ServiceDetails() {
   const closeManualModal = () => {
     setManualModal(null);
     setManualTitle("");
+    setManualLyrics("");
   };
 
   const saveManualChant = () => {
     if (!service || !manualModal) return;
 
-    // Un seul champ : l'utilisateur écrit lui-même le numéro et le titre
+    // Titre obligatoire (l'utilisateur écrit lui-même le numéro et le titre),
+    // paroles facultatives.
     const title = manualTitle.trim();
+    const lyrics = manualLyrics.trim();
     if (!title) {
-      Alert.alert("Texte requis", "Veuillez saisir le titre du chant.");
+      Alert.alert("Titre requis", "Veuillez saisir le titre du chant.");
       return;
     }
 
@@ -390,14 +444,14 @@ export default function ServiceDetails() {
         if ((c.uniqueKey ?? keyFor(c)) !== manualModal.editingKey) return c;
         // On retire l'ancien champ "number" (s'il existe) : tout est dans le texte saisi
         const { number: _oldNumber, ...rest } = c;
-        return { ...rest, title };
+        return { ...rest, title, lyrics };
       });
     } else {
       const id = `custom-${Date.now()}`;
       const chant: Chant = {
         id,
         title,
-        lyrics: "",
+        lyrics,
         category: "", // vide : rien n'apparaît dans le partage pour ce chant
         custom: true,
         uniqueKey: `custom::${id}`,
@@ -482,19 +536,36 @@ export default function ServiceDetails() {
     sectionKey: SectionKey,
     extra?: React.ReactNode
   ) => {
-    // Chant saisi à la main : pas de page de détails, on ouvre l'édition
+    // Chant saisi à la main : la page de détails lit les paroles depuis le stockage.
+    // La modification se fait avec l'icône crayon de la carte.
     if (chant.custom) {
       return (
         <TouchableOpacity
           style={styles.chantBody}
-          onPress={() => openManualModal(sectionKey, chant)}
+          onPress={() =>
+            router.push({
+              pathname: "./ChantDetails",
+              params: {
+                id: String(chant.id),
+                title: customText(chant),
+                category: "",
+                custom: "true",
+                serviceId: String(serviceId),
+              },
+            })
+          }
         >
-          <Text style={styles.chantTitle} numberOfLines={3}>
+          <Text style={styles.chantTitle} numberOfLines={2}>
             {customText(chant)}
           </Text>
           <Text style={styles.chantCategory} numberOfLines={1}>
             Hors de l'application
           </Text>
+          {!!chant.lyrics && (
+            <Text style={styles.chantLyrics} numberOfLines={2}>
+              {chant.lyrics}
+            </Text>
+          )}
           {extra}
         </TouchableOpacity>
       );
@@ -855,7 +926,7 @@ export default function ServiceDetails() {
                     <View style={styles.sheetItemContent}>
                       <Text style={styles.sheetItemText}>Saisir un chant</Text>
                       <Text style={styles.sheetItemCount}>
-                        Cliquer pour écrire le titre du chant 
+                        Écrire le titre et les paroles du chant
                       </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color={COLORS.textLight} />
@@ -974,19 +1045,22 @@ export default function ServiceDetails() {
         </KeyboardAvoidingView>
       </Modal>
 
-      {/* Modal : saisir / modifier un chant à la main */}
+      {/* Modal : saisir / modifier un chant à la main (titre + paroles) */}
       <Modal
         visible={!!manualModal}
         transparent
         animationType="fade"
         onRequestClose={closeManualModal}
       >
-        <KeyboardAvoidingView
-          style={{ flex: 1 }}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
-        >
-          <Pressable style={styles.modalBackdrop} onPress={closeManualModal}>
-            <Pressable style={styles.modalCard}>
+        <View style={{ flex: 1 }}>
+          <Pressable
+            style={[
+              styles.modalBackdrop,
+              { paddingTop: scale(24), paddingBottom: keyboardHeight + scale(24) },
+            ]}
+            onPress={closeManualModal}
+          >
+            <Pressable style={[styles.modalCard, { maxHeight: manualCardMaxHeight }]}>
               <View style={styles.modalHeader}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.modalTitle}>
@@ -1003,17 +1077,41 @@ export default function ServiceDetails() {
                 </View>
               </View>
 
-              <Text style={styles.inputLabel}>Titre du chant</Text>
-              <TextInput
-                placeholder="Ex: Ma seule fondation"
-                placeholderTextColor={COLORS.textLight}
-                value={manualTitle}
-                onChangeText={setManualTitle}
-                style={styles.input}
-                autoFocus
-                returnKeyType="done"
-                onSubmitEditing={saveManualChant}
-              />
+              <ScrollView
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+              >
+                <Text style={styles.inputLabel}>Titre du chant</Text>
+                <TextInput
+                  placeholder="Ex: Ma seule fondation"
+                  placeholderTextColor={COLORS.textLight}
+                  value={manualTitle}
+                  onChangeText={setManualTitle}
+                  style={styles.input}
+                  autoFocus
+                  returnKeyType="next"
+                />
+
+                <Text style={[styles.inputLabel, { marginTop: verticalScale(14) }]}>
+                  Paroles (facultatif)
+                </Text>
+                <TextInput
+                  placeholder="Écrivez ou collez les paroles ici..."
+                  placeholderTextColor={COLORS.textLight}
+                  value={manualLyrics}
+                  onChangeText={setManualLyrics}
+                  style={[
+                    styles.input,
+                    styles.lyricsInput,
+                    {
+                      maxHeight: manualLyricsMaxHeight,
+                      minHeight: Math.min(verticalScale(160), manualLyricsMaxHeight),
+                    },
+                  ]}
+                  multiline
+                  textAlignVertical="top"
+                />
+              </ScrollView>
 
               <View style={styles.modalRow}>
                 <TouchableOpacity
@@ -1034,7 +1132,7 @@ export default function ServiceDetails() {
               </View>
             </Pressable>
           </Pressable>
-        </KeyboardAvoidingView>
+        </View>
       </Modal>
     </Animated.View>
   );
@@ -1540,6 +1638,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderRadius: scale(20),
     padding: scale(24),
+    maxHeight: "90%",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: verticalScale(8) },
     shadowOpacity: 0.2,
@@ -1589,6 +1688,11 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     borderWidth: 1,
     borderColor: COLORS.border,
+  },
+
+  lyricsInput: {
+    minHeight: verticalScale(160),
+    maxHeight: verticalScale(260),
   },
 
   sectionToolsRow: {

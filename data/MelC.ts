@@ -996,10 +996,10 @@ Twò alèz isiba.
 Kè:
 Jezi, ou konnen
 Ou se sèl zanmi mwen,
-Si ou a pran m nan syèl,
-O Senyè, sa mwen fè?
+Si m pa t gen espwa syèl,
+O Senyè, sa m t ap fè?
 Mwen tande zanj yo
-K ap rele mwen anle la,
+K ap rele mwen anlè a,
 E mwen pa ka santi m
 Twò alèz isiba.
 
@@ -1109,16 +1109,16 @@ O wi mwen renmen Jezi! (3 fwa)
 Paske Li renmen m avan.
 
 2.
-Bwa kalvè mwen p ap janm bliye,
-Se la Li mouri pou sove
+Gòlgota mwen p ap janm bliye,
+Se la Kris mouri pou sove
 Tout pechè ki vle vin lave
 Nan san Li ki koule la.
 
 3.
-Pawòl Bondye m ape sere 
+M ape sere pawòl Bondye
 Nan kè mwen pou mwen pa peche
-Kont Jezi ki te sove 
-Nou lè Li mouri pou nou.`,
+Kont Jezi ki te sove nou 
+Lè Li te mouri pou nou.`,
   },
   {
     id: "43",

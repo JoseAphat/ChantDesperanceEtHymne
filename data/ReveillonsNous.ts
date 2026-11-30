@@ -896,9 +896,9 @@ Oh! que ce sera beau
     lyrics: `Paske Li renmen m 
     Se sa k fè m renmen l
     Li vin pi dous chak jou nan lavi mwen
-    Mwen pat anyen lè l te jwenn mwen
+    Mwen pa t anyen lè l te jwenn mwen
     Avèk lanmou l li vlope mwen
-    Li renmen m se sa sèlman ka di (bis)
+    Li renmen m se sa sèlman m ka di (bis)
     
     `,
   },

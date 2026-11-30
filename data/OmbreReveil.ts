@@ -2002,7 +2002,8 @@ Le soutien de ma faible foi.
   {
     id: "127",
     title: "127- Paske Li renmen m",
-    lyrics: `1.\nPaske Li renmen m se sa k fè m renmen l
+    lyrics: `1.
+Paske Li renmen m se sa k fè m renmen l
 Li vin pi dous chak jou nan lavi mwen
 Mwen pa t anyen lè l te jwenn mwen
 Avèk lanmou l Li vlope (sove) mwen

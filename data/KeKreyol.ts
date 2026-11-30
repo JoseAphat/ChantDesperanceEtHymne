@@ -2120,8 +2120,9 @@ Wa fè mwen jan Ou vle`,
     title: "073- Mwen konnen ou fidèl",
     lyrics: `1.
 Mwen konnen ou fidèl
-Pou aji, mwen beni non w
-Paske pou aji
+Ou aji, 
+Mwen beni non w
+Paske ou aji
 
 Kè:
 Letènèl ou fidèl,

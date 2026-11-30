@@ -24,6 +24,8 @@ import AdBanner from "@/components/AdBanner";
 import { useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// Clé de stockage des cultes (même clé que ServiceDetails / Culte)
+const SERVICES_STORAGE_KEY = "@notes_services";
 
 /* ---------- helpers tolérants ---------- */
 const normalize = (s?: string) =>
@@ -42,6 +44,10 @@ const resolveCategoryKey = (cat: any): string | undefined => {
   if (direct) return direct;
   return keys.find((k) => normalize(k) === wanted);
 };
+
+// Texte d'un chant saisi à la main (l'ancien champ "number" est conservé s'il existe déjà)
+const customText = (c: any): string =>
+  [c?.number, c?.title].filter((v) => !!v && String(v).trim()).join(" ");
 /* ---------- fin helpers ---------- */
 
 /* ---------- mise en forme des paroles ---------- */
@@ -92,6 +98,8 @@ const ChantDetails: React.FC = () => {
     category,
     previousTitle = "",
     useStorage,
+    custom,
+    serviceId,
   } = params as {
     id?: string | number;
     title?: string;
@@ -100,7 +108,12 @@ const ChantDetails: React.FC = () => {
     category?: string;
     previousTitle?: string;
     useStorage?: string;
+    custom?: string;
+    serviceId?: string;
   };
+
+  // Chant saisi à la main (hors de l'application) : paroles lues depuis le stockage des cultes
+  const isCustom = custom === "true";
 
   const navigation = useNavigation();
   const { addFavorite, removeFavorite, isFavorite: checkIsFavoriteLocal } = useFavorites();
@@ -111,7 +124,9 @@ const ChantDetails: React.FC = () => {
 
   const [title, setTitle] = useState(paramTitle || "Titre Inconnu");
   const [author, setAuthor] = useState(paramAuthor || "");
-  const [lyrics, setLyrics] = useState(paramLyrics || "Aucune Parole Disponible");
+  const [lyrics, setLyrics] = useState(
+    isCustom ? "" : paramLyrics || "Aucune Parole Disponible"
+  );
 
   const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
 
@@ -169,6 +184,36 @@ const ChantDetails: React.FC = () => {
   // appliquer zoom
  useEffect(() => {
   const loadChantData = async () => {
+    // ───── Chant hors application : on relit titre + paroles dans le culte ─────
+    if (isCustom) {
+      try {
+        const raw = await AsyncStorage.getItem(SERVICES_STORAGE_KEY);
+        const list: any[] = raw ? JSON.parse(raw) : [];
+        const svc = list.find((s) => String(s.id) === String(serviceId));
+        const all: any[] = Object.values(svc?.sections ?? {}).flat() as any[];
+        const found = all.find((c) => String(c.id) === String(id));
+
+        if (found) {
+          setTitle(customText(found) || "Titre Inconnu");
+          setLyrics(
+            found.lyrics && String(found.lyrics).trim()
+              ? found.lyrics
+              : "Aucune parole enregistrée pour ce chant."
+          );
+          setAuthor("");
+          return;
+        }
+      } catch (e) {
+        console.error("Erreur chargement chant hors application:", e);
+      }
+
+      // Chant introuvable (supprimé ?) : on garde au moins le titre reçu
+      setTitle(paramTitle || "Titre Inconnu");
+      setLyrics("Aucune parole enregistrée pour ce chant.");
+      setAuthor("");
+      return;
+    }
+
     const key = resolveCategoryKey(category as string);
 
     if (key) {
@@ -224,6 +269,8 @@ const ChantDetails: React.FC = () => {
   };
 
   const checkIfFavorite = async () => {
+    // Pas de favoris pour les chants hors application
+    if (isCustom) return;
     if (!id || !category) return;
     // Vérification 100% locale : instantanée, aucun appel réseau.
     // Évite d'empiler des requêtes Firestore à chaque clic précédent/suivant.
@@ -234,7 +281,7 @@ const ChantDetails: React.FC = () => {
 
   loadChantData();
   checkIfFavorite();
-}, [id, category, paramTitle, paramLyrics, paramAuthor, useStorage]);
+}, [id, category, paramTitle, paramLyrics, paramAuthor, useStorage, isCustom, serviceId]);
 
   // header dynamique
   useEffect(() => {
@@ -260,7 +307,9 @@ const ChantDetails: React.FC = () => {
             </View>
 
             <Text style={{ color: "white", fontSize: 15 }}>
-              {(category as string) || previousTitle || "Chant"}
+              {isCustom
+                ? "Hors de l'application"
+                : (category as string) || previousTitle || "Chant"}
             </Text>
 
             <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -274,7 +323,7 @@ const ChantDetails: React.FC = () => {
     };
     const t = requestAnimationFrame(() => requestAnimationFrame(configureHeader));
     return () => cancelAnimationFrame(t);
-  }, [title, previousTitle, category, navigation]);
+  }, [title, previousTitle, category, navigation, isCustom]);
 
   // zoom handlers
   const handleZoomIn = async () => {
@@ -297,11 +346,13 @@ const handleZoomOut = async () => {
 
   /* ---------- navigation prev/next tolérante ---------- */
   const songs = useMemo(() => {
+    // Chant hors application : pas de liste, donc pas de précédent/suivant
+    if (isCustom) return [];
     const key = resolveCategoryKey(category as string);
     if (!key) return [];
     const arr = (categoryMap as any)[key];
     return Array.isArray(arr) ? arr : [];
-  }, [category]);
+  }, [category, isCustom]);
 
   const idStr = useMemo(() => String(id ?? ""), [id]);
 
@@ -321,7 +372,7 @@ const handleZoomOut = async () => {
   }, [currentIndex, songs]);
 
   // affiche l'erreur seulement si aucune liste ET pas de paroles
-  if ((!lyrics || String(lyrics).trim() === "") && currentIndex === -1 && songs.length === 0) {
+  if (!isCustom && (!lyrics || String(lyrics).trim() === "") && currentIndex === -1 && songs.length === 0) {
     return (
       <View style={styles.container}>
         <Text style={styles.title}>Erreur : Chanson introuvable</Text>
@@ -521,11 +572,14 @@ const handleZoomOut = async () => {
         </View>
 
         {/* Footer actions */}
-        <View style={styles.footer}>
-          <TouchableOpacity style={styles.footerButton} onPress={handleFavoritePress}>
-            <AntDesign name="star" size={32} color={isFavorite ? "gold" : "gray"} />
-            <Text style={styles.footerButtonText}>{isFavorite ? "Retirer" : "Favoris"}</Text>
-          </TouchableOpacity>
+        <View style={[styles.footer, isCustom && { justifyContent: "center" }]}>
+          {/* Favoris : uniquement pour les chants de l'application */}
+          {!isCustom && (
+            <TouchableOpacity style={styles.footerButton} onPress={handleFavoritePress}>
+              <AntDesign name="star" size={32} color={isFavorite ? "gold" : "gray"} />
+              <Text style={styles.footerButtonText}>{isFavorite ? "Retirer" : "Favoris"}</Text>
+            </TouchableOpacity>
+          )}
 
           <TouchableOpacity style={styles.footerButton} onPress={handleShare}>
             <AntDesign name="share-alt" size={28} color="white" />
